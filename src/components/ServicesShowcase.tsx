@@ -108,7 +108,7 @@ export default function ServicesShowcase() {
                 }`}
                 data-services-reveal
               >
-                <div className="flex flex-col items-center px-6 py-10 text-center sm:px-8 sm:py-12 lg:py-14">
+                <div className="flex h-full flex-col items-center px-6 py-12 text-center sm:px-8 sm:py-14 lg:py-16">
                   <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--text-muted)] sm:text-[11px]">
                     {display.micro}
                   </p>
@@ -133,32 +133,6 @@ export default function ServicesShowcase() {
                   <p className="mt-8 max-w-[28ch] text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
                     {cap.tagline}
                   </p>
-                </div>
-
-                <div className="border-t border-[var(--line)] px-6 py-8 sm:px-8">
-                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">{cap.description}</p>
-
-                  <ul className="mt-5 space-y-2 border-t border-[var(--line)] pt-5">
-                    {cap.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="font-mono text-[11px] uppercase leading-snug tracking-[0.06em] text-[var(--text-muted)]"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
-                    {cap.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--text-muted)]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
                 </div>
               </article>
             );

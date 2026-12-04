@@ -4,7 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import { CAPABILITIES } from '@/data/codeventures-data';
 import SectionDivider from '@/components/vectors/SectionDivider';
 import BlueprintOrbits from '@/components/vectors/BlueprintOrbits';
-import LineBulletIcon from '@/components/vectors/LineBulletIcon';
+import ServiceCapabilityArt from '@/components/vectors/services/ServiceCapabilityArt';
+import { CAPABILITY_DISPLAY } from '@/components/vectors/services/displayTitles';
 
 const INTRO_COPY =
   'CodeVentures combines product engineering, startup strategy, technical leadership, and practical growth support to turn ambitious ideas into viable businesses.';
@@ -92,62 +93,76 @@ export default function ServicesShowcase() {
           </p>
         </div>
 
-        <div className="services-ledger grid grid-cols-1 gap-0 lg:grid-cols-3">
-          {LEDGER_CAPS.map((cap, idx) => (
-            <article
-              key={cap.id}
-              className={`services-ledger-col group services-reveal ${
-                idx > 0 ? 'border-t border-[var(--line)] lg:border-t-0 lg:border-l' : ''
-              }`}
-              data-services-reveal
-            >
-              <div className="relative h-px w-full overflow-hidden bg-[var(--line)]">
-                <span
-                  className="absolute inset-0 origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-500 ease-out group-hover:scale-x-100"
-                  aria-hidden
-                />
-              </div>
+        <div className="services-hexa-grid border border-[var(--line)]">
+          {LEDGER_CAPS.map((cap, idx) => {
+            const display = CAPABILITY_DISPLAY[cap.id] ?? {
+              micro: `Capability ${cap.number}`,
+              display: [cap.title],
+            };
 
-              <div className="px-0 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-                <p className="font-mono text-4xl font-medium tracking-tight text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-5xl">
-                  {cap.number}
-                </p>
+            return (
+              <article
+                key={cap.id}
+                className={`services-hexa-col group services-reveal ${
+                  idx > 0 ? 'border-t border-[var(--line)] lg:border-t-0 lg:border-l' : ''
+                }`}
+                data-services-reveal
+              >
+                <div className="flex flex-col items-center px-6 py-10 text-center sm:px-8 sm:py-12 lg:py-14">
+                  <p className="font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--text-muted)] sm:text-[11px]">
+                    {display.micro}
+                  </p>
 
-                <h3 className="mt-6 text-xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-2xl">
-                  {cap.title}
-                </h3>
-                <p className="mt-2 text-sm font-medium leading-snug text-[var(--text)] sm:text-[15px]">
-                  {cap.tagline}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {cap.description}
-                </p>
+                  <h3 className="sr-only">{cap.title}</h3>
+                  <p
+                    className="services-hexa-display mt-6 font-bold uppercase leading-[0.92] tracking-[-0.02em] text-[var(--text)]"
+                    aria-hidden
+                  >
+                    {display.display.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </p>
 
-                <ul className="mt-6 space-y-3">
-                  {cap.deliverables.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-muted)]"
-                    >
-                      <LineBulletIcon />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <ServiceCapabilityArt
+                    previewType={cap.previewType}
+                    className="services-hexa-art mx-auto mt-8 h-auto w-full max-w-[220px] sm:max-w-[260px]"
+                  />
 
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {cap.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--text-muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  <p className="mt-8 max-w-[28ch] text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
+                    {cap.tagline}
+                  </p>
                 </div>
-              </div>
-            </article>
-          ))}
+
+                <div className="border-t border-[var(--line)] px-6 py-8 sm:px-8">
+                  <p className="text-sm leading-relaxed text-[var(--text-muted)]">{cap.description}</p>
+
+                  <ul className="mt-5 space-y-2 border-t border-[var(--line)] pt-5">
+                    {cap.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="font-mono text-[11px] uppercase leading-snug tracking-[0.06em] text-[var(--text-muted)]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
+                    {cap.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--text-muted)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
 

@@ -459,6 +459,57 @@ html:not(.dark) .hero-bg-video--light {
   border-color: var(--line);
 }
 
+.services-hexa-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .services-hexa-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.services-hexa-display {
+  font-size: clamp(2.75rem, 5vw + 0.5rem, 4.25rem);
+}
+
+.services-hexa-art {
+  opacity: 0.92;
+}
+
+.dark .services-hexa-art {
+  opacity: 0.88;
+}
+
+.services-iso-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  fill-opacity: 0;
+}
+
+.services-iso-draw.is-drawn {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+  transition: stroke-dashoffset 1s ease-out, fill-opacity 0.6s ease-out;
+}
+
+.services-hexa-col .services-iso-draw.is-drawn:nth-child(2) {
+  transition-delay: 0.08s;
+}
+
+.services-hexa-col .services-iso-draw.is-drawn:nth-child(3) {
+  transition-delay: 0.14s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-iso-draw {
+    stroke-dashoffset: 0;
+    fill-opacity: 1;
+    transition: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .services-blueprint {
     display: none;

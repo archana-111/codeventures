@@ -233,23 +233,32 @@ html:not(.dark) .cv-surface-card {
   background:
     linear-gradient(
       to top,
-      color-mix(in srgb, var(--cv-canvas) 96%, transparent) 0%,
-      color-mix(in srgb, var(--cv-canvas) 62%, transparent) 28%,
-      color-mix(in srgb, var(--cv-canvas) 22%, transparent) 52%,
-      transparent 70%
+      color-mix(in srgb, var(--cv-canvas) 88%, transparent) 0%,
+      color-mix(in srgb, var(--cv-canvas) 42%, transparent) 30%,
+      transparent 58%
     ),
     linear-gradient(
       to right,
-      var(--cv-canvas) 0%,
-      color-mix(in srgb, var(--cv-canvas) 97%, transparent) 28%,
-      color-mix(in srgb, var(--cv-canvas) 78%, transparent) 40%,
-      color-mix(in srgb, var(--cv-canvas) 38%, transparent) 54%,
-      transparent 76%
+      color-mix(in srgb, var(--cv-canvas) 98%, transparent) 0%,
+      color-mix(in srgb, var(--cv-canvas) 85%, transparent) 26%,
+      color-mix(in srgb, var(--cv-canvas) 45%, transparent) 42%,
+      transparent 68%
     );
 }
 
 html:not(.dark) .hero-section.hero--light {
   border-bottom: 1px solid var(--cv-border-subtle);
+}
+
+html:not(.dark) .hero-bg-image--light {
+  object-position: 62% 42%;
+  filter: contrast(1.06) saturate(1.08);
+}
+
+@media (min-width: 640px) {
+  html:not(.dark) .hero-bg-image--light {
+    object-position: 72% 38%;
+  }
 }
 
 @media (max-width: 639px) {

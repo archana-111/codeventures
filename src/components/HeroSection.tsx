@@ -85,12 +85,12 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
         className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
         <Image
-          src="/assets/hero-bg-teal.jpg"
+          src={isLight ? '/assets/hero-bg-light.jpg' : '/assets/hero-bg-teal.jpg'}
           alt="CodeVentures Geometric 3D Studio Environment"
           fill
           priority
           quality={95}
-          className="hero-bg-image object-cover transform-gpu"
+          className={`hero-bg-image object-cover transform-gpu ${isLight ? 'hero-bg-image--light' : ''}`}
         />
         <div
           className={isLight ? 'hero-light-scrim pointer-events-none' : 'hero-dark-scrim pointer-events-none'}

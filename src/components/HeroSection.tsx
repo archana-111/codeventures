@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useTheme } from '@/components/ThemeProvider';
@@ -15,7 +14,8 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
   const isLight = theme === 'light';
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const bgImageRef = useRef<HTMLDivElement>(null);
+  const bgMediaRef = useRef<HTMLDivElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
@@ -27,15 +27,28 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
   };
 
   useEffect(() => {
+    const video = heroVideoRef.current;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (video) {
+      if (prefersReducedMotion) {
+        video.pause();
+      } else {
+        void video.play().catch(() => {});
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      if (bgImageRef.current) {
+      if (bgMediaRef.current) {
         tl.fromTo(
-          bgImageRef.current,
+          bgMediaRef.current,
           { scale: 1.06, opacity: 0 },
           { scale: 1, opacity: 1, duration: 1.4, ease: 'power2.out' }
         );
@@ -71,7 +84,7 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, [isLight]);
+  }, []);
 
   return (
     <section
@@ -81,17 +94,22 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
       }`}
     >
       <div
-        ref={bgImageRef}
+        ref={bgMediaRef}
         className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
-        <Image
-          src={isLight ? '/assets/hero-bg-light.jpg' : '/assets/hero-bg-teal.jpg'}
-          alt="CodeVentures Geometric 3D Studio Environment"
-          fill
-          priority
-          quality={95}
-          className={`hero-bg-image object-cover transform-gpu ${isLight ? 'hero-bg-image--light' : ''}`}
-        />
+        <video
+          ref={heroVideoRef}
+          className={`hero-bg-video transform-gpu ${isLight ? 'hero-bg-video--light' : ''}`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden
+          tabIndex={-1}
+        >
+          <source src="/assets/hero-bg.mp4" type="video/mp4" />
+        </video>
         <div
           className={isLight ? 'hero-light-scrim pointer-events-none' : 'hero-dark-scrim pointer-events-none'}
           aria-hidden

@@ -250,13 +250,13 @@ html:not(.dark) .hero-section.hero--light {
   border-bottom: 1px solid var(--cv-border-subtle);
 }
 
-html:not(.dark) .hero-bg-image--light {
+html:not(.dark) .hero-bg-video--light {
   object-position: 62% 42%;
   filter: contrast(1.06) saturate(1.08);
 }
 
 @media (min-width: 640px) {
-  html:not(.dark) .hero-bg-image--light {
+  html:not(.dark) .hero-bg-video--light {
     object-position: 72% 38%;
   }
 }
@@ -280,12 +280,17 @@ html:not(.dark) .hero-bg-image--light {
   }
 }
 
-.hero-bg-image {
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: 58% 22%;
 }
 
 @media (min-width: 640px) {
-  .hero-bg-image {
+  .hero-bg-video {
     object-position: 72% 18%;
   }
 }

@@ -722,9 +722,8 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   width: calc(58 * var(--u));
   height: calc(58 * var(--u));
   border-radius: 50%;
-  background: rgba(0, 191, 165, 0.2);
+  background: transparent;
   border: 1px solid rgba(0, 191, 165, 0.5);
-  box-shadow: 0 0 calc(20 * var(--u)) rgba(0, 191, 165, 0.35);
   z-index: 5;
   pointer-events: none;
 }
@@ -738,7 +737,6 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   height: calc(18 * var(--u));
   border-radius: 50%;
   background: #00BFA5;
-  box-shadow: 0 0 calc(10 * var(--u)) #00BFA5;
   transform: translate(-50%, -50%);
 }
 
@@ -935,7 +933,7 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: rgba(0, 191, 165, 0.18);
+  background: transparent;
   border: 1px solid rgba(0, 191, 165, 0.45);
   position: relative;
 }
@@ -949,7 +947,6 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   height: 8px;
   border-radius: 50%;
   background: #00BFA5;
-  box-shadow: 0 0 8px #00BFA5;
   transform: translate(-50%, -50%);
 }
 

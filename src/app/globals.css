@@ -655,14 +655,7 @@ html:not(.dark) .hero-bg-video--light {
 }
 
 .sst-bg-overlay--light {
-  background: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 22%,
-    color-mix(in srgb, var(--cv-canvas) 45%, transparent) 48%,
-    var(--cv-canvas) 68%,
-    var(--cv-canvas) 100%
-  );
+  display: none;
 }
 
 html:not(.dark) .sst-bg.sst-bg {
@@ -678,29 +671,12 @@ html:not(.dark) .sst-mobile.studio {
 html:not(.dark) img.sst-bg.sst-bg-theme-light {
   mix-blend-mode: multiply;
   filter: contrast(1.07) saturate(1.1);
-  mask-image: linear-gradient(
-    to top,
-    #000 48%,
-    rgba(0, 0, 0, 0.82) 68%,
-    transparent 92%
-  );
-  -webkit-mask-image: linear-gradient(
-    to top,
-    #000 48%,
-    rgba(0, 0, 0, 0.82) 68%,
-    transparent 92%
-  );
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
 html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light {
-  background: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 18%,
-    color-mix(in srgb, var(--cv-canvas) 55%, transparent) 42%,
-    var(--cv-canvas) 62%,
-    var(--cv-canvas) 100%
-  );
+  display: none;
 }
 
 .sst-pattern {
@@ -993,14 +969,7 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
 }
 
 .sst-m-overlay--light {
-  background: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 20%,
-    color-mix(in srgb, var(--cv-canvas) 50%, transparent) 45%,
-    var(--cv-canvas) 65%,
-    var(--cv-canvas) 100%
-  );
+  display: none;
 }
 
 html:not(.dark) .sst-m-art.sst-m-art {
@@ -1010,29 +979,12 @@ html:not(.dark) .sst-m-art.sst-m-art {
 html:not(.dark) img.sst-m-art.sst-bg-theme-light {
   mix-blend-mode: multiply;
   filter: contrast(1.07) saturate(1.1);
-  mask-image: linear-gradient(
-    to top,
-    #000 52%,
-    rgba(0, 0, 0, 0.8) 78%,
-    transparent 96%
-  );
-  -webkit-mask-image: linear-gradient(
-    to top,
-    #000 52%,
-    rgba(0, 0, 0, 0.8) 78%,
-    transparent 96%
-  );
+  mask-image: none;
+  -webkit-mask-image: none;
 }
 
 html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
-  background: linear-gradient(
-    to top,
-    transparent 0%,
-    transparent 16%,
-    color-mix(in srgb, var(--cv-canvas) 55%, transparent) 40%,
-    var(--cv-canvas) 60%,
-    var(--cv-canvas) 100%
-  );
+  display: none;
 }
 
 @media (max-width: 760px) {

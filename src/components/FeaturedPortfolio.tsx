@@ -37,12 +37,12 @@ export default function FeaturedPortfolio() {
   const secondaryProjects = filteredProjects.slice(4);
 
   return (
-    <section id="portfolio" className="relative py-24 sm:py-32 lg:py-40 bg-cv-page border-t border-cv-border-subtle">
+    <section id="portfolio" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
       <div className="site-wrap">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#00BFA5] mb-5">Startup portfolio</p>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04]">
+            <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Startup portfolio</p>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04]">
               Real ideas. Real products.
               <br />
               Real progress.
@@ -54,12 +54,12 @@ export default function FeaturedPortfolio() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 mb-14">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10 sm:mb-14">
           {(['All', 'SaaS', 'Deep Tech', 'Mobile', 'Marketplace'] as const).map((filter) => (
             <button
               key={filter}
               onClick={() => setSelectedFilter(filter)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
+              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
                 selectedFilter === filter
                   ? 'bg-emerald-500 text-cv-on-accent shadow-lg shadow-emerald-500/20'
                   : 'bg-cv-nav text-cv-fg-muted hover:text-cv-fg border border-cv-border hover:bg-cv-border-subtle'
@@ -70,15 +70,15 @@ export default function FeaturedPortfolio() {
           ))}
         </div>
 
-        <div className="space-y-5 sm:space-y-6 mb-16">
+        <div className="space-y-5 sm:space-y-6 mb-12 sm:mb-16">
           {spotlightProjects.map((project, index) => {
             const isReversed = index % 2 === 1;
 
             return (
-              <PortfolioCard key={project.id} className="p-6 sm:p-8 lg:p-9">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <PortfolioCard key={project.id} className="p-5 sm:p-8 lg:p-9">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
                   <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <h3 className="portfolio-card-title text-3xl sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.08] mb-3">
+                    <h3 className="portfolio-card-title text-2xl sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.08] mb-3">
                       {project.name}
                     </h3>
 

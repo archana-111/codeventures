@@ -23,19 +23,19 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="relative py-24 sm:py-32 lg:py-40 bg-cv-page border-t border-cv-border-subtle">
+    <section id="faq" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
       <div className="site-wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
-          <div className="lg:col-span-5 lg:sticky lg:top-36 h-fit">
-            <p className="text-sm font-medium text-[#00BFA5] mb-5">Frequently asked questions</p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-20">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 h-fit">
+            <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Frequently asked questions</p>
 
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-6">
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-5 sm:mb-6">
               Have questions?
               <br />
               We’ve got straight answers.
             </h2>
 
-            <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle font-normal leading-relaxed mb-8 max-w-xl">
+            <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle font-normal leading-relaxed mb-6 sm:mb-8 max-w-xl">
               Everything you need to know about partnering with CodeVentures,
               our Discovery Workshop, equity terms, and post-launch support.
             </p>
@@ -45,7 +45,7 @@ export default function FAQSection() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions..."
-              className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-5 py-3.5 mb-6"
+              className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-4 sm:px-5 py-3 sm:py-3.5 mb-5 sm:mb-6"
             />
 
             <div className="flex flex-wrap gap-2">

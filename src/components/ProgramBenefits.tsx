@@ -60,63 +60,70 @@ export default function ProgramBenefits() {
       section.style.removeProperty('--adv-overlay-w');
     };
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.matchMedia('(max-width: 960px)').matches;
+    const mm = gsap.matchMedia();
 
-    if (prefersReducedMotion || isMobile) {
-      ringRefs.current.forEach((el) => {
-        if (!el) return;
-        el.style.opacity = '1';
-        el.style.transform = 'translate(-50%, -50%)';
-      });
-      [...itemRefs.current, coreRef.current].forEach((el) => {
-        if (!el) return;
-        el.style.opacity = '1';
-        el.style.transform = el === coreRef.current ? 'translate(-50%, -50%)' : 'none';
-      });
-      return clearOverlay;
-    }
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktop, reduceMotion } = context.conditions ?? {};
 
-    const ctx = gsap.context(() => {
-      const rings = ringRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
-      const items = itemRefs.current.filter((el): el is HTMLElement => Boolean(el));
-      const core = coreRef.current;
+        if (!isDesktop || reduceMotion) {
+          ringRefs.current.forEach((el) => {
+            if (!el) return;
+            el.style.opacity = '1';
+            el.style.transform = 'translate(-50%, -50%)';
+          });
+          [...itemRefs.current, coreRef.current].forEach((el) => {
+            if (!el) return;
+            el.style.opacity = '1';
+            el.style.transform = el === coreRef.current ? 'translate(-50%, -50%)' : 'none';
+          });
+          return;
+        }
 
-      gsap.set(rings, { opacity: 0 });
-      gsap.set(core, {
-        opacity: 1,
-        scale: 0,
-        xPercent: -50,
-        yPercent: -50,
-        transformOrigin: 'center center',
-      });
-      gsap.set(items, { opacity: 0, y: 30 });
+        const rings = ringRefs.current.filter((el): el is HTMLDivElement => Boolean(el));
+        const items = itemRefs.current.filter((el): el is HTMLElement => Boolean(el));
+        const core = coreRef.current;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=100%',
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          onRefresh: setOverlay,
-        },
-      });
+        gsap.set(rings, { opacity: 0 });
+        gsap.set(core, {
+          opacity: 1,
+          scale: 0,
+          xPercent: -50,
+          yPercent: -50,
+          transformOrigin: 'center center',
+        });
+        gsap.set(items, { opacity: 0, y: 30 });
 
-      tl.to(core, { scale: 1, duration: 0.18, ease: 'back.out(1.6)' }, 0);
-      tl.to(rings[0], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.2);
-      tl.to(items[0], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.24);
-      tl.to(rings[1], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.5);
-      tl.to(items[1], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.54);
-      tl.to(rings[2], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.78);
-      tl.to(items[2], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.82);
-      tl.to({}, { duration: 0.1 });
-    }, wrap);
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: '+=100%',
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            onRefresh: setOverlay,
+          },
+        });
+
+        tl.to(core, { scale: 1, duration: 0.18, ease: 'back.out(1.6)' }, 0);
+        tl.to(rings[0], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.2);
+        tl.to(items[0], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.24);
+        tl.to(rings[1], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.5);
+        tl.to(items[1], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.54);
+        tl.to(rings[2], { opacity: 1, duration: 0.3, ease: 'power3.out', force3D: true }, 0.78);
+        tl.to(items[2], { opacity: 1, y: 0, duration: 0.24, ease: 'power2.out' }, 0.82);
+        tl.to({}, { duration: 0.1 });
+      }
+    );
 
     return () => {
-      ctx.revert();
+      mm.revert();
       clearOverlay();
     };
   }, []);

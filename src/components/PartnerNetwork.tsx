@@ -7,11 +7,11 @@ import { PARTNER_PERKS } from '@/data/codeventures-data';
 
 export default function PartnerNetwork() {
   return (
-    <section id="perks" className="relative py-24 sm:py-32 lg:py-40 bg-cv-page border-t border-cv-border-subtle">
+    <section id="perks" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
       <div className="site-wrap">
-        <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
-          <p className="text-sm font-medium text-[#00BFA5] mb-5">Founder ecosystem perks</p>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-6">
+        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 lg:mb-20">
+          <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Founder ecosystem perks</p>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-5 sm:mb-6">
             Over $100K+ in partner credits
             <br />
             & discounts.
@@ -22,9 +22,9 @@ export default function PartnerNetwork() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-10 sm:mb-12">
           {PARTNER_PERKS.map((perk) => (
-            <div key={perk.name} className="cv-light-panel rounded-[18px] border border-cv-border-subtle p-7 sm:p-8 flex flex-col">
+            <div key={perk.name} className="cv-light-panel rounded-[18px] border border-cv-border-subtle p-6 sm:p-8 flex flex-col">
               <div className="flex items-center justify-between mb-8">
                 <div className="relative h-8 w-28 flex items-center justify-start dark:brightness-200 dark:contrast-125">
                   <Image
@@ -61,7 +61,7 @@ export default function PartnerNetwork() {
 
           <a
             href="#apply"
-            className="cv-btn-primary shrink-0 group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm tracking-wide transition-all duration-300"
+            className="cv-btn-primary w-full md:w-auto justify-center shrink-0 group inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm tracking-wide transition-all duration-300"
           >
             <span>Explore partner eligibility</span>
             <span className="w-5 h-5 rounded-full bg-cv-on-accent/15 flex items-center justify-center">

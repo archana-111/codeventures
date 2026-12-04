@@ -95,7 +95,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, founderName: e.target.value })
                   }
                   placeholder="Your Name"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
                 />
               </div>
               <div>
@@ -108,7 +108,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="you@company.com"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
                 />
               </div>
             </div>
@@ -123,7 +123,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, startupName: e.target.value })
                   }
                   placeholder="Venture Name"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
                 />
               </div>
               <div>
@@ -135,7 +135,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, phone: e.target.value })
                   }
                   placeholder="(312) 000-0000"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
                 />
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function ApplicationModal({
                   onChange={(e) =>
                     setFormData({ ...formData, stage: e.target.value })
                   }
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
                 >
                   <option value="Idea Stage">Idea Stage (Pre-code)</option>
                   <option value="Prototype">Prototype / Wireframe</option>
@@ -163,7 +163,7 @@ export default function ApplicationModal({
                   onChange={(e) =>
                     setFormData({ ...formData, model: e.target.value })
                   }
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
+                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
                 >
                   <option value="Early MVP ($4,000)">Early MVP ($4,000)</option>
                   <option value="Turnkey Startup ($10k-$20k)">Turnkey Startup ($10k–$20k)</option>
@@ -183,7 +183,7 @@ export default function ApplicationModal({
                   setFormData({ ...formData, description: e.target.value })
                 }
                 placeholder="What are you building and who is your target market?"
-                className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-[15px] placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5 resize-none"
+                className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5 resize-none"
               />
             </div>
 

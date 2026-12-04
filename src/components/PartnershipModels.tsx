@@ -37,10 +37,10 @@ export default function PartnershipModels({ onOpenApply }: PartnershipModelsProp
   };
 
   return (
-    <section id="models" className="relative py-24 sm:py-32 lg:py-40 bg-cv-page border-t border-cv-border-subtle">
+    <section id="models" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
       <div className="site-wrap">
-        <div className="max-w-2xl mx-auto text-center mb-14 lg:mb-16">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-5">
+        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-14 lg:mb-16">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-4 sm:mb-5">
             Choose how we build together.
           </h2>
           <p className="text-base sm:text-lg text-cv-fg-muted font-normal leading-relaxed">
@@ -50,7 +50,7 @@ export default function PartnershipModels({ onOpenApply }: PartnershipModelsProp
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 items-stretch mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5 items-stretch mb-10 sm:mb-12">
           {PRICING_PLANS.map((plan, planIdx) => {
             const featured = Boolean(plan.popular);
             const icons = FEATURE_ICONS[planIdx] ?? FEATURE_ICONS[0];
@@ -60,17 +60,17 @@ export default function PartnershipModels({ onOpenApply }: PartnershipModelsProp
             return (
               <article
                 key={plan.id}
-                className={`relative flex flex-col overflow-hidden rounded-[22px] p-7 sm:p-8 cv-surface-card text-cv-fg ${
+                className={`relative flex flex-col overflow-hidden rounded-[22px] p-6 sm:p-8 cv-surface-card text-cv-fg ${
                   featured
                     ? 'border-emerald-500/35 ring-1 ring-emerald-500/15'
                     : 'border border-cv-border-subtle'
                 }`}
               >
-                <div className="flex items-start justify-between gap-4 mb-2">
-                  <h3 className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.03em] leading-[1.1] text-cv-fg">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4 mb-2">
+                  <h3 className="text-2xl sm:text-[28px] xl:text-[30px] font-semibold tracking-[-0.03em] leading-[1.1] text-cv-fg">
                     {plan.name}
                   </h3>
-                  <span className="max-w-[42%] pt-1.5 text-right text-[10px] font-semibold uppercase tracking-[0.12em] leading-snug text-cv-fg-muted">
+                  <span className="sm:max-w-[44%] sm:pt-1.5 sm:text-right text-[10px] font-semibold uppercase tracking-[0.12em] leading-snug text-cv-fg-muted">
                     {plan.timeline}
                   </span>
                 </div>

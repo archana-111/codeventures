@@ -118,11 +118,11 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
 
       <div
         ref={contentRef}
-        className="relative z-10 site-wrap w-full pb-[max(4rem,env(safe-area-inset-bottom))] sm:pb-20 lg:pb-[7.5rem] pt-28 sm:pt-36 lg:pt-40"
+        className="relative z-10 site-wrap w-full pb-[max(2.75rem,env(safe-area-inset-bottom))] sm:pb-20 lg:pb-[7.5rem] pt-24 sm:pt-36 lg:pt-40"
       >
         <div className="hero-copy max-w-[40rem] flex flex-col items-start text-left">
           <p
-            className={`cv-kicker mb-5 sm:mb-6 ${
+            className={`cv-kicker mb-4 sm:mb-6 ${
               isLight ? 'text-emerald-700' : 'text-emerald-400'
             }`}
           >
@@ -131,7 +131,7 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
 
           <h1
             ref={headlineRef}
-            className={`text-4xl sm:text-6xl md:text-7xl lg:text-[72px] xl:text-[80px] font-bold tracking-[-0.04em] leading-[1.02] mb-5 sm:mb-7 ${
+            className={`text-[2.25rem] sm:text-6xl md:text-7xl lg:text-[72px] xl:text-[80px] font-bold tracking-[-0.04em] leading-[1.03] mb-4 sm:mb-7 ${
               isLight ? 'text-cv-fg' : 'text-white'
             }`}
           >
@@ -148,7 +148,7 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
 
           <p
             ref={descRef}
-            className={`text-base sm:text-lg lg:text-[1.125rem] font-normal leading-[1.65] max-w-[34rem] mb-9 sm:mb-10 text-left ${
+            className={`text-[15px] sm:text-lg lg:text-[1.125rem] font-normal leading-[1.6] sm:leading-[1.65] max-w-[34rem] mb-7 sm:mb-10 text-left ${
               isLight ? 'text-cv-fg-muted' : 'text-neutral-300'
             }`}
           >
@@ -161,7 +161,7 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
             <button
               type="button"
               onClick={openApply}
-              className="cv-btn-primary group relative inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
+              className="cv-btn-primary group relative inline-flex w-full sm:w-auto items-center justify-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm tracking-wide transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Build With Us</span>
               <div className="w-5 h-5 rounded-full bg-cv-on-accent/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5">

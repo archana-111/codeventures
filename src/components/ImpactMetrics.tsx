@@ -114,68 +114,73 @@ export default function ImpactMetrics() {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    const isMobile = window.matchMedia('(max-width: 760px)').matches;
+    const mm = gsap.matchMedia();
 
-    if (prefersReducedMotion || isMobile) {
-      [...stemRefs.current, ...dotRefs.current, ...chipRefs.current].forEach(
-        (el) => {
-          if (el) {
-            el.style.opacity = '1';
-            el.style.transform = 'none';
-          }
+    mm.add(
+      {
+        isDesktop: '(min-width: 1024px)',
+        reduceMotion: '(prefers-reduced-motion: reduce)',
+      },
+      (context) => {
+        const { isDesktop, reduceMotion } = context.conditions ?? {};
+
+        if (!isDesktop || reduceMotion) {
+          [...stemRefs.current, ...dotRefs.current, ...chipRefs.current].forEach(
+            (el) => {
+              if (el) {
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+              }
+            }
+          );
+          return;
         }
-      );
-      return;
-    }
 
-    const ctx = gsap.context(() => {
-      // Initial states
-      gsap.set(stemRefs.current, { opacity: 0 });
-      gsap.set(dotRefs.current, {
-        opacity: 0,
-        scale: 0.4,
-        transformOrigin: 'center center',
-      });
-      gsap.set(chipRefs.current, { opacity: 0, y: 26 });
+        // Initial states
+        gsap.set(stemRefs.current, { opacity: 0 });
+        gsap.set(dotRefs.current, {
+          opacity: 0,
+          scale: 0.4,
+          transformOrigin: 'center center',
+        });
+        gsap.set(chipRefs.current, { opacity: 0, y: 26 });
 
-      // Pin timeline with scrub
-      const tl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top top',
-          end: '+=140%',
-          pin: canvas,
-          scrub: 1.2,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
+        // Pin timeline with scrub
+        const tl = gsap.timeline({
+          defaults: { ease: 'power2.out' },
+          scrollTrigger: {
+            trigger: wrap,
+            start: 'top top',
+            end: '+=140%',
+            pin: canvas,
+            scrub: 1.2,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
 
-      NODES.forEach((_, idx) => {
-        const delay = 0.05 + idx * 0.13;
-        tl.to(
-          dotRefs.current[idx],
-          { opacity: 1, scale: 1, duration: 0.2 },
-          delay
-        );
-        tl.to(
-          stemRefs.current[idx],
-          { opacity: 1, duration: 0.25 },
-          delay + 0.02
-        );
-        tl.to(
-          chipRefs.current[idx],
-          { opacity: 1, y: 0, duration: 0.3 },
-          delay + 0.05
-        );
-      });
+        NODES.forEach((_, idx) => {
+          const delay = 0.05 + idx * 0.13;
+          tl.to(
+            dotRefs.current[idx],
+            { opacity: 1, scale: 1, duration: 0.2 },
+            delay
+          );
+          tl.to(
+            stemRefs.current[idx],
+            { opacity: 1, duration: 0.25 },
+            delay + 0.02
+          );
+          tl.to(
+            chipRefs.current[idx],
+            { opacity: 1, y: 0, duration: 0.3 },
+            delay + 0.05
+          );
+        });
 
-      tl.to({}, { duration: 0.25 });
-    }, wrap);
+        tl.to({}, { duration: 0.25 });
+      }
+    );
 
     let resizeTimer: number;
     const ro = new ResizeObserver(() => {
@@ -187,7 +192,7 @@ export default function ImpactMetrics() {
     return () => {
       ro.disconnect();
       window.clearTimeout(resizeTimer);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 

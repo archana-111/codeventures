@@ -76,8 +76,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cv-fg-muted">
-          <div>© 2026 CodeVentures Studio. All rights reserved.</div>
-          <div className="flex items-center gap-6">
+          <div className="text-center sm:text-left">© 2026 CodeVentures Studio. All rights reserved.</div>
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
             <a href="https://www.armiasystems.com" target="_blank" rel="noopener noreferrer" className="hover:text-cv-fg-subtle transition-colors">
               Armia Systems, Inc.
             </a>

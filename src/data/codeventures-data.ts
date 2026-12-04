@@ -526,34 +526,4 @@ export const FAQS: FAQItem[] = [
       'Freelancers execute isolated tasks without ownership or business context. CodeVentures operates as your invested technical co-founder. We bring 20+ years of institutional engineering experience from Armia Systems, complete product squads, dedicated PMs, and shared skin in the game through cash-plus-equity partnerships. Non-technical founders can launch production-ready products without quitting their jobs or risking massive upfront hiring capital.',
     category: 'General',
   },
-  {
-    question: "6. How is pricing structured, and what's the timeline for building an MVP?",
-    answer:
-      'Our Early MVP model starts at $4,000 with delivery in 8–12 weeks. Our Turnkey Startup model ranges from $10,000 to $20,000 for end-to-end development, full-time CTO support, and launch strategy. For ongoing scaling, dedicated developer squads range from $3,800 to $20,000 monthly for 1–7 engineers.',
-    category: 'Pricing',
-  },
-  {
-    question: '7. What industries does Codeventures work with?',
-    answer:
-      'We work across fintech, digital health & wellness, enterprise SaaS, on-demand marketplaces, logistics, education, and frontier tech like applied AI and computer vision. Our foundational engineering frameworks adapt seamlessly to both regulated industry standards and fast-moving consumer markets.',
-    category: 'General',
-  },
-  {
-    question: '8. How does Codeventures support startups after launch?',
-    answer:
-      'We remain actively invested in your success. Post-launch support includes: infrastructure monitoring and scaling, detailed analytics and user funnel reporting, real user usability testing, interim CTO advisory until you hire permanent leadership, and assisting in transitioning developers to your in-house team once you raise venture capital.',
-    category: 'Process',
-  },
-  {
-    question: '9. What is the typical engagement process with Codeventures?',
-    answer:
-      'Our engagement follows 5 clear steps: 1) Discovery Workshop to define the blueprint and scope; 2) MVP Development delivering tested features in 8–12 weeks; 3) Launch & Initial User Acquisition to gather real traction; 4) Post-launch iteration based on real data; 5) Long-term growth support or team transition.',
-    category: 'Process',
-  },
-  {
-    question: '10. Can non-technical founders successfully work with Codeventures?',
-    answer:
-      'Absolutely. In fact, CodeVentures was built specifically to empower non-technical founders. You bring domain expertise, customer insights, and business vision; we provide the complete technical leadership, engineering firepower, and architecture needed to build an institutional-grade technology business.',
-    category: 'General',
-  },
 ];

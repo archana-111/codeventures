@@ -49,7 +49,7 @@ export default function FAQSection() {
             />
 
             <div className="flex flex-wrap gap-2">
-              {['All', 'General', 'Process', 'Pricing', 'Technical'].map((cat) => (
+              {['All', 'General', 'Process', 'Technical'].map((cat) => (
                 <button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}

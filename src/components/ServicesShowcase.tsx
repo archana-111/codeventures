@@ -2,45 +2,12 @@
 
 import React, { useEffect, useRef } from 'react';
 import { CAPABILITIES } from '@/data/codeventures-data';
-import EditorialStatCounter from '@/components/EditorialStatCounter';
 import SectionDivider from '@/components/vectors/SectionDivider';
 import BlueprintOrbits from '@/components/vectors/BlueprintOrbits';
-import CropMark from '@/components/vectors/CropMark';
 import LineBulletIcon from '@/components/vectors/LineBulletIcon';
 
 const INTRO_COPY =
   'CodeVentures combines product engineering, startup strategy, technical leadership, and practical growth support to turn ambitious ideas into viable businesses.';
-
-type ServicesStat = {
-  value: number;
-  label: readonly [string, string];
-  prefix?: string;
-  accentSuffix?: string;
-  suffix?: string;
-};
-
-const STATS: ServicesStat[] = [
-  {
-    value: 1,
-    prefix: '$',
-    accentSuffix: 'B+',
-    label: ['Portfolio', 'Valuation'],
-  },
-  {
-    value: 20,
-    accentSuffix: '+',
-    label: ['Years Operator', 'Experience'],
-  },
-  {
-    value: 50,
-    accentSuffix: '+',
-    label: ['Startups', 'Co-Built'],
-  },
-  {
-    value: 2,
-    label: ['Cohorts', 'per Year'],
-  },
-];
 
 const LEDGER_CAPS = CAPABILITIES.slice(0, 3);
 
@@ -123,35 +90,6 @@ export default function ServicesShowcase() {
           >
             {INTRO_COPY}
           </p>
-        </div>
-
-        <div className="services-reveal relative mb-16 sm:mb-20" data-services-reveal>
-          <div className="services-stats-grid">
-            {STATS.map((stat, idx) => (
-              <div key={stat.label.join('-')} className="services-stat-cell relative">
-                {idx > 0 && idx < 4 ? (
-                  <CropMark
-                    className={`services-crop-mark pointer-events-none absolute hidden sm:block ${
-                      idx === 1 ? '-left-[5px] top-3' : idx === 2 ? '-left-[5px] top-3' : ''
-                    }`}
-                  />
-                ) : null}
-                <p className="services-stat-value font-semibold tracking-[-0.04em] text-[var(--text)]">
-                  <EditorialStatCounter
-                    value={stat.value}
-                    prefix={stat.prefix ?? ''}
-                    accentSuffix={stat.accentSuffix ?? ''}
-                    suffix={stat.suffix ?? ''}
-                  />
-                </p>
-                <p className="services-stat-caption mt-3 font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.18em] text-[var(--text-muted)] sm:text-[11px]">
-                  {stat.label[0]}
-                  <br />
-                  {stat.label[1]}
-                </p>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="services-ledger grid grid-cols-1 gap-0 lg:grid-cols-3">

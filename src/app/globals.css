@@ -401,43 +401,6 @@ html:not(.dark) .hero-bg-video--light {
   line-height: 1.02;
 }
 
-.services-stat-value {
-  font-size: clamp(3rem, 6vw + 0.5rem, 6rem);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.services-stat-accent,
-.services-stat-prefix {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.services-stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-
-@media (min-width: 768px) {
-  .services-stats-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.services-stat-cell {
-  padding: 1.75rem 1.25rem 2rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-@media (min-width: 640px) {
-  .services-stat-cell {
-    padding: 2rem 1.75rem 2.25rem;
-  }
-}
-
 .services-ruler-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

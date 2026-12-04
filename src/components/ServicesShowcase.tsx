@@ -7,9 +7,6 @@ import BlueprintOrbits from '@/components/vectors/BlueprintOrbits';
 import ServiceCapabilityArt from '@/components/vectors/services/ServiceCapabilityArt';
 import { CAPABILITY_DISPLAY } from '@/components/vectors/services/displayTitles';
 
-const INTRO_COPY =
-  'CodeVentures combines product engineering, startup strategy, technical leadership, and practical growth support to turn ambitious ideas into viable businesses.';
-
 const LEDGER_CAPS = CAPABILITIES.slice(0, 3);
 
 export default function ServicesShowcase() {
@@ -63,7 +60,7 @@ export default function ServicesShowcase() {
           <BlueprintOrbits className="absolute -right-8 top-0 hidden h-[min(42vw,280px)] w-auto max-w-[55%] lg:block" />
 
           <div
-            className="services-reveal mb-10 grid grid-cols-12 gap-x-6 gap-y-8 lg:mb-14 lg:gap-y-10"
+            className="services-reveal mb-14 grid grid-cols-12 gap-x-6 gap-y-8 sm:mb-16 lg:gap-y-10"
             data-services-reveal
           >
             <div className="col-span-12 lg:col-span-4">
@@ -84,13 +81,6 @@ export default function ServicesShowcase() {
               </h2>
             </div>
           </div>
-
-          <p
-            className="services-reveal mb-14 max-w-[52ch] text-base leading-relaxed text-[var(--text-muted)] sm:mb-16 sm:text-lg"
-            data-services-reveal
-          >
-            {INTRO_COPY}
-          </p>
         </div>
 
         <div className="services-hexa-grid border-x border-[var(--line)]">

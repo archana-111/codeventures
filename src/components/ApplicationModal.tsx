@@ -39,9 +39,13 @@ export default function ApplicationModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div
+      className="cv-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md"
+      onClick={onClose}
+      role="presentation"
+    >
       <div
-        className="relative w-full max-w-xl rounded-[18px] bg-cv-elevated/95 backdrop-blur-xl border border-cv-border p-6 sm:p-8 overflow-y-auto max-h-[90vh]"
+        className="cv-modal-panel relative w-full max-w-xl rounded-[18px] bg-cv-elevated/95 backdrop-blur-xl border border-cv-border p-6 sm:p-8 overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <button

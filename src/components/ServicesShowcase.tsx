@@ -57,11 +57,8 @@ function ServiceCard({
       )}
       {light && (
         <div
-          className="pointer-events-none absolute inset-0 z-[2]"
-          style={{
-            background: darkTealGradient,
-            opacity: featured ? 0.42 : wide ? 0.36 : 0.32,
-          }}
+          className="service-card-teal-wash pointer-events-none absolute inset-0 z-[2]"
+          style={{ background: darkTealGradient }}
           aria-hidden
         />
       )}

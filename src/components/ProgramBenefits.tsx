@@ -40,7 +40,9 @@ export default function ProgramBenefits() {
       const sectionBox = section.getBoundingClientRect();
       const coreBox = core.getBoundingClientRect();
       const centerX = coreBox.left - sectionBox.left + coreBox.width / 2;
+      const centerY = coreBox.top - sectionBox.top + coreBox.height / 2;
       section.style.setProperty('--adv-overlay-w', `${centerX}px`);
+      section.style.setProperty('--adv-overlay-h', `${centerY}px`);
     };
 
     let raf = 0;
@@ -50,14 +52,18 @@ export default function ProgramBenefits() {
     };
 
     setOverlay();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(section);
     window.addEventListener('resize', onResize);
     ScrollTrigger.addEventListener('refresh', onResize);
 
     const clearOverlay = () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener('resize', onResize);
       ScrollTrigger.removeEventListener('refresh', onResize);
       section.style.removeProperty('--adv-overlay-w');
+      section.style.removeProperty('--adv-overlay-h');
     };
 
     const mm = gsap.matchMedia();
@@ -81,6 +87,7 @@ export default function ProgramBenefits() {
             el.style.opacity = '1';
             el.style.transform = el === coreRef.current ? 'translate(-50%, -50%)' : 'none';
           });
+          onResize();
           return;
         }
 

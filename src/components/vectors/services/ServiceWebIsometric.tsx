@@ -1,53 +1,44 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { HatchPattern, HexOutline, IsoCube, IsoGrid, ISO_STROKE } from './isometricShared';
+import React from 'react';
+import {
+  Crosshair,
+  GroundGuides,
+  HexFrameOpen,
+  ISO,
+  ISO_GUIDE,
+  IsoSlab,
+  StipplePattern,
+} from './isometricShared';
+import { useIsoDraw } from './useIsoDraw';
 
 export default function ServiceWebIsometric({ className = '' }: { className?: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDrawn(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e?.isIntersecting) {
-          setDrawn(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  const anim = drawn ? 'services-iso-draw is-drawn' : 'services-iso-draw';
+  const { ref, layer } = useIsoDraw();
 
   return (
     <svg
       ref={ref}
-      className={`text-[var(--text)] ${className}`}
+      className={`services-iso-svg text-[var(--text)] ${className}`}
       viewBox="0 0 240 240"
       aria-hidden
     >
       <defs>
-        <HatchPattern id="cv-hatch-web" />
+        <StipplePattern id="cv-stipple-web" />
       </defs>
-      <HexOutline className={anim} />
-      <IsoGrid className={anim} />
-      <g className={anim}>
-        <IsoCube x={88} y={138} h={18} hatchId="cv-hatch-web" hatchFace="right" />
-        <IsoCube x={116} y={138} h={32} hatchId="cv-hatch-web" hatchFace="top" />
+
+      <HexFrameOpen className={layer()} />
+      <GroundGuides className={layer(1)} />
+
+      <g className={layer(2)}>
+        <IsoSlab gx={86} gy={146} w={30} d={18} h={14} stippleId="cv-stipple-web" stippleOn="left" />
+        <IsoSlab gx={114} gy={144} w={34} d={20} h={28} stippleId="cv-stipple-web" stippleOn="top" />
       </g>
-      <g className={`${anim} opacity-70`}>
-        <path d="M98 92 L142 92 M120 78 L120 106" {...ISO_STROKE} />
-        <rect x="102" y="84" width="36" height="22" rx="2" {...ISO_STROKE} />
+
+      <g className={layer(3)}>
+        <path d="M 100 98 H 140" {...ISO_GUIDE} />
+        <path d="M 120 82 V 114" {...ISO_GUIDE} />
+        <rect x="104" y="86" width="32" height="20" rx="1.5" {...ISO} opacity={0.85} />
+        <Crosshair cx={120} cy={74} r={9} />
       </g>
     </svg>
   );

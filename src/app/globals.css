@@ -474,38 +474,60 @@ html:not(.dark) .hero-bg-video--light {
   font-size: clamp(2.75rem, 5vw + 0.5rem, 4.25rem);
 }
 
-.services-hexa-art {
-  opacity: 0.92;
+.services-iso-svg {
+  opacity: 0.72;
 }
 
-.dark .services-hexa-art {
-  opacity: 0.88;
+.dark .services-iso-svg {
+  opacity: 0.82;
 }
 
-.services-iso-draw {
+.services-iso-draw path,
+.services-iso-draw line,
+.services-iso-draw rect,
+.services-iso-draw circle,
+.services-iso-draw polygon {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  fill-opacity: 0;
 }
 
-.services-iso-draw.is-drawn {
+.services-iso-draw.is-drawn path,
+.services-iso-draw.is-drawn line,
+.services-iso-draw.is-drawn rect,
+.services-iso-draw.is-drawn circle,
+.services-iso-draw.is-drawn polygon {
   stroke-dashoffset: 0;
-  fill-opacity: 1;
-  transition: stroke-dashoffset 1s ease-out, fill-opacity 0.6s ease-out;
+  transition: stroke-dashoffset 0.95s ease-out;
 }
 
-.services-hexa-col .services-iso-draw.is-drawn:nth-child(2) {
-  transition-delay: 0.08s;
+.services-iso-draw--d1.is-drawn path,
+.services-iso-draw--d1.is-drawn line,
+.services-iso-draw--d1.is-drawn rect,
+.services-iso-draw--d1.is-drawn circle {
+  transition-delay: 0.12s;
 }
 
-.services-hexa-col .services-iso-draw.is-drawn:nth-child(3) {
-  transition-delay: 0.14s;
+.services-iso-draw--d2.is-drawn path,
+.services-iso-draw--d2.is-drawn line,
+.services-iso-draw--d2.is-drawn rect,
+.services-iso-draw--d2.is-drawn circle {
+  transition-delay: 0.22s;
+}
+
+.services-iso-draw--d3.is-drawn path,
+.services-iso-draw--d3.is-drawn line,
+.services-iso-draw--d3.is-drawn rect,
+.services-iso-draw--d3.is-drawn circle {
+  transition-delay: 0.34s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-iso-draw {
+  .services-iso-draw path,
+  .services-iso-draw line,
+  .services-iso-draw rect,
+  .services-iso-draw circle,
+  .services-iso-draw polygon {
     stroke-dashoffset: 0;
-    fill-opacity: 1;
     transition: none;
   }
 }

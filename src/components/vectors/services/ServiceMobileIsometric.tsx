@@ -1,67 +1,50 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import { HatchPattern, HexOutline, IsoCube, IsoGrid, ISO_STROKE } from './isometricShared';
+import React from 'react';
+import {
+  GroundGuides,
+  HexFrameOpen,
+  ISO,
+  ISO_GUIDE,
+  IsoSlab,
+  Node,
+  StipplePattern,
+} from './isometricShared';
+import { useIsoDraw } from './useIsoDraw';
 
 export default function ServiceMobileIsometric({ className = '' }: { className?: string }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setDrawn(true);
-      return;
-    }
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e?.isIntersecting) {
-          setDrawn(true);
-          obs.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, []);
-
-  const anim = drawn ? 'services-iso-draw is-drawn' : 'services-iso-draw';
+  const { ref, layer } = useIsoDraw();
 
   return (
     <svg
       ref={ref}
-      className={`text-[var(--text)] ${className}`}
+      className={`services-iso-svg text-[var(--text)] ${className}`}
       viewBox="0 0 240 240"
       aria-hidden
     >
       <defs>
-        <HatchPattern id="cv-hatch-mobile" />
+        <StipplePattern id="cv-stipple-mobile" />
       </defs>
-      <HexOutline className={anim} />
-      <IsoGrid className={anim} />
-      <g className={anim}>
-        <IsoCube x={78} y={142} h={16} />
-        <IsoCube x={104} y={138} h={28} hatchId="cv-hatch-mobile" hatchFace="right" />
-        <IsoCube x={130} y={136} h={44} hatchId="cv-hatch-mobile" hatchFace="top" />
-        <IsoCube x={118} y={118} h={12} hatchId="cv-hatch-mobile" hatchFace="left" />
+
+      <HexFrameOpen className={layer()} />
+      <GroundGuides className={layer(1)} />
+
+      <g className={layer(2)} opacity={0.9}>
+        <rect x="132" y="58" width="14" height="88" rx="2" {...ISO} opacity={0.5} />
+        <IsoSlab gx={76} gy={150} w={26} d={14} h={12} />
+        <IsoSlab gx={100} gy={146} w={30} d={18} h={26} stippleId="cv-stipple-mobile" stippleOn="right" />
+        <IsoSlab gx={126} gy={142} w={32} d={20} h={40} stippleId="cv-stipple-mobile" stippleOn="top" />
+        <IsoSlab gx={114} gy={118} w={20} d={12} h={10} stippleId="cv-stipple-mobile" stippleOn="left" />
       </g>
-      <g className={`${anim} opacity-75`}>
-        <path d="M168 76 Q184 88 168 100" {...ISO_STROKE} />
-        <path d="M176 68 Q196 88 176 108" {...ISO_STROKE} />
-        <circle cx="168" cy="88" r="2" fill="currentColor" />
+
+      <g className={layer(3)}>
+        <rect x="110" y="64" width="26" height="42" rx="3" {...ISO} opacity={0.88} />
+        <path d="M 118 100 H 128" {...ISO} opacity={0.65} />
+        <path d="M 164 70 Q 182 86 164 102" {...ISO} opacity={0.75} />
+        <path d="M 172 60 Q 196 86 172 112" {...ISO_GUIDE} />
+        <Node cx={164} cy={86} r={2.5} />
+        <path d="M 64 88 H 100" {...ISO_GUIDE} />
       </g>
-      <rect
-        x="112"
-        y="68"
-        width="28"
-        height="44"
-        rx="4"
-        className={anim}
-        {...ISO_STROKE}
-      />
-      <line x1="120" y1="104" x2="132" y2="104" className={anim} {...ISO_STROKE} />
     </svg>
   );
 }

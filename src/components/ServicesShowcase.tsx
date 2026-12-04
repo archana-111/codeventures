@@ -127,7 +127,7 @@ export default function ServicesShowcase() {
 
                   <ServiceCapabilityArt
                     previewType={cap.previewType}
-                    className="services-hexa-art mx-auto mt-8 h-auto w-full max-w-[220px] sm:max-w-[260px]"
+                    className="mx-auto mt-8 h-auto w-full max-w-[200px] sm:max-w-[240px]"
                   />
 
                   <p className="mt-8 max-w-[28ch] text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">

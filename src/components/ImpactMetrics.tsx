@@ -1,60 +1,8 @@
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-// Counter hook that replicates the exact HyKr intersection counter animation
-function NumberCounter({
-  value,
-  prefix = '',
-  suffix = '',
-  duration = 1800,
-}: {
-  value: number;
-  prefix?: string;
-  suffix?: string;
-  duration?: number;
-}) {
-  const [count, setCount] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !started.current) {
-            started.current = true;
-            const startTime = performance.now();
-            const frame = (now: number) => {
-              const p = Math.min(1, (now - startTime) / duration);
-              const ease = 1 - Math.pow(1 - p, 3);
-              setCount(Math.round(value * ease));
-              if (p < 1) requestAnimationFrame(frame);
-            };
-            requestAnimationFrame(frame);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [value, duration]);
-
-  return (
-    <span ref={ref}>
-      {prefix}
-      {count}
-      {suffix}
-    </span>
-  );
-}
-
 // 6 Ascending Milestone Nodes along the mountain ridge (exact coordinates from HyKr)
 const CHIP_WIDTH = 290;
 const X_OFFSET = 110;
@@ -245,62 +193,7 @@ export default function ImpactMetrics() {
 
   return (
     <div id="credibility" className="relative w-full">
-      {/* 1. HyKr-Style 4-Stat Strip */}
-      <section className="hero-stats">
-        <div className="site-wrap w-full">
-          <div className="hstats-grid">
-            {/* Stat 1 */}
-            <div className="hstat">
-              <div className="hstat-num">
-                <NumberCounter value={1} prefix="$" suffix="B+" />
-              </div>
-              <div className="hstat-label">
-                Portfolio
-                <br />
-                Valuation
-              </div>
-            </div>
-
-            {/* Stat 2 */}
-            <div className="hstat">
-              <div className="hstat-num">
-                <NumberCounter value={20} suffix="+" />
-              </div>
-              <div className="hstat-label">
-                Years Operator
-                <br />
-                Experience
-              </div>
-            </div>
-
-            {/* Stat 3 */}
-            <div className="hstat">
-              <div className="hstat-num">
-                <NumberCounter value={50} suffix="+" />
-              </div>
-              <div className="hstat-label">
-                Startups
-                <br />
-                Co-Built
-              </div>
-            </div>
-
-            {/* Stat 4 */}
-            <div className="hstat">
-              <div className="hstat-num">
-                <NumberCounter value={2} />
-              </div>
-              <div className="hstat-label">
-                Cohorts
-                <br />
-                per Year
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. HyKr Exact Pinned Studio Canvas (Desktop & Tablet) */}
+      {/* HyKr Exact Pinned Studio Canvas (Desktop & Tablet) */}
       <div ref={wrapRef} className="sst-wrap" data-no-motion="true">
         <section id="studio" ref={canvasRef} className="studio sst-canvas">
           {/* Studio Feature Background */}

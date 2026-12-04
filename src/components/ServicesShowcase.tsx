@@ -1,209 +1,235 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { CAPABILITIES, type CapabilityItem } from '@/data/codeventures-data';
-import { useTheme } from '@/components/ThemeProvider';
+import { CAPABILITIES } from '@/data/codeventures-data';
+import EditorialStatCounter from '@/components/EditorialStatCounter';
+import SectionDivider from '@/components/vectors/SectionDivider';
+import BlueprintOrbits from '@/components/vectors/BlueprintOrbits';
+import CropMark from '@/components/vectors/CropMark';
+import LineBulletIcon from '@/components/vectors/LineBulletIcon';
 
-const DARK_TEAL_GRADIENT = {
-  featured:
-    'radial-gradient(ellipse 140% 90% at 50% -8%, #7ff5e0 0%, #00BFA5 28%, rgba(0,191,165,0.18) 52%, transparent 70%)',
-  tall:
-    'radial-gradient(ellipse 135% 88% at 22% -10%, #7ff5e0 0%, #00BFA5 26%, rgba(0,191,165,0.17) 50%, transparent 72%)',
-  compact:
-    'radial-gradient(ellipse 125% 82% at 78% -8%, #7ff5e0 0%, #00BFA5 24%, rgba(0,191,165,0.15) 48%, transparent 70%)',
-} as const;
+const INTRO_COPY =
+  'CodeVentures combines product engineering, startup strategy, technical leadership, and practical growth support to turn ambitious ideas into viable businesses.';
 
-function ServiceCard({
-  cap,
-  variant,
-  wide = false,
-  className = '',
-  siteLight,
-}: {
-  cap: CapabilityItem;
-  variant: 'light' | 'featured';
-  wide?: boolean;
-  className?: string;
-  siteLight: boolean;
-}) {
-  const featured = variant === 'featured';
-  const light = siteLight;
-  const darkTealGradient = featured
-    ? DARK_TEAL_GRADIENT.featured
-    : wide
-      ? DARK_TEAL_GRADIENT.tall
-      : DARK_TEAL_GRADIENT.compact;
+type ServicesStat = {
+  value: number;
+  label: readonly [string, string];
+  prefix?: string;
+  accentSuffix?: string;
+  suffix?: string;
+};
 
-  return (
-    <article
-      className={`relative flex h-full min-h-0 flex-col overflow-hidden rounded-[28px] p-7 sm:p-8 lg:p-9 ${
-        light
-          ? `service-card-light cv-surface-card text-cv-fg ${featured ? 'service-card-light--featured' : ''}`
-          : 'bg-[#0a0c10] text-white border border-cv-border-subtle'
-      } ${featured ? 'min-h-[560px]' : ''} ${className}`}
-    >
-      {light && (
-        <Image
-          src="/assets/services-card-arcs.jpg"
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          className="service-card-art pointer-events-none z-0 object-cover object-right-bottom"
-        />
-      )}
-      {light && (
-        <div className="service-card-scrim pointer-events-none absolute inset-0 z-[1]" aria-hidden />
-      )}
-      {light && (
-        <div
-          className="service-card-teal-wash pointer-events-none absolute inset-0 z-[2]"
-          style={{ background: darkTealGradient }}
-          aria-hidden
-        />
-      )}
-      {!light && (
-        <>
-          <div
-            className="pointer-events-none absolute inset-0 z-0"
-            style={{ background: darkTealGradient }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0a0c10]/15 via-[#0a0c10]/45 to-[#0a0c10]/92"
-            aria-hidden
-          />
-        </>
-      )}
-      {featured && (
-        <p
-          className={`relative z-10 mb-auto text-[13px] font-medium ${
-            light ? 'text-cv-fg-muted' : 'text-white/60'
-          }`}
-        >
-          {cap.number}
-        </p>
-      )}
+const STATS: ServicesStat[] = [
+  {
+    value: 1,
+    prefix: '$',
+    accentSuffix: 'B+',
+    label: ['Portfolio', 'Valuation'],
+  },
+  {
+    value: 20,
+    accentSuffix: '+',
+    label: ['Years Operator', 'Experience'],
+  },
+  {
+    value: 50,
+    accentSuffix: '+',
+    label: ['Startups', 'Co-Built'],
+  },
+  {
+    value: 2,
+    label: ['Cohorts', 'per Year'],
+  },
+];
 
-      <div
-        className={`relative z-[2] flex min-h-0 flex-1 flex-col ${
-          featured ? 'mt-auto justify-end' : wide ? 'justify-between gap-8 lg:gap-10' : ''
-        }`}
-      >
-        <div className={wide ? 'max-w-xl shrink-0' : ''}>
-          {!featured && (
-            <p
-              className={`mb-5 text-[13px] font-medium ${
-                light ? 'text-cv-fg-muted' : 'text-white/60'
-              }`}
-            >
-              {cap.number}
-            </p>
-          )}
-
-          <h3
-            className={`text-[28px] font-bold leading-[1.08] tracking-[-0.035em] sm:text-[32px] lg:text-[36px] ${
-              light ? 'text-cv-fg' : 'text-white'
-            }`}
-          >
-            {cap.title}
-          </h3>
-
-          <p
-            className={`mt-4 text-[15px] font-medium leading-snug ${
-              light ? 'text-cv-fg' : 'text-white/85'
-            }`}
-          >
-            {cap.tagline}
-          </p>
-
-          <p
-            className={`mt-3 text-sm leading-relaxed sm:text-[15px] ${
-              wide ? 'max-w-xl' : 'max-w-md'
-            } ${light ? 'text-cv-fg-subtle' : 'text-white/65'}`}
-          >
-            {cap.description}
-          </p>
-        </div>
-
-        <div className={`${wide ? 'mt-auto w-full lg:max-w-none' : 'mt-6'}`}>
-          <ul className={`space-y-2.5 ${wide ? 'sm:columns-2 sm:gap-x-10' : ''}`}>
-            {cap.deliverables.map((item) => (
-              <li
-                key={item}
-                className={`flex items-start gap-2.5 text-sm leading-snug ${
-                  wide ? 'break-inside-avoid mb-2.5' : ''
-                } ${light ? 'text-cv-fg-subtle' : 'text-white/75'}`}
-              >
-                <span
-                  className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${
-                    light ? 'bg-[#00BFA5]' : 'bg-white/80'
-                  }`}
-                />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {cap.tags.map((tag) => (
-              <span
-                key={tag}
-                className={`rounded-full px-3 py-1 text-xs ${
-                  light
-                    ? 'bg-cv-elevated text-cv-fg-muted ring-1 ring-cv-border-subtle'
-                    : 'bg-white/10 text-white/75'
-                }`}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
-  );
-}
+const LEDGER_CAPS = CAPABILITIES.slice(0, 3);
 
 export default function ServicesShowcase() {
-  const [web, deep, mobile] = CAPABILITIES;
-  const { theme } = useTheme();
-  const siteLight = theme === 'light';
+  const sectionRef = useRef<HTMLElement>(null);
+  const revealFired = useRef(false);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = root.querySelectorAll<HTMLElement>('[data-services-reveal]');
+
+    if (reduced) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (revealFired.current) return;
+          revealFired.current = true;
+
+          items.forEach((el, idx) => {
+            window.setTimeout(() => el.classList.add('is-visible'), idx * 70);
+          });
+          observer.disconnect();
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -5% 0px' }
+    );
+
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       id="services"
-      className="relative border-t border-cv-border-subtle bg-cv-page py-24 sm:py-32 lg:py-40"
+      ref={sectionRef}
+      className="services-editorial relative bg-[var(--bg)] text-[var(--text)]"
     >
-      <div className="site-wrap">
-        <div className="mb-12 max-w-3xl lg:mb-16">
-          <p className="mb-5 text-sm font-medium text-[#00BFA5]">Why CodeVentures</p>
-          <h2 className="mb-6 text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-cv-fg sm:text-5xl md:text-6xl lg:text-[64px]">
-            More than developers.
-            <br />
-            Your partners in building.
-          </h2>
-          <p className="max-w-xl text-base font-normal leading-relaxed text-cv-fg-subtle sm:text-lg lg:text-xl">
-            CodeVentures combines product engineering, startup strategy,
-            technical leadership, and practical growth support to turn
-            ambitious ideas into viable businesses.
+      <div className="py-24 sm:py-28 lg:py-32">
+        <SectionDivider />
+      </div>
+
+      <div className="site-wrap services-editorial-inner mx-auto w-full max-w-[1280px] px-[var(--site-gutter)] pb-8 sm:pb-12">
+        <div className="relative">
+          <BlueprintOrbits className="absolute -right-8 top-0 hidden h-[min(42vw,280px)] w-auto max-w-[55%] lg:block" />
+
+          <div
+            className="services-reveal mb-10 grid grid-cols-12 gap-x-6 gap-y-8 lg:mb-14 lg:gap-y-10"
+            data-services-reveal
+          >
+            <div className="col-span-12 lg:col-span-4">
+              <p className="services-eyebrow flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+                <span
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                  aria-hidden
+                />
+                Why CodeVentures
+              </p>
+            </div>
+
+            <div className="col-span-12 lg:col-span-8">
+              <h2 className="services-display-heading font-bold tracking-[-0.04em] text-[var(--text)]">
+                More than developers.
+                <br />
+                <span className="text-[var(--text-muted)]">Your partners in building.</span>
+              </h2>
+            </div>
+          </div>
+
+          <p
+            className="services-reveal mb-14 max-w-[52ch] text-base leading-relaxed text-[var(--text-muted)] sm:mb-16 sm:text-lg"
+            data-services-reveal
+          >
+            {INTRO_COPY}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
-          <ServiceCard cap={web} variant="light" wide siteLight={siteLight} className="lg:row-span-2" />
-          <ServiceCard cap={deep} variant="featured" siteLight={siteLight} className="lg:row-span-2" />
-          <div className="services-orbs-tile relative min-h-[240px] overflow-hidden rounded-[28px] bg-black lg:min-h-[280px]">
-            <Image
-              src="/assets/services-orbs.jpg"
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 33vw, 100vw"
-              className="services-orbs-art object-cover"
-            />
+        <div className="services-reveal relative mb-16 sm:mb-20" data-services-reveal>
+          <div className="services-stats-grid">
+            {STATS.map((stat, idx) => (
+              <div key={stat.label.join('-')} className="services-stat-cell relative">
+                {idx > 0 && idx < 4 ? (
+                  <CropMark
+                    className={`services-crop-mark pointer-events-none absolute hidden sm:block ${
+                      idx === 1 ? '-left-[5px] top-3' : idx === 2 ? '-left-[5px] top-3' : ''
+                    }`}
+                  />
+                ) : null}
+                <p className="services-stat-value font-semibold tracking-[-0.04em] text-[var(--text)]">
+                  <EditorialStatCounter
+                    value={stat.value}
+                    prefix={stat.prefix ?? ''}
+                    accentSuffix={stat.accentSuffix ?? ''}
+                    suffix={stat.suffix ?? ''}
+                  />
+                </p>
+                <p className="services-stat-caption mt-3 font-mono text-[10px] font-medium uppercase leading-relaxed tracking-[0.18em] text-[var(--text-muted)] sm:text-[11px]">
+                  {stat.label[0]}
+                  <br />
+                  {stat.label[1]}
+                </p>
+              </div>
+            ))}
           </div>
-          <ServiceCard cap={mobile} variant="light" siteLight={siteLight} />
         </div>
+
+        <div
+          className="services-reveal services-orbs-frame relative mb-16 aspect-[2.4/1] w-full overflow-hidden rounded-2xl border border-[var(--line)] sm:mb-20 lg:aspect-[21/8]"
+          data-services-reveal
+        >
+          <Image
+            src="/assets/services-orbs.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1280px) 1280px, 100vw"
+            className="services-orbs-editorial object-cover"
+          />
+          <div className="services-orbs-editorial-overlay pointer-events-none absolute inset-0" aria-hidden />
+        </div>
+
+        <div className="services-ledger grid grid-cols-1 gap-0 lg:grid-cols-3">
+          {LEDGER_CAPS.map((cap, idx) => (
+            <article
+              key={cap.id}
+              className={`services-ledger-col group services-reveal ${
+                idx > 0 ? 'border-t border-[var(--line)] lg:border-t-0 lg:border-l' : ''
+              }`}
+              data-services-reveal
+            >
+              <div className="relative h-px w-full overflow-hidden bg-[var(--line)]">
+                <span
+                  className="absolute inset-0 origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-500 ease-out group-hover:scale-x-100"
+                  aria-hidden
+                />
+              </div>
+
+              <div className="px-0 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+                <p className="font-mono text-4xl font-medium tracking-tight text-[var(--text-muted)] transition-colors duration-300 group-hover:text-[var(--accent)] sm:text-5xl">
+                  {cap.number}
+                </p>
+
+                <h3 className="mt-6 text-xl font-semibold tracking-[-0.03em] text-[var(--text)] sm:text-2xl">
+                  {cap.title}
+                </h3>
+                <p className="mt-2 text-sm font-medium leading-snug text-[var(--text)] sm:text-[15px]">
+                  {cap.tagline}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                  {cap.description}
+                </p>
+
+                <ul className="mt-6 space-y-3">
+                  {cap.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm leading-snug text-[var(--text-muted)]"
+                    >
+                      <LineBulletIcon />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {cap.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[var(--line)] px-3 py-1 text-xs text-[var(--text-muted)]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div className="py-24 sm:py-28 lg:py-32">
+        <SectionDivider />
       </div>
     </section>
   );

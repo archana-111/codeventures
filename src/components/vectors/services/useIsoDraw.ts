@@ -20,14 +20,11 @@ export function useIsoDraw() {
           obs.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
-  const layer = (delay = 0) =>
-    drawn ? `services-iso-draw is-drawn${delay ? ` services-iso-draw--d${delay}` : ''}` : 'services-iso-draw';
-
-  return { ref, drawn, layer };
+  return { ref, drawn };
 }

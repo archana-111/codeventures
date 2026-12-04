@@ -115,7 +115,7 @@ export default function ServicesShowcase() {
 
                   <h3 className="sr-only">{cap.title}</h3>
                   <p
-                    className="services-hexa-display mt-6 font-bold uppercase leading-[0.92] tracking-[-0.02em] text-[var(--text)]"
+                    className="mt-6 font-bold uppercase leading-[0.94] tracking-[-0.03em] text-[clamp(1.75rem,2.6vw,2.75rem)] text-[var(--text)]"
                     aria-hidden
                   >
                     {display.display.map((line) => (
@@ -127,7 +127,7 @@ export default function ServicesShowcase() {
 
                   <ServiceCapabilityArt
                     previewType={cap.previewType}
-                    className="mx-auto mt-8 h-auto w-full max-w-[200px] sm:max-w-[240px]"
+                    className="mx-auto mt-8 h-auto w-full max-w-[224px] sm:max-w-[264px]"
                   />
 
                   <p className="mt-8 max-w-[28ch] text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">

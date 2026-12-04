@@ -2,18 +2,28 @@
 
 import React from 'react';
 import {
-  GroundGuides,
-  HexFrameOpen,
-  ISO,
-  ISO_GUIDE,
-  IsoSlab,
-  Node,
-  StipplePattern,
+  IsoBlock,
+  IsoCluster,
+  IsoHatchDefs,
+  IsoHexShell,
 } from './isometricShared';
 import { useIsoDraw } from './useIsoDraw';
 
+/** 03 — Mobile Apps: full-scale 3x3 sculpted skyline filling the hex volume */
+const MOBILE_BLOCKS: IsoBlock[] = [
+  { x: 0, y: 0, h: 2.15 },
+  { x: 1, y: 0, h: 2.55 },
+  { x: 0, y: 1, h: 2.35 },
+  { x: 2, y: 0, h: 1.92 },
+  { x: 1, y: 1, h: 2.8, accent: true },
+  { x: 0, y: 2, h: 1.65 },
+  { x: 2, y: 1, h: 2.42 },
+  { x: 1, y: 2, h: 2.05 },
+  { x: 2, y: 2, h: 1.08 },
+];
+
 export default function ServiceMobileIsometric({ className = '' }: { className?: string }) {
-  const { ref, layer } = useIsoDraw();
+  const { ref, drawn } = useIsoDraw();
 
   return (
     <svg
@@ -22,29 +32,13 @@ export default function ServiceMobileIsometric({ className = '' }: { className?:
       viewBox="0 0 240 240"
       aria-hidden
     >
-      <defs>
-        <StipplePattern id="cv-stipple-mobile" />
-      </defs>
-
-      <HexFrameOpen className={layer()} />
-      <GroundGuides className={layer(1)} />
-
-      <g className={layer(2)} opacity={0.9}>
-        <rect x="132" y="58" width="14" height="88" rx="2" {...ISO} opacity={0.5} />
-        <IsoSlab gx={76} gy={150} w={26} d={14} h={12} />
-        <IsoSlab gx={100} gy={146} w={30} d={18} h={26} stippleId="cv-stipple-mobile" stippleOn="right" />
-        <IsoSlab gx={126} gy={142} w={32} d={20} h={40} stippleId="cv-stipple-mobile" stippleOn="top" />
-        <IsoSlab gx={114} gy={118} w={20} d={12} h={10} stippleId="cv-stipple-mobile" stippleOn="left" />
-      </g>
-
-      <g className={layer(3)}>
-        <rect x="110" y="64" width="26" height="42" rx="3" {...ISO} opacity={0.88} />
-        <path d="M 118 100 H 128" {...ISO} opacity={0.65} />
-        <path d="M 164 70 Q 182 86 164 102" {...ISO} opacity={0.75} />
-        <path d="M 172 60 Q 196 86 172 112" {...ISO_GUIDE} />
-        <Node cx={164} cy={86} r={2.5} />
-        <path d="M 64 88 H 100" {...ISO_GUIDE} />
-      </g>
+      <IsoHatchDefs id="cv-mobile" />
+      <IsoHexShell drawClass={drawn ? 'services-iso-hex is-drawn' : 'services-iso-hex'} />
+      <IsoCluster
+        blocks={MOBILE_BLOCKS}
+        hatchId="cv-mobile"
+        className={drawn ? 'services-iso-blocks is-drawn' : 'services-iso-blocks'}
+      />
     </svg>
   );
 }

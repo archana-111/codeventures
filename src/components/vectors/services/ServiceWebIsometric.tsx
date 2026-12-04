@@ -2,18 +2,23 @@
 
 import React from 'react';
 import {
-  Crosshair,
-  GroundGuides,
-  HexFrameOpen,
-  ISO,
-  ISO_GUIDE,
-  IsoSlab,
-  StipplePattern,
+  IsoBlock,
+  IsoCluster,
+  IsoHatchDefs,
+  IsoHexShell,
 } from './isometricShared';
 import { useIsoDraw } from './useIsoDraw';
 
+/** 01 — Web Platforms: clean modular foundations rising from an open 3x3 lattice */
+const WEB_BLOCKS: IsoBlock[] = [
+  { x: 0, y: 0, h: 1.55, accent: true },
+  { x: 0, y: 1, h: 0.78 },
+  { x: 1, y: 0, h: 0.62 },
+  { x: 2, y: 1, h: 0.72 },
+];
+
 export default function ServiceWebIsometric({ className = '' }: { className?: string }) {
-  const { ref, layer } = useIsoDraw();
+  const { ref, drawn } = useIsoDraw();
 
   return (
     <svg
@@ -22,24 +27,13 @@ export default function ServiceWebIsometric({ className = '' }: { className?: st
       viewBox="0 0 240 240"
       aria-hidden
     >
-      <defs>
-        <StipplePattern id="cv-stipple-web" />
-      </defs>
-
-      <HexFrameOpen className={layer()} />
-      <GroundGuides className={layer(1)} />
-
-      <g className={layer(2)}>
-        <IsoSlab gx={86} gy={146} w={30} d={18} h={14} stippleId="cv-stipple-web" stippleOn="left" />
-        <IsoSlab gx={114} gy={144} w={34} d={20} h={28} stippleId="cv-stipple-web" stippleOn="top" />
-      </g>
-
-      <g className={layer(3)}>
-        <path d="M 100 98 H 140" {...ISO_GUIDE} />
-        <path d="M 120 82 V 114" {...ISO_GUIDE} />
-        <rect x="104" y="86" width="32" height="20" rx="1.5" {...ISO} opacity={0.85} />
-        <Crosshair cx={120} cy={74} r={9} />
-      </g>
+      <IsoHatchDefs id="cv-web" />
+      <IsoHexShell drawClass={drawn ? 'services-iso-hex is-drawn' : 'services-iso-hex'} />
+      <IsoCluster
+        blocks={WEB_BLOCKS}
+        hatchId="cv-web"
+        className={drawn ? 'services-iso-blocks is-drawn' : 'services-iso-blocks'}
+      />
     </svg>
   );
 }

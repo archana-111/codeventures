@@ -470,65 +470,67 @@ html:not(.dark) .hero-bg-video--light {
   }
 }
 
-.services-hexa-display {
-  font-size: clamp(2.75rem, 5vw + 0.5rem, 4.25rem);
-}
-
 .services-iso-svg {
-  opacity: 0.72;
+  overflow: visible;
+  opacity: 0.95;
 }
 
-.dark .services-iso-svg {
-  opacity: 0.82;
-}
-
-.services-iso-draw path,
-.services-iso-draw line,
-.services-iso-draw rect,
-.services-iso-draw circle,
-.services-iso-draw polygon {
+.services-iso-hex {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
 
-.services-iso-draw.is-drawn path,
-.services-iso-draw.is-drawn line,
-.services-iso-draw.is-drawn rect,
-.services-iso-draw.is-drawn circle,
-.services-iso-draw.is-drawn polygon {
+.services-iso-hex.is-drawn {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.95s ease-out;
+  transition: stroke-dashoffset 0.95s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.services-iso-draw--d1.is-drawn path,
-.services-iso-draw--d1.is-drawn line,
-.services-iso-draw--d1.is-drawn rect,
-.services-iso-draw--d1.is-drawn circle {
-  transition-delay: 0.12s;
+.services-iso-blocks {
+  opacity: 0;
+  transform: translateY(10px);
 }
 
-.services-iso-draw--d2.is-drawn path,
-.services-iso-draw--d2.is-drawn line,
-.services-iso-draw--d2.is-drawn rect,
-.services-iso-draw--d2.is-drawn circle {
-  transition-delay: 0.22s;
+.services-iso-blocks.is-drawn {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.7s ease-out 0.14s,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
 }
 
-.services-iso-draw--d3.is-drawn path,
-.services-iso-draw--d3.is-drawn line,
-.services-iso-draw--d3.is-drawn rect,
-.services-iso-draw--d3.is-drawn circle {
-  transition-delay: 0.34s;
+.services-iso-nodes {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.services-iso-nodes.is-drawn {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.6s ease-out 0.32s,
+    transform 0.65s ease-out 0.32s;
+}
+
+.services-hexa-col .services-iso-accent-prism {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.services-hexa-col:hover .services-iso-accent-prism {
+  transform: translateY(-4px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .services-iso-draw path,
-  .services-iso-draw line,
-  .services-iso-draw rect,
-  .services-iso-draw circle,
-  .services-iso-draw polygon {
+  .services-iso-hex,
+  .services-iso-blocks,
+  .services-iso-nodes {
     stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
     transition: none;
+  }
+
+  .services-hexa-col:hover .services-iso-accent-prism {
+    transform: none;
   }
 }
 

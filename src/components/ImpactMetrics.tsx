@@ -3,13 +3,13 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-// 6 Ascending Milestone Nodes along the mountain ridge (exact coordinates from HyKr)
-const CHIP_WIDTH = 290;
-const X_OFFSET = 110;
+// 6 Ascending Milestone Pillars (symmetric 10cqw margins with 42u gap between pillars)
+const CHIP_WIDTH = 250;
+const X_OFFSET = 0;
 
 const NODES = [
   {
-    x: 143,
+    x: 214,
     top: 1199,
     h: 176,
     dotY: 1113,
@@ -23,7 +23,7 @@ const NODES = [
     ),
   },
   {
-    x: 433,
+    x: 506,
     top: 1012,
     h: 187,
     dotY: 942,
@@ -37,7 +37,7 @@ const NODES = [
     ),
   },
   {
-    x: 723,
+    x: 798,
     top: 846,
     h: 166,
     dotY: 747,
@@ -51,7 +51,7 @@ const NODES = [
     ),
   },
   {
-    x: 1013,
+    x: 1090,
     top: 679,
     h: 167,
     dotY: 560,
@@ -67,7 +67,7 @@ const NODES = [
     ),
   },
   {
-    x: 1303,
+    x: 1382,
     top: 519,
     h: 160,
     dotY: 356,
@@ -81,7 +81,7 @@ const NODES = [
     ),
   },
   {
-    x: 1593,
+    x: 1674,
     top: 340,
     h: 179,
     dotY: 198,
@@ -196,23 +196,6 @@ export default function ImpactMetrics() {
       {/* HyKr Exact Pinned Studio Canvas (Desktop & Tablet) */}
       <div ref={wrapRef} className="sst-wrap" data-no-motion="true">
         <section id="studio" ref={canvasRef} className="studio sst-canvas">
-          {/* Studio Feature Background */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/assets/studio-forms.jpg"
-            alt=""
-            className="sst-bg sst-bg-theme-dark"
-            loading="lazy"
-          />
-          <img
-            src="/assets/studio-forms-light.jpg"
-            alt="CodeVentures geometric studio forms"
-            className="sst-bg sst-bg-theme-light"
-            loading="lazy"
-          />
-          <div className="sst-bg-overlay sst-bg-overlay-theme-dark" aria-hidden="true" />
-          <div className="sst-bg-overlay sst-bg-overlay--light sst-bg-overlay-theme-light" aria-hidden="true" />
-
           {/* 6 Ascending Stems & Concentric Marker Dots */}
           {NODES.map((node, idx) => (
             <span key={`node-${node.x}`}>
@@ -302,17 +285,6 @@ export default function ImpactMetrics() {
             </div>
           ))}
         </div>
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/studio-forms.jpg" alt="" className="sst-m-art sst-bg-theme-dark" loading="lazy" />
-        <img
-          src="/assets/studio-forms-light.jpg"
-          alt="CodeVentures geometric studio forms"
-          className="sst-m-art sst-bg-theme-light"
-          loading="lazy"
-        />
-        <div className="sst-m-overlay sst-bg-overlay-theme-dark" aria-hidden="true" />
-        <div className="sst-m-overlay sst-m-overlay--light sst-bg-overlay-theme-light" aria-hidden="true" />
       </section>
     </div>
   );

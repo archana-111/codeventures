@@ -851,8 +851,8 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   position: relative;
   overflow: hidden;
   background: var(--cv-page);
-  padding: 72px 20px 48px;
-  min-height: 100vh;
+  padding: 72px 20px 64px;
+  min-height: auto;
   box-sizing: border-box;
 }
 
@@ -895,13 +895,13 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   position: relative;
   z-index: 2;
   margin-top: 28px;
-  padding-bottom: 240px;
+  padding-bottom: 12px;
 }
 
 .sst-m-row {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 18px;
 }
 
 .sst-m-dot {

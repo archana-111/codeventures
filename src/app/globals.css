@@ -1619,22 +1619,6 @@ html:not(.dark) .portfolio-card {
   box-shadow: var(--cv-shadow-card);
 }
 
-html:not(.dark) .portfolio-card-glow {
-  opacity: 0.32;
-}
-
-html.dark .portfolio-card-glow {
-  opacity: 1;
-}
-
-html:not(.dark) .portfolio-vignette-dark {
-  display: none;
-}
-
-html.dark .portfolio-vignette-light {
-  display: none;
-}
-
 html:not(.dark) .portfolio-card-title {
   color: var(--cv-fg);
 }
@@ -1782,10 +1766,6 @@ html:not(.dark) .portfolio-card:hover {
   box-shadow:
     0 1px 0 rgba(12, 14, 18, 0.04),
     0 10px 26px rgba(12, 14, 18, 0.07);
-}
-
-html:not(.dark) .portfolio-card-glow {
-  opacity: 0.2;
 }
 
 html:not(.dark) .portfolio-spotlight-media {

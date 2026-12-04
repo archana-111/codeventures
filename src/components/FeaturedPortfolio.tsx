@@ -3,54 +3,18 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '@/data/codeventures-data';
-const PORTFOLIO_GRADIENTS = [
-  'radial-gradient(ellipse 140% 90% at 8% -8%, #7ff5e0 0%, #00BFA5 24%, rgba(0,191,165,0.14) 46%, transparent 70%)',
-  'radial-gradient(ellipse 120% 75% at 92% -10%, #7ff5e0 0%, #00BFA5 22%, rgba(0,191,165,0.18) 50%, transparent 74%)',
-  'radial-gradient(ellipse 150% 95% at 50% -18%, #7ff5e0 0%, #00BFA5 28%, rgba(0,191,165,0.12) 44%, transparent 68%)',
-  'radial-gradient(ellipse 110% 80% at 22% 108%, #1de9b6 0%, #00BFA5 20%, rgba(0,191,165,0.1) 42%, transparent 66%)',
-  'radial-gradient(ellipse 125% 85% at 78% 105%, #7ff5e0 0%, #00a892 24%, rgba(0,191,165,0.15) 48%, transparent 72%)',
-  'radial-gradient(ellipse 135% 88% at 65% -12%, #7ff5e0 0%, #00BFA5 26%, rgba(0,191,165,0.16) 52%, transparent 75%)',
-  'radial-gradient(ellipse 115% 70% at 35% -14%, #4df0d8 0%, #00BFA5 25%, rgba(0,191,165,0.13) 47%, transparent 71%)',
-] as const;
-
-function hashSeed(value: string) {
-  let hash = 0;
-  for (let i = 0; i < value.length; i += 1) {
-    hash = (hash * 31 + value.charCodeAt(i)) >>> 0;
-  }
-  return hash;
-}
-
-function portfolioGradientFor(id: string) {
-  return PORTFOLIO_GRADIENTS[hashSeed(id) % PORTFOLIO_GRADIENTS.length];
-}
 
 function PortfolioCard({
   children,
   className = '',
-  seed,
 }: {
   children: React.ReactNode;
   className?: string;
-  seed: string;
 }) {
   return (
     <article
       className={`portfolio-card relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#0a0c10] text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${className}`}
     >
-      <div
-        className="portfolio-card-glow pointer-events-none absolute inset-0 z-0"
-        style={{ background: portfolioGradientFor(seed) }}
-        aria-hidden
-      />
-      <div
-        className="portfolio-vignette-dark pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#0a0c10]/40 to-[#0a0c10]/90"
-        aria-hidden
-      />
-      <div
-        className="portfolio-vignette-light pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-cv-card/20 via-cv-card/75 to-cv-card"
-        aria-hidden
-      />
       <div className="relative z-[1] h-full flex flex-col">{children}</div>
     </article>
   );
@@ -111,7 +75,7 @@ export default function FeaturedPortfolio() {
             const isReversed = index % 2 === 1;
 
             return (
-              <PortfolioCard key={project.id} seed={project.id} className="p-6 sm:p-8 lg:p-9">
+              <PortfolioCard key={project.id} className="p-6 sm:p-8 lg:p-9">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
                     <h3 className="portfolio-card-title text-3xl sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.08] mb-3">
@@ -156,7 +120,7 @@ export default function FeaturedPortfolio() {
         {secondaryProjects.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {secondaryProjects.map((project: PortfolioProject) => (
-              <PortfolioCard key={project.id} seed={project.id} className="flex flex-col p-5">
+              <PortfolioCard key={project.id} className="flex flex-col p-5">
                 <div className="portfolio-media relative rounded-[16px] overflow-hidden aspect-[16/11] mb-4 border border-white/[0.08] bg-black/40">
                   <Image
                     src={project.image}

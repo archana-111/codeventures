@@ -71,74 +71,14 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
     }, containerRef);
 
     return () => ctx.revert();
-  }, []);
-
-  if (isLight) {
-    return (
-      <section
-        ref={containerRef}
-        className="hero-section hero--light relative w-full overflow-hidden"
-      >
-        <div className="hero-light-canvas absolute inset-0" aria-hidden>
-          <div className="hero-light-depth" />
-          <div ref={bgImageRef} className="hero-light-art-panel">
-            <Image
-              src="/assets/hero-bg-light.jpg"
-              alt=""
-              fill
-              priority
-              quality={95}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              className="hero-light-art-img object-contain object-right"
-            />
-            <div className="hero-light-art-scrim" />
-          </div>
-        </div>
-
-        <div ref={contentRef} className="hero-light-shell site-wrap relative z-10">
-          <div className="hero-light-grid">
-            <div className="hero-copy hero-copy--editorial">
-              <p className="cv-kicker hero-light-kicker">Startup studio · Technical co-founder</p>
-
-              <h1 ref={headlineRef} className="hero-light-headline">
-                <span className="overflow-hidden block">
-                  <span className="hero-line-inner">Great startups</span>
-                </span>
-                <span className="overflow-hidden block">
-                  <span className="hero-line-inner">aren&apos;t built</span>
-                </span>
-                <span className="overflow-hidden block">
-                  <span className="hero-line-inner hero-line-accent">alone.</span>
-                </span>
-              </h1>
-
-              <p ref={descRef} className="hero-light-lede">
-                From your first idea to a scalable product, CodeVentures brings the technical
-                expertise, dedicated product squad, and strategic guidance to help you build
-                what&apos;s next.
-              </p>
-
-              <div ref={ctaRef} className="hero-light-cta">
-                <button type="button" onClick={openApply} className="hero-light-btn group">
-                  <span>Build With Us</span>
-                  <span className="hero-light-btn-icon" aria-hidden>
-                    <ArrowUpRight className="h-4 w-4" strokeWidth={2.25} />
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <div className="hero-light-art-column" aria-hidden />
-          </div>
-        </div>
-      </section>
-    );
-  }
+  }, [isLight]);
 
   return (
     <section
       ref={containerRef}
-      className="hero-section relative min-h-[100svh] w-full flex flex-col justify-end overflow-hidden bg-cv-page"
+      className={`hero-section relative min-h-[100svh] w-full flex flex-col justify-end overflow-hidden bg-cv-page ${
+        isLight ? 'hero--light' : ''
+      }`}
     >
       <div
         ref={bgImageRef}
@@ -152,7 +92,10 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
           quality={95}
           className="hero-bg-image object-cover transform-gpu"
         />
-        <div className="hero-dark-scrim pointer-events-none" aria-hidden />
+        <div
+          className={isLight ? 'hero-light-scrim pointer-events-none' : 'hero-dark-scrim pointer-events-none'}
+          aria-hidden
+        />
       </div>
 
       <div
@@ -160,23 +103,36 @@ export default function HeroSection({ onOpenApply }: HeroSectionProps) {
         className="relative z-10 site-wrap w-full pb-[max(4rem,env(safe-area-inset-bottom))] sm:pb-20 lg:pb-[7.5rem] pt-28 sm:pt-36 lg:pt-40"
       >
         <div className="hero-copy max-w-[40rem] flex flex-col items-start text-left">
-          <p className="cv-kicker mb-5 sm:mb-6 text-emerald-400">Startup studio · Technical co-founder</p>
+          <p
+            className={`cv-kicker mb-5 sm:mb-6 ${
+              isLight ? 'text-emerald-700' : 'text-emerald-400'
+            }`}
+          >
+            Startup studio · Technical co-founder
+          </p>
 
           <h1
             ref={headlineRef}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[72px] xl:text-[80px] font-bold tracking-[-0.04em] leading-[1.02] mb-5 sm:mb-7 text-white"
+            className={`text-4xl sm:text-6xl md:text-7xl lg:text-[72px] xl:text-[80px] font-bold tracking-[-0.04em] leading-[1.02] mb-5 sm:mb-7 ${
+              isLight ? 'text-cv-fg' : 'text-white'
+            }`}
           >
             <div className="overflow-hidden">
               <span className="hero-line-inner block">Great startups</span>
             </div>
             <div className="overflow-hidden">
-              <span className="hero-line-inner block">aren&apos;t built alone.</span>
+              <span className="hero-line-inner block">
+                aren&apos;t built{' '}
+                {isLight ? <span className="text-emerald-700">alone.</span> : 'alone.'}
+              </span>
             </div>
           </h1>
 
           <p
             ref={descRef}
-            className="text-base sm:text-lg lg:text-[1.125rem] font-normal leading-[1.65] max-w-[34rem] mb-9 sm:mb-10 text-left text-neutral-300"
+            className={`text-base sm:text-lg lg:text-[1.125rem] font-normal leading-[1.65] max-w-[34rem] mb-9 sm:mb-10 text-left ${
+              isLight ? 'text-cv-fg-muted' : 'text-neutral-300'
+            }`}
           >
             From your first idea to a scalable product, CodeVentures brings the technical
             expertise, dedicated product squad, and strategic guidance to help you build

@@ -93,7 +93,7 @@ export default function ServicesShowcase() {
           </p>
         </div>
 
-        <div className="services-hexa-grid border border-[var(--line)]">
+        <div className="services-hexa-grid border-x border-[var(--line)]">
           {LEDGER_CAPS.map((cap, idx) => {
             const display = CAPABILITY_DISPLAY[cap.id] ?? {
               micro: `Capability ${cap.number}`,

@@ -52,7 +52,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen bg-cv-canvas text-cv-fg overflow-x-hidden selection:bg-[#00BFA5]/20 selection:text-[#00BFA5]">
+      <body className="min-h-screen bg-cv-page text-cv-fg overflow-x-hidden selection:bg-[#00BFA5]/20 selection:text-[#00BFA5]">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

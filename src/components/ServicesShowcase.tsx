@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { CAPABILITIES } from '@/data/codeventures-data';
+import SectionDivider from '@/components/vectors/SectionDivider';
 import BlueprintOrbits from '@/components/vectors/BlueprintOrbits';
 import ServiceCapabilityArt from '@/components/vectors/services/ServiceCapabilityArt';
 import { CAPABILITY_DISPLAY } from '@/components/vectors/services/displayTitles';
@@ -48,9 +49,13 @@ export default function ServicesShowcase() {
     <section
       id="services"
       ref={sectionRef}
-      className="services-editorial relative bg-[var(--bg)] py-24 sm:py-28 lg:py-32 text-[var(--text)]"
+      className="services-editorial relative bg-[var(--bg)] text-[var(--text)]"
     >
-      <div className="site-wrap services-editorial-inner mx-auto w-full max-w-[1280px] px-[var(--site-gutter)]">
+      <div className="py-24 sm:py-28 lg:py-32">
+        <SectionDivider />
+      </div>
+
+      <div className="site-wrap services-editorial-inner mx-auto w-full max-w-[1280px] px-[var(--site-gutter)] pb-8 sm:pb-12">
         <div className="relative">
           <BlueprintOrbits className="absolute -right-8 top-0 hidden h-[min(42vw,280px)] w-auto max-w-[55%] lg:block" />
 
@@ -123,6 +128,10 @@ export default function ServicesShowcase() {
             );
           })}
         </div>
+      </div>
+
+      <div className="py-24 sm:py-28 lg:py-32">
+        <SectionDivider />
       </div>
     </section>
   );

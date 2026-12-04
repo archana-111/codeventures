@@ -2,17 +2,17 @@
 
 import React, { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-// 6 Ascending Milestone Pillars (compact staircase, symmetric 10cqw margins, 42u gap)
-const CANVAS_H = 1120;
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+// 6 Ascending Milestone Pillars (symmetric 10cqw margins with 42u gap between pillars)
 const CHIP_WIDTH = 250;
 const X_OFFSET = 0;
 
 const NODES = [
   {
     x: 214,
-    top: 912,
-    h: 145,
-    dotY: 855,
+    top: 1199,
+    h: 176,
+    dotY: 1113,
     plain: 'Milestone-backed capital',
     label: (
       <>
@@ -24,9 +24,9 @@ const NODES = [
   },
   {
     x: 506,
-    top: 832,
-    h: 145,
-    dotY: 775,
+    top: 1012,
+    h: 187,
+    dotY: 942,
     plain: 'Build like co-founder',
     label: (
       <>
@@ -38,9 +38,9 @@ const NODES = [
   },
   {
     x: 798,
-    top: 752,
-    h: 145,
-    dotY: 695,
+    top: 846,
+    h: 166,
+    dotY: 747,
     plain: 'GTM that actually ships',
     label: (
       <>
@@ -52,9 +52,9 @@ const NODES = [
   },
   {
     x: 1090,
-    top: 672,
-    h: 145,
-    dotY: 615,
+    top: 679,
+    h: 167,
+    dotY: 560,
     plain: 'Product & Engineering muscle',
     label: (
       <>
@@ -68,9 +68,9 @@ const NODES = [
   },
   {
     x: 1382,
-    top: 592,
-    h: 145,
-    dotY: 535,
+    top: 519,
+    h: 160,
+    dotY: 356,
     plain: 'We help you land A-Players',
     label: (
       <>
@@ -82,9 +82,9 @@ const NODES = [
   },
   {
     x: 1674,
-    top: 512,
-    h: 145,
-    dotY: 455,
+    top: 340,
+    h: 179,
+    dotY: 198,
     plain: 'A Network that opens doors',
     label: (
       <>
@@ -112,6 +112,8 @@ export default function ImpactMetrics() {
     const canvas = canvasRef.current;
     if (!wrap || !canvas) return;
 
+    gsap.registerPlugin(ScrollTrigger);
+
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches;
@@ -130,41 +132,61 @@ export default function ImpactMetrics() {
     }
 
     const ctx = gsap.context(() => {
+      // Initial states
       gsap.set(stemRefs.current, { opacity: 0 });
       gsap.set(dotRefs.current, {
         opacity: 0,
-        scale: 0.7,
+        scale: 0.4,
         transformOrigin: 'center center',
       });
-      gsap.set(chipRefs.current, { opacity: 0, y: 14 });
+      gsap.set(chipRefs.current, { opacity: 0, y: 26 });
+
+      // Pin timeline with scrub
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top top',
+          end: '+=140%',
+          pin: canvas,
+          scrub: 1.2,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      NODES.forEach((_, idx) => {
+        const delay = 0.05 + idx * 0.13;
+        tl.to(
+          dotRefs.current[idx],
+          { opacity: 1, scale: 1, duration: 0.2 },
+          delay
+        );
+        tl.to(
+          stemRefs.current[idx],
+          { opacity: 1, duration: 0.25 },
+          delay + 0.02
+        );
+        tl.to(
+          chipRefs.current[idx],
+          { opacity: 1, y: 0, duration: 0.3 },
+          delay + 0.05
+        );
+      });
+
+      tl.to({}, { duration: 0.25 });
     }, wrap);
 
-    let played = false;
-    const playEntrance = () => {
-      if (played) return;
-      played = true;
-      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-      NODES.forEach((_, idx) => {
-        const delay = idx * 0.07;
-        tl.to(dotRefs.current[idx], { opacity: 1, scale: 1, duration: 0.35 }, delay);
-        tl.to(stemRefs.current[idx], { opacity: 1, duration: 0.35 }, delay + 0.02);
-        tl.to(chipRefs.current[idx], { opacity: 1, y: 0, duration: 0.42 }, delay + 0.04);
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          playEntrance();
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
-    observer.observe(wrap);
+    let resizeTimer: number;
+    const ro = new ResizeObserver(() => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 150);
+    });
+    ro.observe(canvas);
 
     return () => {
-      observer.disconnect();
+      ro.disconnect();
+      window.clearTimeout(resizeTimer);
       ctx.revert();
     };
   }, []);
@@ -185,7 +207,7 @@ export default function ImpactMetrics() {
                 style={{
                   left: `calc(${node.x + X_OFFSET - 1} * var(--u))`,
                   top: cuy(node.dotY),
-                  height: `calc(${CANVAS_H - node.dotY} * var(--uy))`,
+                  height: `calc(${1614 - node.dotY} * var(--uy))`,
                 }}
               />
               <span

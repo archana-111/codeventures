@@ -608,10 +608,12 @@ html:not(.dark) .hero-bg-video--light {
 
 .sst-canvas {
   --u: calc(100cqw / 2136);
-  --uy: calc(clamp(620px, 54cqw, 760px) / 1120);
+  --uy: calc(min(100vh, calc(100cqw / 1.3234)) / 1614);
   position: relative;
   width: 100%;
-  height: clamp(620px, 54cqw, 760px);
+  aspect-ratio: 2136 / 1614;
+  height: auto;
+  max-height: 100vh;
   overflow: hidden;
   background: var(--cv-page);
 }
@@ -739,9 +741,9 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   position: absolute;
   left: 10cqw;
   right: 10cqw;
-  top: max(112px, calc(124 * var(--uy)));
+  top: max(72px, calc(90 * var(--uy)));
   z-index: 7;
-  max-width: 44rem;
+  max-width: 46rem;
 }
 
 .sst-h2 {
@@ -1014,6 +1016,9 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
   }
   .sst-mobile.sst-mobile {
     display: none;
+  }
+  .sst-copy {
+    top: calc(74 * var(--uy));
   }
 }
 

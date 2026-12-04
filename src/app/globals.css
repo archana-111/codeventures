@@ -492,18 +492,6 @@ html:not(.dark) .hero-bg-video--light {
   }
 }
 
-.services-orbs-editorial-overlay {
-  background: color-mix(in srgb, var(--bg) 18%, transparent);
-}
-
-.dark .services-orbs-editorial-overlay {
-  background: color-mix(in srgb, var(--bg) 42%, transparent);
-}
-
-html:not(.dark) .services-orbs-editorial {
-  filter: contrast(1.04) saturate(1.05);
-}
-
 .services-ledger-col {
   border-color: var(--line);
 }

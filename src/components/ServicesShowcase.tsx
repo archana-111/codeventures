@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { CAPABILITIES } from '@/data/codeventures-data';
 import EditorialStatCounter from '@/components/EditorialStatCounter';
 import SectionDivider from '@/components/vectors/SectionDivider';
@@ -153,20 +152,6 @@ export default function ServicesShowcase() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div
-          className="services-reveal services-orbs-frame relative mb-16 aspect-[2.4/1] w-full overflow-hidden rounded-2xl border border-[var(--line)] sm:mb-20 lg:aspect-[21/8]"
-          data-services-reveal
-        >
-          <Image
-            src="/assets/services-orbs.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 1280px) 1280px, 100vw"
-            className="services-orbs-editorial object-cover"
-          />
-          <div className="services-orbs-editorial-overlay pointer-events-none absolute inset-0" aria-hidden />
         </div>
 
         <div className="services-ledger grid grid-cols-1 gap-0 lg:grid-cols-3">

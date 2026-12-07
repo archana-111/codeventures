@@ -1991,7 +1991,9 @@ html:not(.dark) #credibility .sst-wrap {
 }
 
 html:not(.dark) .hero2-grid-bg {
-  display: none;
+  background-image:
+    linear-gradient(to right, rgba(10, 15, 20, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 15, 20, 0.08) 1px, transparent 1px);
 }
 
 .hero2-card {

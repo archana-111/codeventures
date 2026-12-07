@@ -1,9 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
-import Header from '@/components/Header';
+import Header, { HeroVariant } from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
+import HeroSectionAlt from '@/components/HeroSectionAlt';
 import ImpactMetrics from '@/components/ImpactMetrics';
 import ServicesShowcase from '@/components/ServicesShowcase';
 import ProgramBenefits from '@/components/ProgramBenefits';
@@ -19,6 +21,7 @@ import ApplicationModal from '@/components/ApplicationModal';
 export default function Home() {
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<string | undefined>(undefined);
+  const [activeHero, setActiveHero] = useState<HeroVariant>('hero-1');
 
   const handleOpenApply = (modelName?: string) => {
     setSelectedPlan(modelName);
@@ -29,14 +32,32 @@ export default function Home() {
     setModalOpen(false);
   };
 
+  const handleSelectHero = (variant: HeroVariant) => {
+    setActiveHero(variant);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    }
+  };
+
   return (
     <SmoothScrollProvider>
       <div className="relative min-h-screen bg-cv-page text-cv-fg selection:bg-[#00BFA5]/20 selection:text-[#00BFA5]">
-        <Header onOpenApply={() => handleOpenApply()} />
+        <Header
+          onOpenApply={() => handleOpenApply()}
+          activeHero={activeHero}
+          onSelectHero={handleSelectHero}
+        />
 
         <main>
-          {/* SECTION 01 — Premium Hero Experience */}
-          <HeroSection onOpenApply={() => handleOpenApply()} />
+          {/* SECTION 01 — Premium Hero Experience (Hero-1 default / Hero-2 alternative) */}
+          {activeHero === 'hero-1' ? (
+            <HeroSection onOpenApply={() => handleOpenApply()} />
+          ) : (
+            <HeroSectionAlt onOpenApply={() => handleOpenApply()} />
+          )}
 
           {/* SECTION 02 — Why CodeVentures (Capabilities Showcase) */}
           <ServicesShowcase />

@@ -9,14 +9,14 @@ export default function PartnerNetwork() {
   return (
     <section id="perks" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
       <div className="site-wrap">
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 lg:mb-20">
-          <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Founder ecosystem perks</p>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-5 sm:mb-6">
-            Over $100K+ in partner credits
-            <br />
-            & discounts.
-          </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle font-normal leading-relaxed max-w-2xl mx-auto">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Founder ecosystem perks</p>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04]">
+              Over $100K+ in partner credits & discounts.
+            </h2>
+          </div>
+          <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle max-w-md leading-relaxed font-normal">
             Every startup that joins CodeVentures receives immediate, pre-negotiated credits
             and institutional discounts across our premier cloud, payment, and tool ecosystem.
           </p>

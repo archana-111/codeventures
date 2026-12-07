@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useTheme } from '@/components/ThemeProvider';
@@ -71,14 +70,66 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
   const headlineRef = useRef<HTMLHeadingElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
+  const bloomVideoRef = useRef<HTMLVideoElement>(null);
   const leftCardRef = useRef<HTMLDivElement>(null);
   const rightCardRef = useRef<HTMLDivElement>(null);
   const bottomCtaRef = useRef<HTMLDivElement>(null);
+  const [isLoopFading, setIsLoopFading] = useState(false);
 
   const openApply = () => {
     if (onOpenApply) onOpenApply();
     else document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  // Slow, hypnotic blooming playback with soft hold & crossfade loop (no hard cut)
+  useEffect(() => {
+    const video = bloomVideoRef.current;
+    if (!video) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      video.pause();
+      return;
+    }
+
+    let holdTimer: number | undefined;
+    let fadeTimer: number | undefined;
+    let cancelled = false;
+
+    const startSlowBloom = () => {
+      if (cancelled) return;
+      video.playbackRate = 0.55;
+      void video.play().catch(() => {});
+    };
+
+    const handleEnded = () => {
+      if (cancelled) return;
+      // Hold in full bloom briefly, then fade softly before restarting the next slow bloom
+      holdTimer = window.setTimeout(() => {
+        if (cancelled) return;
+        setIsLoopFading(true);
+        fadeTimer = window.setTimeout(() => {
+          if (cancelled) return;
+          video.currentTime = 0;
+          video.playbackRate = 0.55;
+          void video.play().catch(() => {});
+          setIsLoopFading(false);
+        }, 650);
+      }, 2400);
+    };
+
+    video.addEventListener('ended', handleEnded);
+    video.addEventListener('loadedmetadata', startSlowBloom);
+    startSlowBloom();
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(holdTimer);
+      window.clearTimeout(fadeTimer);
+      video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('loadedmetadata', startSlowBloom);
+    };
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -242,13 +293,19 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                     : undefined
                 }
               >
-                <Image
-                  src="/assets/hero-2-bloom.jpg"
-                  alt="Sculptural luminous emerald glass bloom"
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 86vw, (max-width: 1024px) 390px, 560px"
-                  className={`object-contain ${
+                <video
+                  ref={bloomVideoRef}
+                  src="/assets/hero-2-bloom.mp4"
+                  poster="/assets/hero-2-bloom.jpg"
+                  autoPlay
+                  muted
+                  playsInline
+                  preload="auto"
+                  aria-hidden
+                  tabIndex={-1}
+                  className={`w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
+                    isLoopFading ? 'opacity-0' : 'opacity-100'
+                  } ${
                     isLight ? 'scale-[1.06]' : 'mix-blend-screen brightness-110 contrast-105'
                   }`}
                 />

@@ -100,7 +100,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
     return () => {
       video.removeEventListener('loadedmetadata', startSlowBloom);
     };
-  }, []);
+  }, [isLight]);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -177,23 +177,23 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
 
       {/* Main layout container */}
       <div className="relative z-10 site-wrap w-full flex-1 flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 xl:pt-28 pb-10 sm:pb-12 lg:pb-8 xl:pb-10">
-        <div className="relative z-20">
+        <div className="relative z-30 isolate">
           <div className="max-w-[46rem]">
             <h1
               ref={headlineRef}
-              className={`text-[2.3rem] sm:text-[3.25rem] lg:text-[3.15rem] xl:text-[4.35rem] font-normal tracking-[-0.035em] leading-[1.06] ${
-                isLight ? 'text-cv-fg' : 'text-white'
+              className={`hero2-headline text-[2.3rem] sm:text-[3.25rem] lg:text-[3.15rem] xl:text-[4.35rem] tracking-[-0.035em] leading-[1.08] ${
+                isLight ? 'font-medium text-[#111111]' : 'font-normal text-white'
               }`}
             >
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden pb-[0.08em]">
                 <span className="hero2-line block">Transforming Ideas</span>
               </span>
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden pb-[0.08em]">
                 <span className="hero2-line block">
                   into{' '}
                   <em
                     className={`font-serif italic font-normal tracking-[-0.01em] pr-1 ${
-                      isLight ? 'text-emerald-700' : 'text-white'
+                      isLight ? 'text-emerald-800' : 'text-white'
                     }`}
                   >
                     Exceptional
@@ -201,7 +201,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   Startup
                 </span>
               </span>
-              <span className="block overflow-hidden">
+              <span className="block overflow-hidden pb-[0.08em]">
                 <span className="hero2-line block">Ventures.</span>
               </span>
             </h1>
@@ -209,7 +209,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
         </div>
 
         {/* LOWER STAGE: Centerpiece Sculptural Bloom + Floating Glass Metric Cards + Bottom-Right CTA */}
-        <div className="relative flex-1 flex flex-col justify-end mt-6 sm:mt-8 lg:mt-0 lg:min-h-[380px] xl:min-h-[460px]">
+        <div className="relative z-[1] flex-1 flex flex-col justify-end mt-6 sm:mt-8 lg:mt-0 lg:min-h-[380px] xl:min-h-[460px]">
           {/* Desktop 4-point grid intersection sparkles */}
           <div className="hidden lg:block absolute left-[5%] xl:left-[7%] top-[12%] z-20 pointer-events-none">
             <GridSparkle
@@ -225,7 +225,11 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
           </div>
 
           {/* Centerpiece 3D Luminous Sculptural Bloom */}
-          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-2.5rem] xl:bottom-[-3.5rem] z-10 mx-auto w-[min(96vw,460px)] sm:w-[540px] lg:w-[640px] xl:w-[780px] aspect-square pointer-events-none select-none flex items-center justify-center overflow-visible">
+          <div
+            className={`relative lg:absolute lg:inset-x-0 z-0 mx-auto aspect-square pointer-events-none select-none flex items-center justify-center overflow-visible w-[min(96vw,460px)] sm:w-[540px] lg:w-[640px] xl:w-[780px] ${
+              isLight ? 'lg:bottom-[-5.5rem] xl:bottom-[-7rem]' : 'lg:bottom-[-2.5rem] xl:bottom-[-3.5rem]'
+            }`}
+          >
             <div ref={bloomRef} className="relative w-full h-full overflow-visible">
               <svg width="0" height="0" className="absolute" aria-hidden="true">
                 <filter id="hero2-knockout" colorInterpolationFilters="sRGB">
@@ -237,28 +241,17 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   />
                   <feComposite in="SourceGraphic" in2="luma" operator="in" />
                 </filter>
-                <filter id="hero2-knockout-light" colorInterpolationFilters="sRGB">
-                  <feColorMatrix
-                    in="SourceGraphic"
-                    type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
-                    result="luma"
-                  />
-                  <feComponentTransfer in="luma" result="lumaBoost">
-                    <feFuncA type="linear" slope="1.55" intercept="0" />
-                  </feComponentTransfer>
-                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
-                </filter>
               </svg>
               <div
                 className={`relative w-full h-full overflow-visible ${
-                  isLight ? '' : 'mix-blend-screen'
+                  isLight ? 'mix-blend-multiply' : 'mix-blend-screen'
                 }`}
               >
                 <video
                   ref={bloomVideoRef}
-                  src="/assets/hero-2-bloom.mp4?v=2"
-                  poster="/assets/hero-2-bloom.jpg"
+                  key={isLight ? 'bloom-light' : 'bloom-dark'}
+                  src={isLight ? '/assets/hero-2-bloom-light.mp4' : '/assets/hero-2-bloom.mp4?v=2'}
+                  poster={isLight ? '/assets/hero-2-bloom-light.jpg' : '/assets/hero-2-bloom.jpg'}
                   autoPlay
                   muted
                   loop
@@ -266,10 +259,12 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   preload="auto"
                   aria-hidden
                   tabIndex={-1}
-                  className="w-full h-full object-contain origin-center [backface-visibility:hidden] [transform:translateZ(0)]"
+                  className={`w-full h-full object-contain origin-center [backface-visibility:hidden] ${
+                    isLight ? '' : '[transform:translateZ(0)]'
+                  }`}
                   style={{
                     filter: isLight
-                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18) drop-shadow(0 18px 32px rgba(8, 40, 36, 0.14))'
+                      ? 'contrast(1.08) saturate(1.12)'
                       : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
                   }}
                 />
@@ -283,22 +278,22 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
             className="hero2-card relative lg:absolute lg:left-[2%] xl:left-[5%] lg:bottom-[10%] xl:bottom-[12%] z-20 w-full sm:w-auto lg:w-[240px] xl:w-[270px] rounded-2xl p-5 xl:p-6 mt-6 lg:mt-0 hidden lg:block"
           >
             <div
-              className={`text-3xl xl:text-[2.5rem] font-normal tracking-[-0.03em] leading-none mb-2.5 ${
-                isLight ? 'text-cv-fg' : 'text-white'
+              className={`text-3xl xl:text-[2.5rem] tracking-[-0.03em] leading-none mb-2.5 ${
+                isLight ? 'font-medium text-[#111111]' : 'font-normal text-white'
               }`}
             >
               {HERO_METRICS[0].value}
             </div>
             <div
-              className={`text-sm font-medium mb-1.5 ${
-                isLight ? 'text-emerald-700' : 'text-neutral-200'
+              className={`text-sm font-semibold mb-1.5 ${
+                isLight ? 'text-emerald-800' : 'text-neutral-200'
               }`}
             >
               {HERO_METRICS[0].label}
             </div>
             <p
-              className={`text-xs leading-[1.55] ${
-                isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
+              className={`text-xs leading-[1.6] ${
+                isLight ? 'text-neutral-700' : 'text-neutral-400'
               }`}
             >
               {HERO_METRICS[0].description}
@@ -311,22 +306,22 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
             className="hero2-card relative lg:absolute lg:right-[2%] xl:right-[4%] lg:top-[0%] xl:top-[4%] z-20 w-full sm:w-auto lg:w-[250px] xl:w-[275px] rounded-2xl p-5 xl:p-6 hidden lg:block"
           >
             <div
-              className={`text-3xl xl:text-[2.5rem] font-normal tracking-[-0.03em] leading-none mb-2.5 ${
-                isLight ? 'text-cv-fg' : 'text-white'
+              className={`text-3xl xl:text-[2.5rem] tracking-[-0.03em] leading-none mb-2.5 ${
+                isLight ? 'font-medium text-[#111111]' : 'font-normal text-white'
               }`}
             >
               {HERO_METRICS[1].value}
             </div>
             <div
-              className={`text-sm font-medium mb-1.5 ${
-                isLight ? 'text-emerald-700' : 'text-neutral-200'
+              className={`text-sm font-semibold mb-1.5 ${
+                isLight ? 'text-emerald-800' : 'text-neutral-200'
               }`}
             >
               {HERO_METRICS[1].label}
             </div>
             <p
-              className={`text-xs leading-[1.55] ${
-                isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
+              className={`text-xs leading-[1.6] ${
+                isLight ? 'text-neutral-700' : 'text-neutral-400'
               }`}
             >
               {HERO_METRICS[1].description}
@@ -338,22 +333,22 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
             {HERO_METRICS.map((metric) => (
               <div key={metric.label} className="hero2-card rounded-2xl p-5">
                 <div
-                  className={`text-3xl font-normal tracking-[-0.03em] leading-none mb-2 ${
-                    isLight ? 'text-cv-fg' : 'text-white'
+                  className={`text-3xl tracking-[-0.03em] leading-none mb-2 ${
+                    isLight ? 'font-medium text-[#111111]' : 'font-normal text-white'
                   }`}
                 >
                   {metric.value}
                 </div>
                 <div
-                  className={`text-sm font-medium mb-1 ${
-                    isLight ? 'text-emerald-700' : 'text-neutral-200'
+                  className={`text-sm font-semibold mb-1 ${
+                    isLight ? 'text-emerald-800' : 'text-neutral-200'
                   }`}
                 >
                   {metric.label}
                 </div>
                 <p
-                  className={`text-xs leading-[1.55] ${
-                    isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
+                  className={`text-xs leading-[1.6] ${
+                    isLight ? 'text-neutral-700' : 'text-neutral-400'
                   }`}
                 >
                   {metric.description}
@@ -368,8 +363,8 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
             className="relative lg:absolute lg:right-[2%] xl:right-[4%] lg:bottom-[2%] z-20 mt-6 lg:mt-0 flex flex-col items-start lg:max-w-[245px] xl:max-w-[270px]"
           >
             <p
-              className={`text-sm lg:text-xs xl:text-[13px] leading-[1.6] mb-4 ${
-                isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
+              className={`text-sm lg:text-xs xl:text-[13px] leading-[1.65] mb-4 ${
+                isLight ? 'text-neutral-700' : 'text-neutral-400'
               }`}
             >
               Great startups need more than code — they need an invested technical co-founder

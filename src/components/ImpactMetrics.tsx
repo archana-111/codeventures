@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useLayoutEffect, useRef } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 // 6 Ascending Milestone Pillars (symmetric 10cqw margins with 42u gap between pillars)
@@ -246,6 +247,42 @@ export default function ImpactMetrics() {
               <span>{node.label}</span>
             </div>
           ))}
+
+          {/* Bottom-right sculptural bloom filling empty canvas */}
+          <div className="sst-bloom" aria-hidden="true">
+            <svg width="0" height="0" className="pointer-events-none absolute overflow-hidden">
+              <filter id="sst-bloom-knockout" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  in="SourceGraphic"
+                  type="matrix"
+                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.06"
+                  result="luma"
+                />
+                <feComposite in="SourceGraphic" in2="luma" operator="in" />
+              </filter>
+              <filter id="sst-bloom-knockout-light" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  in="SourceGraphic"
+                  type="matrix"
+                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
+                  result="luma"
+                />
+                <feComponentTransfer in="luma" result="lumaBoost">
+                  <feFuncA type="linear" slope="1.55" intercept="0" />
+                </feComponentTransfer>
+                <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
+              </filter>
+            </svg>
+            <div className="sst-bloom-frame">
+              <Image
+                src="/assets/hero-2-bloom.jpg"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 36vw, 0px"
+                className="sst-bloom-img object-contain"
+              />
+            </div>
+          </div>
 
           {/* Studio Copy — hero typography */}
           <div className="sst-copy">

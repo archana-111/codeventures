@@ -775,6 +775,35 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
   max-width: min(38rem, 44cqw);
 }
 
+.sst-bloom {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  width: clamp(280px, 34vw, 500px);
+  height: clamp(280px, 34vw, 500px);
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.sst-bloom-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.sst-bloom-img {
+  filter: url(#sst-bloom-knockout) brightness(1.08) contrast(1.05);
+}
+
+html:not(.dark) .sst-bloom {
+  mix-blend-mode: normal;
+}
+
+html:not(.dark) .sst-bloom-img {
+  filter: url(#sst-bloom-knockout-light) contrast(1.1) saturate(1.12);
+}
+
 /* CTA Pill Button with Shine & Arrow Animation */
 .cta-pill {
   position: relative;

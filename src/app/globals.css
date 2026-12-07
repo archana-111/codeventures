@@ -1983,19 +1983,6 @@ html:not(.dark) .hero2-card {
     0 20px 44px -18px rgba(10, 20, 18, 0.12);
 }
 
-@keyframes hero2Float {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-8px) scale(1.015);
-  }
-}
-
-.hero2-bloom-float {
-  animation: hero2Float 8s ease-in-out infinite;
-}
-
 @keyframes hero2Twinkle {
   0%, 100% {
     opacity: 0.7;
@@ -2012,7 +1999,6 @@ html:not(.dark) .hero2-card {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero2-bloom-float,
   .hero2-sparkle {
     animation: none;
   }

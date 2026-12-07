@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import gsap from 'gsap';
 import { useTheme } from '@/components/ThemeProvider';
@@ -74,14 +74,12 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
   const leftCardRef = useRef<HTMLDivElement>(null);
   const rightCardRef = useRef<HTMLDivElement>(null);
   const bottomCtaRef = useRef<HTMLDivElement>(null);
-  const [isLoopFading, setIsLoopFading] = useState(false);
 
   const openApply = () => {
     if (onOpenApply) onOpenApply();
     else document.getElementById('apply')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Slow, hypnotic blooming playback with soft hold & crossfade loop (no hard cut)
   useEffect(() => {
     const video = bloomVideoRef.current;
     if (!video) return;
@@ -92,41 +90,15 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
       return;
     }
 
-    let holdTimer: number | undefined;
-    let fadeTimer: number | undefined;
-    let cancelled = false;
-
     const startSlowBloom = () => {
-      if (cancelled) return;
       video.playbackRate = 0.55;
       void video.play().catch(() => {});
     };
 
-    const handleEnded = () => {
-      if (cancelled) return;
-      // Hold in full bloom briefly, then fade softly before restarting the next slow bloom
-      holdTimer = window.setTimeout(() => {
-        if (cancelled) return;
-        setIsLoopFading(true);
-        fadeTimer = window.setTimeout(() => {
-          if (cancelled) return;
-          video.currentTime = 0;
-          video.playbackRate = 0.55;
-          void video.play().catch(() => {});
-          setIsLoopFading(false);
-        }, 650);
-      }, 2400);
-    };
-
-    video.addEventListener('ended', handleEnded);
     video.addEventListener('loadedmetadata', startSlowBloom);
     startSlowBloom();
 
     return () => {
-      cancelled = true;
-      window.clearTimeout(holdTimer);
-      window.clearTimeout(fadeTimer);
-      video.removeEventListener('ended', handleEnded);
       video.removeEventListener('loadedmetadata', startSlowBloom);
     };
   }, []);
@@ -141,8 +113,8 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
       if (bloomRef.current) {
         tl.fromTo(
           bloomRef.current,
-          { opacity: 0, scale: 0.9, y: 28 },
-          { opacity: 1, scale: 1, y: 0, duration: 1.15, ease: 'power2.out' },
+          { opacity: 0 },
+          { opacity: 1, duration: 1.05, ease: 'power2.out' },
           0
         );
       }
@@ -274,24 +246,25 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
           </div>
 
           {/* Centerpiece 3D Luminous Sculptural Bloom */}
-          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-4.5rem] xl:bottom-[-6rem] z-10 mx-auto w-[min(94vw,420px)] sm:w-[500px] lg:w-[580px] xl:w-[740px] aspect-square pointer-events-none select-none flex items-center justify-center">
-            <div ref={bloomRef} className="relative w-full h-full">
+          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-2.5rem] xl:bottom-[-3.5rem] z-10 mx-auto w-[min(96vw,460px)] sm:w-[540px] lg:w-[640px] xl:w-[780px] aspect-square pointer-events-none select-none flex items-center justify-center overflow-visible">
+            <div ref={bloomRef} className="relative w-full h-full overflow-visible">
+              <svg width="0" height="0" className="absolute" aria-hidden="true">
+                <filter id="hero2-knockout" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.06"
+                    result="luma"
+                  />
+                  <feComposite in="SourceGraphic" in2="luma" operator="in" />
+                </filter>
+              </svg>
               <div
-                className={`hero2-bloom-float relative w-full h-full ${
+                className={`relative w-full h-full ${
                   isLight
                     ? 'rounded-full overflow-hidden bg-[#060709] shadow-[0_32px_90px_-24px_rgba(0,191,165,0.35)] ring-1 ring-black/10'
-                    : ''
+                    : 'overflow-visible mix-blend-screen'
                 }`}
-                style={
-                  !isLight
-                    ? {
-                        maskImage:
-                          'radial-gradient(ellipse 72% 74% at 50% 52%, #000 58%, transparent 96%)',
-                        WebkitMaskImage:
-                          'radial-gradient(ellipse 72% 74% at 50% 52%, #000 58%, transparent 96%)',
-                      }
-                    : undefined
-                }
               >
                 <video
                   ref={bloomVideoRef}
@@ -299,15 +272,17 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   poster="/assets/hero-2-bloom.jpg"
                   autoPlay
                   muted
+                  loop
                   playsInline
                   preload="auto"
                   aria-hidden
                   tabIndex={-1}
-                  className={`w-full h-full object-contain scale-[1.08] sm:scale-[1.12] origin-center transition-opacity duration-700 ease-in-out ${
-                    isLoopFading ? 'opacity-0' : 'opacity-100'
-                  } ${
-                    isLight ? '' : 'mix-blend-screen brightness-110 contrast-105'
-                  }`}
+                  className="w-full h-full object-contain origin-center [backface-visibility:hidden] [transform:translateZ(0)]"
+                  style={
+                    !isLight
+                      ? { filter: 'url(#hero2-knockout) brightness(1.1) contrast(1.06)' }
+                      : undefined
+                  }
                 />
               </div>
             </div>

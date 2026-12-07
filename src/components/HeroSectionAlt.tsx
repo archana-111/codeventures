@@ -225,11 +225,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
           </div>
 
           {/* Centerpiece 3D Luminous Sculptural Bloom */}
-          <div
-            className={`relative lg:absolute lg:inset-x-0 z-0 mx-auto aspect-square pointer-events-none select-none flex items-center justify-center overflow-visible w-[min(96vw,460px)] sm:w-[540px] lg:w-[640px] xl:w-[780px] ${
-              isLight ? 'lg:bottom-[-5.5rem] xl:bottom-[-7rem]' : 'lg:bottom-[-2.5rem] xl:bottom-[-3.5rem]'
-            }`}
-          >
+          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-2.5rem] xl:bottom-[-3.5rem] z-0 mx-auto aspect-square pointer-events-none select-none flex items-center justify-center overflow-visible w-[min(96vw,460px)] sm:w-[540px] lg:w-[640px] xl:w-[780px]">
             <div ref={bloomRef} className="relative w-full h-full overflow-visible">
               <svg width="0" height="0" className="absolute" aria-hidden="true">
                 <filter id="hero2-knockout" colorInterpolationFilters="sRGB">

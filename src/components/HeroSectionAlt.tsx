@@ -258,12 +258,22 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   />
                   <feComposite in="SourceGraphic" in2="luma" operator="in" />
                 </filter>
+                <filter id="hero2-knockout-light" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
+                    result="luma"
+                  />
+                  <feComponentTransfer in="luma" result="lumaBoost">
+                    <feFuncA type="linear" slope="1.55" intercept="0" />
+                  </feComponentTransfer>
+                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
+                </filter>
               </svg>
               <div
-                className={`relative w-full h-full ${
-                  isLight
-                    ? 'rounded-full overflow-hidden bg-[#060709] shadow-[0_32px_90px_-24px_rgba(0,191,165,0.35)] ring-1 ring-black/10'
-                    : 'overflow-visible mix-blend-screen'
+                className={`relative w-full h-full overflow-visible ${
+                  isLight ? '' : 'mix-blend-screen'
                 }`}
               >
                 <video
@@ -278,11 +288,11 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   aria-hidden
                   tabIndex={-1}
                   className="w-full h-full object-contain origin-center [backface-visibility:hidden] [transform:translateZ(0)]"
-                  style={
-                    !isLight
-                      ? { filter: 'url(#hero2-knockout) brightness(1.1) contrast(1.06)' }
-                      : undefined
-                  }
+                  style={{
+                    filter: isLight
+                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18) drop-shadow(0 18px 32px rgba(8, 40, 36, 0.14))'
+                      : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
+                  }}
                 />
               </div>
             </div>

@@ -1254,13 +1254,13 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
 
 .adv-why-right {
   display: flex;
-  justify-content: flex-start;
+  justify-content: flex-end;
   align-items: center;
   position: relative;
   z-index: auto;
   min-width: 0;
   overflow: visible;
-  padding-left: clamp(56px, 6.2vw, 112px);
+  padding-left: clamp(152px, 16.5vw, 300px);
 }
 
 .adv-why-center {
@@ -1342,7 +1342,9 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
   gap: clamp(20px, 2.8vh, 40px);
   position: relative;
   z-index: 10;
-  width: 100%;
+  width: min(100%, 32rem);
+  margin-left: auto;
+  padding-right: 4px;
   min-height: clamp(420px, min(60svh, 34vw), 660px);
 }
 
@@ -1350,12 +1352,13 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
   padding: 0;
   background: transparent;
   border: 0;
-  max-width: min(100%, clamp(340px, 28vw, 560px));
+  max-width: 100%;
+  overflow-wrap: break-word;
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .adv-why-item:nth-child(2) {
-  margin-left: clamp(28px, 3.6vw, 84px);
+  margin-left: 0;
 }
 
 .adv-why-item:hover {
@@ -1366,9 +1369,10 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
   margin: 0 0 10px;
   color: var(--cv-advantage-fg);
   font-weight: 300;
-  font-size: clamp(22px, 1.85vw, 40px);
+  font-size: clamp(22px, 1.7vw, 36px);
   letter-spacing: -0.01em;
   line-height: 1.16;
+  max-width: 22ch;
 }
 
 .adv-why-item p {

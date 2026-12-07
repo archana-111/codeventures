@@ -274,7 +274,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
           </div>
 
           {/* Centerpiece 3D Luminous Sculptural Bloom */}
-          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-3rem] xl:bottom-[-4rem] z-10 mx-auto w-[min(86vw,320px)] sm:w-[390px] lg:w-[410px] xl:w-[540px] aspect-square pointer-events-none select-none flex items-center justify-center">
+          <div className="relative lg:absolute lg:inset-x-0 lg:bottom-[-4.5rem] xl:bottom-[-6rem] z-10 mx-auto w-[min(94vw,420px)] sm:w-[500px] lg:w-[580px] xl:w-[740px] aspect-square pointer-events-none select-none flex items-center justify-center">
             <div ref={bloomRef} className="relative w-full h-full">
               <div
                 className={`hero2-bloom-float relative w-full h-full ${
@@ -286,16 +286,16 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   !isLight
                     ? {
                         maskImage:
-                          'radial-gradient(ellipse 58% 60% at 50% 50%, #000 44%, transparent 90%)',
+                          'radial-gradient(ellipse 72% 74% at 50% 52%, #000 58%, transparent 96%)',
                         WebkitMaskImage:
-                          'radial-gradient(ellipse 58% 60% at 50% 50%, #000 44%, transparent 90%)',
+                          'radial-gradient(ellipse 72% 74% at 50% 52%, #000 58%, transparent 96%)',
                       }
                     : undefined
                 }
               >
                 <video
                   ref={bloomVideoRef}
-                  src="/assets/hero-2-bloom.mp4"
+                  src="/assets/hero-2-bloom.mp4?v=2"
                   poster="/assets/hero-2-bloom.jpg"
                   autoPlay
                   muted
@@ -303,10 +303,10 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   preload="auto"
                   aria-hidden
                   tabIndex={-1}
-                  className={`w-full h-full object-contain transition-opacity duration-700 ease-in-out ${
+                  className={`w-full h-full object-contain scale-[1.08] sm:scale-[1.12] origin-center transition-opacity duration-700 ease-in-out ${
                     isLoopFading ? 'opacity-0' : 'opacity-100'
                   } ${
-                    isLight ? 'scale-[1.06]' : 'mix-blend-screen brightness-110 contrast-105'
+                    isLight ? '' : 'mix-blend-screen brightness-110 contrast-105'
                   }`}
                 />
               </div>

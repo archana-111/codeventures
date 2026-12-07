@@ -1357,6 +1357,11 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
   transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+.adv-why-item:nth-child(1),
+.adv-why-item:nth-child(3) {
+  margin-left: clamp(-24px, -1.8vw, -14px);
+}
+
 .adv-why-item:nth-child(2) {
   margin-left: 0;
 }
@@ -1567,7 +1572,9 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
     border-color: rgba(0, 0, 0, 0.08);
   }
 
-  .adv-why-item:nth-child(2) {
+  .adv-why-item:nth-child(1),
+  .adv-why-item:nth-child(2),
+  .adv-why-item:nth-child(3) {
     margin-left: 0;
   }
 

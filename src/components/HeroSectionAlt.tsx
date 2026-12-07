@@ -68,7 +68,6 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
 
   const sectionRef = useRef<HTMLElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
-  const introRef = useRef<HTMLParagraphElement>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
   const bloomVideoRef = useRef<HTMLVideoElement>(null);
   const leftCardRef = useRef<HTMLDivElement>(null);
@@ -129,15 +128,6 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
         );
       }
 
-      if (introRef.current) {
-        tl.fromTo(
-          introRef.current,
-          { opacity: 0, y: 16 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          0.32
-        );
-      }
-
       const cards = [leftCardRef.current, rightCardRef.current].filter(Boolean);
       if (cards.length > 0) {
         tl.fromTo(
@@ -187,8 +177,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
 
       {/* Main layout container */}
       <div className="relative z-10 site-wrap w-full flex-1 flex flex-col justify-between pt-24 sm:pt-28 lg:pt-24 xl:pt-28 pb-10 sm:pb-12 lg:pb-8 xl:pb-10">
-        {/* TOP ROW: Editorial Headline (left) + Concise Studio Statement (right) */}
-        <div className="relative z-20 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 lg:gap-8">
+        <div className="relative z-20">
           <div className="max-w-[46rem]">
             <h1
               ref={headlineRef}
@@ -217,16 +206,6 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
               </span>
             </h1>
           </div>
-
-          <p
-            ref={introRef}
-            className={`text-sm sm:text-[15px] lg:text-[13px] xl:text-sm leading-[1.6] max-w-[26rem] lg:max-w-[16.5rem] lg:text-right lg:pt-2 ${
-              isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
-            }`}
-          >
-            We co-build intuitive, scalable digital products alongside founders — from
-            day-zero architecture to global market scale.
-          </p>
         </div>
 
         {/* LOWER STAGE: Centerpiece Sculptural Bloom + Floating Glass Metric Cards + Bottom-Right CTA */}

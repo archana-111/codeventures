@@ -100,7 +100,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
     return () => {
       video.removeEventListener('loadedmetadata', startSlowBloom);
     };
-  }, [isLight]);
+  }, []);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -241,17 +241,28 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   />
                   <feComposite in="SourceGraphic" in2="luma" operator="in" />
                 </filter>
+                <filter id="hero2-knockout-light" colorInterpolationFilters="sRGB">
+                  <feColorMatrix
+                    in="SourceGraphic"
+                    type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
+                    result="luma"
+                  />
+                  <feComponentTransfer in="luma" result="lumaBoost">
+                    <feFuncA type="linear" slope="1.55" intercept="0" />
+                  </feComponentTransfer>
+                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
+                </filter>
               </svg>
               <div
                 className={`relative w-full h-full overflow-visible ${
-                  isLight ? 'mix-blend-multiply' : 'mix-blend-screen'
+                  isLight ? '' : 'mix-blend-screen'
                 }`}
               >
                 <video
                   ref={bloomVideoRef}
-                  key={isLight ? 'bloom-light' : 'bloom-dark'}
-                  src={isLight ? '/assets/hero-2-bloom-light.mp4' : '/assets/hero-2-bloom.mp4?v=2'}
-                  poster={isLight ? '/assets/hero-2-bloom-light.jpg' : '/assets/hero-2-bloom.jpg'}
+                  src="/assets/hero-2-bloom.mp4?v=2"
+                  poster="/assets/hero-2-bloom.jpg"
                   autoPlay
                   muted
                   loop
@@ -264,7 +275,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   }`}
                   style={{
                     filter: isLight
-                      ? 'contrast(1.08) saturate(1.12)'
+                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
                       : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
                   }}
                 />

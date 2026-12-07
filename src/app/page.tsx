@@ -52,11 +52,11 @@ export default function Home() {
         />
 
         <main>
-          {/* SECTION 01 — Premium Hero Experience (Hero-1 default / Hero-2 alternative) */}
+          {/* SECTION 01 — Hero-1 flower editorial (default) / Hero-2 studio video */}
           {activeHero === 'hero-1' ? (
-            <HeroSection onOpenApply={() => handleOpenApply()} />
-          ) : (
             <HeroSectionAlt onOpenApply={() => handleOpenApply()} />
+          ) : (
+            <HeroSection onOpenApply={() => handleOpenApply()} />
           )}
 
           {/* SECTION 02 — Why CodeVentures (Capabilities Showcase) */}

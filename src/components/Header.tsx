@@ -9,8 +9,8 @@ import ThemeToggle from '@/components/ThemeToggle';
 export type HeroVariant = 'hero-1' | 'hero-2';
 
 const HERO_OPTIONS: { id: HeroVariant; label: string; subtitle: string }[] = [
-  { id: 'hero-1', label: 'Hero-1', subtitle: 'Studio Video' },
-  { id: 'hero-2', label: 'Hero-2', subtitle: 'Aesthetic Editorial' },
+  { id: 'hero-1', label: 'Hero-1', subtitle: 'Aesthetic Editorial' },
+  { id: 'hero-2', label: 'Hero-2', subtitle: 'Studio Video' },
 ];
 
 interface HeaderProps {

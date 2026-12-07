@@ -10,6 +10,21 @@ interface HeroSectionAltProps {
   onOpenApply?: () => void;
 }
 
+const HERO_METRICS = [
+  {
+    value: '50+',
+    label: 'Startups Co-Built',
+    description:
+      'From Discovery Workshop to scalable launch, CodeVentures helps founders ship faster with up to 50% dev cost co-investment.',
+  },
+  {
+    value: '20+ Yrs',
+    label: 'Venture Studio Expertise',
+    description:
+      'As the startup studio of Armia Systems, CodeVentures pairs senior product squads with aligned cash-and-equity partnerships.',
+  },
+];
+
 function GridSparkle({
   className = '',
   delay = '0s',
@@ -244,108 +259,86 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
           {/* Left Floating Glass Metric Card (positioned lower-left on lg+, matching reference) */}
           <div
             ref={leftCardRef}
-            className="hero2-card relative lg:absolute lg:left-[2%] xl:left-[5%] lg:bottom-[10%] xl:bottom-[12%] z-20 w-full sm:w-auto lg:w-[235px] xl:w-[260px] rounded-2xl p-5 xl:p-6 mt-6 lg:mt-0 hidden lg:block"
+            className="hero2-card relative lg:absolute lg:left-[2%] xl:left-[5%] lg:bottom-[10%] xl:bottom-[12%] z-20 w-full sm:w-auto lg:w-[240px] xl:w-[270px] rounded-2xl p-5 xl:p-6 mt-6 lg:mt-0 hidden lg:block"
           >
             <div
               className={`text-3xl xl:text-[2.5rem] font-normal tracking-[-0.03em] leading-none mb-2.5 ${
                 isLight ? 'text-cv-fg' : 'text-white'
               }`}
             >
-              50+
+              {HERO_METRICS[0].value}
             </div>
             <div
               className={`text-sm font-medium mb-1.5 ${
                 isLight ? 'text-emerald-700' : 'text-neutral-200'
               }`}
             >
-              Startups Supported
+              {HERO_METRICS[0].label}
             </div>
             <p
               className={`text-xs leading-[1.55] ${
                 isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
               }`}
             >
-              From day-zero MVP to full product scale, every venture ships with senior execution.
+              {HERO_METRICS[0].description}
             </p>
           </div>
 
           {/* Right Floating Glass Metric Card (positioned mid-upper-right on lg+, matching reference) */}
           <div
             ref={rightCardRef}
-            className="hero2-card relative lg:absolute lg:right-[2%] xl:right-[4%] lg:top-[0%] xl:top-[4%] z-20 w-full sm:w-auto lg:w-[245px] xl:w-[270px] rounded-2xl p-5 xl:p-6 hidden lg:block"
+            className="hero2-card relative lg:absolute lg:right-[2%] xl:right-[4%] lg:top-[0%] xl:top-[4%] z-20 w-full sm:w-auto lg:w-[250px] xl:w-[275px] rounded-2xl p-5 xl:p-6 hidden lg:block"
           >
             <div
               className={`text-3xl xl:text-[2.5rem] font-normal tracking-[-0.03em] leading-none mb-2.5 ${
                 isLight ? 'text-cv-fg' : 'text-white'
               }`}
             >
-              $1B+
+              {HERO_METRICS[1].value}
             </div>
             <div
               className={`text-sm font-medium mb-1.5 ${
                 isLight ? 'text-emerald-700' : 'text-neutral-200'
               }`}
             >
-              Lifetime Valuation
+              {HERO_METRICS[1].label}
             </div>
             <p
               className={`text-xs leading-[1.55] ${
                 isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
               }`}
             >
-              20+ years of institutional engineering backing founders across 34+ seed rounds.
+              {HERO_METRICS[1].description}
             </p>
           </div>
 
           {/* Mobile & Tablet Metric Cards Grid (< lg) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 lg:hidden relative z-20">
-            <div className="hero2-card rounded-2xl p-5">
-              <div
-                className={`text-3xl font-normal tracking-[-0.03em] leading-none mb-2 ${
-                  isLight ? 'text-cv-fg' : 'text-white'
-                }`}
-              >
-                50+
+            {HERO_METRICS.map((metric) => (
+              <div key={metric.label} className="hero2-card rounded-2xl p-5">
+                <div
+                  className={`text-3xl font-normal tracking-[-0.03em] leading-none mb-2 ${
+                    isLight ? 'text-cv-fg' : 'text-white'
+                  }`}
+                >
+                  {metric.value}
+                </div>
+                <div
+                  className={`text-sm font-medium mb-1 ${
+                    isLight ? 'text-emerald-700' : 'text-neutral-200'
+                  }`}
+                >
+                  {metric.label}
+                </div>
+                <p
+                  className={`text-xs leading-[1.55] ${
+                    isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
+                  }`}
+                >
+                  {metric.description}
+                </p>
               </div>
-              <div
-                className={`text-sm font-medium mb-1 ${
-                  isLight ? 'text-emerald-700' : 'text-neutral-200'
-                }`}
-              >
-                Startups Supported
-              </div>
-              <p
-                className={`text-xs leading-[1.55] ${
-                  isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
-                }`}
-              >
-                From day-zero MVP to full product scale, every venture ships with senior execution.
-              </p>
-            </div>
-
-            <div className="hero2-card rounded-2xl p-5">
-              <div
-                className={`text-3xl font-normal tracking-[-0.03em] leading-none mb-2 ${
-                  isLight ? 'text-cv-fg' : 'text-white'
-                }`}
-              >
-                $1B+
-              </div>
-              <div
-                className={`text-sm font-medium mb-1 ${
-                  isLight ? 'text-emerald-700' : 'text-neutral-200'
-                }`}
-              >
-                Lifetime Valuation
-              </div>
-              <p
-                className={`text-xs leading-[1.55] ${
-                  isLight ? 'text-cv-fg-muted' : 'text-neutral-400'
-                }`}
-              >
-                20+ years of institutional engineering backing founders across 34+ seed rounds.
-              </p>
-            </div>
+            ))}
           </div>
 
           {/* Bottom-Right Copy + Pill CTA (positioned bottom-right on lg+, clean stack on mobile) */}

@@ -34,11 +34,9 @@ export default function StartupJourney() {
     // Desktop: Pinned controlled timeline
     mm.add('(min-width: 1024px)', () => {
       const pinContainer = pinContainerRef.current;
-      const stepItems = gsap.utils.toArray<HTMLElement>('.journey-step-content');
-      const visualPanels = gsap.utils.toArray<HTMLElement>('.journey-visual-panel');
-      const progressBar = document.querySelector('.journey-progress-fill');
+      const progressBar = pinContainer?.querySelector('.journey-progress-fill');
 
-      if (!pinContainer || stepItems.length === 0) return;
+      if (!pinContainer) return;
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -49,58 +47,15 @@ export default function StartupJourney() {
           scrub: 0.8,
           anticipatePin: 1,
           onUpdate: (self) => {
-            const stepIdx = Math.min(
-              4,
-              Math.floor(self.progress * 5)
-            );
+            const stepIdx = Math.min(4, Math.floor(self.progress * 5));
             setActiveStepIndex(stepIdx);
           },
         },
       });
 
-      // Animate progress bar fill
       if (progressBar) {
         tl.to(progressBar, { height: '100%', ease: 'none', duration: 1 }, 0);
       }
-
-      // Stagger cross-fade steps
-      stepItems.forEach((step, i) => {
-        if (i > 0) {
-          const prevStep = stepItems[i - 1];
-          const prevVisual = visualPanels[i - 1];
-          const currVisual = visualPanels[i];
-
-          // Fade out previous
-          tl.to(
-            prevStep,
-            { opacity: 0.15, y: -20, duration: 0.25 },
-            i * 0.22 - 0.1
-          );
-          if (prevVisual) {
-            tl.to(
-              prevVisual,
-              { opacity: 0, scale: 0.95, duration: 0.2 },
-              i * 0.22 - 0.1
-            );
-          }
-
-          // Fade in current
-          tl.fromTo(
-            step,
-            { opacity: 0.15, y: 20 },
-            { opacity: 1, y: 0, duration: 0.25 },
-            i * 0.22
-          );
-          if (currVisual) {
-            tl.fromTo(
-              currVisual,
-              { opacity: 0, scale: 1.05 },
-              { opacity: 1, scale: 1, duration: 0.25 },
-              i * 0.22
-            );
-          }
-        }
-      });
     });
 
     return () => mm.revert();
@@ -138,7 +93,7 @@ export default function StartupJourney() {
               </div>
 
               {/* Step Information Cards */}
-              <div className="flex-1 space-y-12 lg:space-y-0 relative min-h-[360px] flex flex-col justify-center">
+              <div className="flex-1 space-y-12 lg:space-y-0 relative min-h-[420px] flex flex-col justify-center">
                 {JOURNEY_STEPS.map((step, idx) => {
                   const Icon = stepIcons[idx];
                   const isActive = activeStepIndex === idx;
@@ -146,13 +101,10 @@ export default function StartupJourney() {
                   return (
                     <div
                       key={step.step}
-                      className={`journey-step-content transition-all duration-300 ${
-                        // On desktop, keep active step highlighted; on mobile, render all
-                        'lg:absolute lg:inset-x-0'
-                      } ${
+                      className={`journey-step-content transition-opacity duration-300 ${
                         isActive
-                          ? 'opacity-100 z-10'
-                          : 'lg:opacity-15 lg:pointer-events-none'
+                          ? 'relative opacity-100 z-10 lg:absolute lg:inset-x-0 lg:top-0'
+                          : 'lg:absolute lg:inset-x-0 lg:top-0 lg:opacity-0 lg:invisible lg:pointer-events-none'
                       }`}
                     >
                       <div className="flex items-center gap-3 mb-4">

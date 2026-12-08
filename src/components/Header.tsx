@@ -71,14 +71,10 @@ export default function Header({
   };
 
   const navLinks = [
-    { label: 'Why Us', href: '/#services' },
     { label: 'Advantage', href: '/#advantage' },
     { label: 'Portfolio', href: '/#portfolio' },
-    { label: 'Models', href: '/#models' },
     { label: 'Founder', href: '/#founder' },
-    { label: 'Perks', href: '/#perks' },
     { label: 'Blog', href: '/blog' },
-    { label: 'FAQ', href: '/#faq' },
   ];
 
   const openApply = () => {

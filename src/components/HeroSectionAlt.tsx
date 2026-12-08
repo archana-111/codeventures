@@ -262,15 +262,34 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                     values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
                     result="luma"
                   />
-                  <feComponentTransfer in="luma" result="lumaBoost">
-                    <feFuncA type="linear" slope="1.55" intercept="0" />
+                  <feComponentTransfer in="luma" result="matte">
+                    <feFuncA type="linear" slope="12" intercept="-0.08" />
                   </feComponentTransfer>
-                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
+                  <feComposite in="SourceGraphic" in2="matte" operator="in" result="cut" />
+                  <feColorMatrix
+                    in="cut"
+                    type="matrix"
+                    values="0.1 0.18 0.05 0 0.82  0.08 0.2 0.05 0 0.83  0.06 0.14 0.08 0 0.84  0 0 0 1 0"
+                    result="pearl"
+                  />
+                  <feColorMatrix in="cut" type="luminanceToAlpha" result="cutLuma" />
+                  <feComponentTransfer in="cutLuma" result="coreW">
+                    <feFuncA type="table" tableValues="0 0 0.04 0.12 0.28 0.5 0.72 0.88 0.96 1 1" />
+                  </feComponentTransfer>
+                  <feComposite in="cut" in2="coreW" operator="in" result="corePart" />
+                  <feComponentTransfer in="coreW" result="petalW">
+                    <feFuncA type="table" tableValues="1 0" />
+                  </feComponentTransfer>
+                  <feComposite in="pearl" in2="petalW" operator="in" result="petalPart" />
+                  <feMerge>
+                    <feMergeNode in="petalPart" />
+                    <feMergeNode in="corePart" />
+                  </feMerge>
                 </filter>
               </svg>
               <style>{`
                 html:not(.dark) .hero2-bloom-matte {
-                  filter: url(#hero2-knockout-light) brightness(1.85) contrast(0.78) saturate(1.25);
+                  filter: url(#hero2-knockout-light) saturate(1.18) contrast(1.05);
                 }
                 html.dark .hero2-bloom-matte {
                   filter: url(#hero2-knockout) brightness(1.08) contrast(1.04);

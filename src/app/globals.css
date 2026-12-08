@@ -2048,3 +2048,50 @@ html:not(.dark) .hero2-card {
   }
 }
 
+.blog-prose {
+  color: var(--cv-fg-muted);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.blog-prose :where(p, ul, ol, blockquote) {
+  margin-bottom: 1.15em;
+}
+
+.blog-prose :where(h2, h3, h4) {
+  color: var(--cv-fg);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 1.6em 0 0.6em;
+}
+
+.blog-prose :where(h2) {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.blog-prose :where(h3) {
+  font-size: 1.25rem;
+}
+
+.blog-prose :where(a) {
+  color: #00a892;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-prose :where(img) {
+  border-radius: 18px;
+  margin: 1.5em 0;
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-prose :where(ul, ol) {
+  padding-left: 1.2em;
+}
+
+.blog-prose :where(li) {
+  margin-bottom: 0.4em;
+}
+

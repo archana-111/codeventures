@@ -17,12 +17,14 @@ interface HeaderProps {
   onOpenApply?: () => void;
   activeHero?: HeroVariant;
   onSelectHero?: (hero: HeroVariant) => void;
+  showHeroSwitcher?: boolean;
 }
 
 export default function Header({
   onOpenApply,
   activeHero = 'hero-1',
   onSelectHero,
+  showHeroSwitcher = true,
 }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -69,14 +71,23 @@ export default function Header({
   };
 
   const navLinks = [
-    { label: 'Why Us', href: '#services' },
-    { label: 'Advantage', href: '#advantage' },
-    { label: 'Portfolio', href: '#portfolio' },
-    { label: 'Models', href: '#models' },
-    { label: 'Founder', href: '#founder' },
-    { label: 'Perks', href: '#perks' },
-    { label: 'FAQ', href: '#faq' },
+    { label: 'Why Us', href: '/#services' },
+    { label: 'Advantage', href: '/#advantage' },
+    { label: 'Portfolio', href: '/#portfolio' },
+    { label: 'Models', href: '/#models' },
+    { label: 'Founder', href: '/#founder' },
+    { label: 'Perks', href: '/#perks' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'FAQ', href: '/#faq' },
   ];
+
+  const openApply = () => {
+    if (onOpenApply) {
+      onOpenApply();
+      return;
+    }
+    window.location.assign('/#apply');
+  };
 
   return (
     <header
@@ -104,7 +115,7 @@ export default function Header({
 
         <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-cv-nav border border-cv-border-subtle rounded-full px-2 xl:px-3.5 py-1.5 backdrop-blur-md">
           {/* Hero Variant Dropdown (Hero-1 / Hero-2) */}
-          <div ref={dropdownRef} className="relative">
+          {showHeroSwitcher ? <div ref={dropdownRef} className="relative">
             <button
               type="button"
               onClick={() => setHeroDropdownOpen((prev) => !prev)}
@@ -161,21 +172,23 @@ export default function Header({
                 })}
               </div>
             )}
-          </div>
+          </div> : null}
 
+          {showHeroSwitcher ? (
           <span
             className="w-px h-4 bg-cv-border mx-0.5 xl:mx-1 shrink-0"
             aria-hidden="true"
           />
+          ) : null}
 
           {navLinks.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               className="whitespace-nowrap text-xs xl:text-sm font-medium text-cv-fg-muted hover:text-cv-fg px-2 xl:px-3 py-1.5 rounded-full hover:bg-cv-border-subtle transition-colors"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -184,13 +197,7 @@ export default function Header({
 
           <div className="hidden sm:flex items-center shrink-0">
             <button
-              onClick={() => {
-                if (onOpenApply) onOpenApply();
-                else {
-                  const el = document.getElementById('apply');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
+              onClick={openApply}
               className="cv-btn-primary group relative inline-flex items-center gap-2 xl:gap-2.5 whitespace-nowrap px-4 xl:px-5 py-2 xl:py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-xs xl:text-sm tracking-wide transition-all duration-300 dark:hover:shadow-lg dark:hover:shadow-emerald-500/25 active:scale-[0.98]"
             >
               <span>Build With Us</span>
@@ -220,6 +227,7 @@ export default function Header({
             </div>
 
             {/* Mobile Hero Variant Dropdown */}
+            {showHeroSwitcher ? (
             <div className="border-b border-cv-border-subtle pb-2">
               <button
                 type="button"
@@ -268,26 +276,23 @@ export default function Header({
                 </div>
               )}
             </div>
+            ) : null}
 
             {navLinks.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="text-base font-medium text-cv-fg-muted hover:text-emerald-500 py-2.5 border-b border-cv-border-subtle transition-colors"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
 
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                if (onOpenApply) onOpenApply();
-                else {
-                  const el = document.getElementById('apply');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }
+                openApply();
               }}
               className="mt-4 flex items-center justify-center gap-2.5 w-full py-3.5 rounded-full bg-emerald-500 text-cv-on-accent font-semibold text-sm tracking-wide transition-all"
             >

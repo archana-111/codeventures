@@ -35,18 +35,19 @@ export default function Footer() {
             <h4 className="text-sm font-medium text-cv-fg mb-5">Explore studio</h4>
             <ul className="space-y-3 text-base">
               {[
-                { label: 'Why CodeVentures', href: '#services' },
-                { label: 'The Studio Advantage', href: '#advantage' },
-                { label: 'Featured Portfolio', href: '#portfolio' },
-                { label: 'Partnership Models & Pricing', href: '#models' },
-                { label: 'Founder & Track Record', href: '#founder' },
-                { label: '$100K+ Partner Perks', href: '#perks' },
-                { label: 'Frequently Asked Questions', href: '#faq' },
+                { label: 'Why CodeVentures', href: '/#services' },
+                { label: 'The Studio Advantage', href: '/#advantage' },
+                { label: 'Featured Portfolio', href: '/#portfolio' },
+                { label: 'Studio Journal', href: '/blog' },
+                { label: 'Partnership Models & Pricing', href: '/#models' },
+                { label: 'Founder & Track Record', href: '/#founder' },
+                { label: '$100K+ Partner Perks', href: '/#perks' },
+                { label: 'Frequently Asked Questions', href: '/#faq' },
               ].map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="hover:text-cv-fg transition-colors">
+                  <Link href={link.href} className="hover:text-cv-fg transition-colors">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -81,10 +82,10 @@ export default function Footer() {
             <a href="https://www.armiasystems.com" target="_blank" rel="noopener noreferrer" className="hover:text-cv-fg-subtle transition-colors">
               Armia Systems, Inc.
             </a>
-            <a href="#faq" className="hover:text-cv-fg-subtle transition-colors">
+            <a href="/#faq" className="hover:text-cv-fg-subtle transition-colors">
               Privacy & Legal
             </a>
-            <a href="#apply" className="hover:text-[#00BFA5] transition-colors">
+            <a href="/#apply" className="hover:text-[#00BFA5] transition-colors">
               Apply to Studio
             </a>
           </div>

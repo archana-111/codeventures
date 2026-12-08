@@ -80,8 +80,8 @@ export default function StartupJourney() {
             {/* Left Column: Progress Line & Step Details */}
             <div className="lg:col-span-5 relative flex gap-5 sm:gap-6 lg:gap-5">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center">
-                <div className="absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
+              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between">
+                <div className="absolute top-[3px] bottom-[3px] left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
                   <div
                     className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
                     style={{
@@ -92,7 +92,7 @@ export default function StartupJourney() {
                 {JOURNEY_STEPS.map((step, idx) => {
                   const reached = idx <= activeStepIndex;
                   return (
-                    <div key={step.step} className="relative z-10 flex flex-1 items-center justify-center">
+                    <div key={step.step} className="relative z-10 flex items-center justify-center">
                       <span
                         className={`block h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
                           reached ? 'bg-emerald-500' : 'bg-cv-border'

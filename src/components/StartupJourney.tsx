@@ -76,12 +76,12 @@ export default function StartupJourney() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Progress Line & Step Details */}
-            <div className="lg:col-span-5 relative flex gap-5 sm:gap-6 lg:gap-5">
+            <div className="lg:col-span-5 relative flex items-start gap-5 sm:gap-6 lg:gap-5">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between">
-                <div className="absolute top-[3px] bottom-[3px] left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
+              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between pt-[15px] pb-1">
+                <div className="absolute top-[18px] bottom-[7px] left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
                   <div
                     className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
                     style={{
@@ -104,7 +104,7 @@ export default function StartupJourney() {
               </div>
 
               {/* Step Information Cards */}
-              <div className="flex-1 space-y-12 lg:space-y-0 relative min-h-[420px] flex flex-col justify-center">
+              <div className="flex-1 space-y-12 lg:space-y-0 relative">
                 {JOURNEY_STEPS.map((step, idx) => {
                   const Icon = stepIcons[idx];
                   const isActive = activeStepIndex === idx;
@@ -112,11 +112,7 @@ export default function StartupJourney() {
                   return (
                     <div
                       key={step.step}
-                      className={`journey-step-content transition-opacity duration-300 ${
-                        isActive
-                          ? 'relative opacity-100 z-10 lg:absolute lg:inset-x-0 lg:top-0'
-                          : 'lg:absolute lg:inset-x-0 lg:top-0 lg:opacity-0 lg:invisible lg:pointer-events-none'
-                      }`}
+                      className={`journey-step-content ${isActive ? '' : 'lg:hidden'}`}
                     >
                       <div className="flex items-center gap-3 mb-4">
                         <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">

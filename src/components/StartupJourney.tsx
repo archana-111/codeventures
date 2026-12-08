@@ -78,12 +78,12 @@ export default function StartupJourney() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column: Progress Line & Step Details */}
-            <div className="lg:col-span-5 relative flex gap-6 sm:gap-8">
+            <div className="lg:col-span-5 relative flex gap-5 sm:gap-6 lg:gap-5">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:flex relative w-3 shrink-0 self-stretch flex-col items-center py-1">
-                <div className="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-1 rounded-full bg-cv-border overflow-hidden">
+              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center">
+                <div className="absolute inset-y-2 left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
                   <div
-                    className="w-full rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/40 transition-[height] duration-300 ease-out"
+                    className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
                     style={{
                       height: `${(activeStepIndex / Math.max(1, JOURNEY_STEPS.length - 1)) * 100}%`,
                     }}
@@ -91,16 +91,11 @@ export default function StartupJourney() {
                 </div>
                 {JOURNEY_STEPS.map((step, idx) => {
                   const reached = idx <= activeStepIndex;
-                  const isCurrent = idx === activeStepIndex;
                   return (
                     <div key={step.step} className="relative z-10 flex flex-1 items-center justify-center">
                       <span
-                        className={`block rounded-full transition-all duration-300 ${
-                          isCurrent
-                            ? 'h-2.5 w-2.5 bg-emerald-400 shadow-sm shadow-emerald-400/50'
-                            : reached
-                              ? 'h-2 w-2 bg-emerald-400'
-                              : 'h-2 w-2 bg-cv-page ring-1 ring-cv-border'
+                        className={`block h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                          reached ? 'bg-emerald-500' : 'bg-cv-border'
                         }`}
                       />
                     </div>

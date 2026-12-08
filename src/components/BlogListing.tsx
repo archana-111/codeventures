@@ -8,8 +8,8 @@ import { BLOG_CATEGORIES, BLOG_POSTS, type BlogPost } from '@/data/blog';
 import SectionHeading from '@/components/ui/SectionHeading';
 import FilterChip from '@/components/ui/FilterChip';
 
-function featuredExcerpt(post: BlogPost, max = 180) {
-  const text = post.excerpt.trim();
+function cardExcerpt(post: BlogPost, max = 140) {
+  const text = post.excerpt.replace(/\s+/g, ' ').trim();
   if (text.length <= max) return text;
   const slice = text.slice(0, max);
   const breakAt = Math.max(slice.lastIndexOf('. '), slice.lastIndexOf(' '));
@@ -77,7 +77,7 @@ export default function BlogListing() {
                   </Link>
                 </h2>
                 <p className="text-[15px] sm:text-base leading-relaxed text-cv-fg-muted mb-8 max-w-md">
-                  {featuredExcerpt(featured)}
+                  {cardExcerpt(featured, 180)}
                 </p>
                 <div className="mt-auto">
                   <Link href={`/blog/${featured.slug}`} className="cv-btn-primary cv-btn--sm">
@@ -117,6 +117,9 @@ export default function BlogListing() {
                 <h3 className="blog-card-title text-lg sm:text-[1.2rem] font-semibold tracking-[-0.03em] leading-[1.25] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                   {post.title}
                 </h3>
+                <p className="mt-2 text-sm leading-relaxed text-cv-fg-muted">
+                  {cardExcerpt(post)}
+                </p>
               </Link>
             </article>
           ))}

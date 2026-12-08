@@ -2283,6 +2283,11 @@ html:not(.dark) .hero2-grid-bg {
   overflow: visible;
 }
 
+.hero2-bloom-matte {
+  width: 100%;
+  height: 100%;
+}
+
 .hero2-bloom-video {
   display: block;
   width: 100%;
@@ -2290,6 +2295,14 @@ html:not(.dark) .hero2-grid-bg {
   object-fit: contain;
   object-position: center;
   backface-visibility: hidden;
+}
+
+html.dark .hero2-bloom-paint {
+  mix-blend-mode: screen;
+}
+
+html:not(.dark) .hero2-bloom-paint {
+  mix-blend-mode: normal;
 }
 
 .hero2-card {

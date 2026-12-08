@@ -268,27 +268,30 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
                 </filter>
               </svg>
-              <div
-                className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}
-                style={{
-                  filter: isLight
-                    ? 'url(#hero2-knockout-light) brightness(1.85) contrast(0.78) saturate(1.25)'
-                    : 'url(#hero2-knockout) brightness(1.08) contrast(1.04)',
-                }}
-              >
-                <video
-                  ref={bloomVideoRef}
-                  src="/assets/hero-2-bloom.mp4?v=2"
-                  poster="/assets/hero-2-bloom.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  aria-hidden
-                  tabIndex={-1}
-                  className="hero2-bloom-video"
-                />
+              <style>{`
+                html:not(.dark) .hero2-bloom-matte {
+                  filter: url(#hero2-knockout-light) brightness(1.85) contrast(0.78) saturate(1.25);
+                }
+                html.dark .hero2-bloom-matte {
+                  filter: url(#hero2-knockout) brightness(1.08) contrast(1.04);
+                }
+              `}</style>
+              <div className="hero2-bloom-paint">
+                <div className="hero2-bloom-matte">
+                  <video
+                    ref={bloomVideoRef}
+                    src="/assets/hero-2-bloom.mp4?v=2"
+                    poster="/assets/hero-2-bloom.jpg"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    aria-hidden
+                    tabIndex={-1}
+                    className="hero2-bloom-video"
+                  />
+                </div>
               </div>
             </div>
           </div>

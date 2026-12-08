@@ -41,7 +41,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    let initial: Theme = 'dark';
+    let initial: Theme = readThemeFromDocument();
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'light' || stored === 'dark') {
@@ -53,6 +53,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     applyTheme(initial);
     setThemeState(initial);
     setMounted(true);
+
+    const root = document.documentElement;
+    const syncFromDom = () => {
+      const next = readThemeFromDocument();
+      setThemeState((current) => (current === next ? current : next));
+    };
+    const observer = new MutationObserver(syncFromDom);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
   }, []);
 
   const setTheme = useCallback((next: Theme) => {

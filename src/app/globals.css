@@ -2277,8 +2277,20 @@ html:not(.dark) .hero2-grid-bg {
     linear-gradient(to bottom, rgba(10, 15, 20, 0.08) 1px, transparent 1px);
 }
 
-.hero2-bloom-video {
+.hero2-bloom-paint {
+  position: absolute;
+  inset: -16%;
   overflow: visible;
+}
+
+.hero2-bloom-video {
+  display: block;
+  width: 75.8%;
+  height: 75.8%;
+  margin: 12.1% auto;
+  object-fit: contain;
+  object-position: center;
+  backface-visibility: hidden;
 }
 
 .hero2-card {

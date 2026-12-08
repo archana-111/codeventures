@@ -230,10 +230,11 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
               <svg width="0" height="0" className="absolute" aria-hidden="true">
                 <filter
                   id="hero2-knockout"
-                  x="-50%"
-                  y="-50%"
-                  width="200%"
-                  height="200%"
+                  x="-80%"
+                  y="-80%"
+                  width="260%"
+                  height="260%"
+                  filterUnits="objectBoundingBox"
                   colorInterpolationFilters="sRGB"
                 >
                   <feColorMatrix
@@ -246,10 +247,11 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                 </filter>
                 <filter
                   id="hero2-knockout-light"
-                  x="-50%"
-                  y="-50%"
-                  width="200%"
-                  height="200%"
+                  x="-80%"
+                  y="-80%"
+                  width="260%"
+                  height="260%"
+                  filterUnits="objectBoundingBox"
                   colorInterpolationFilters="sRGB"
                 >
                   <feColorMatrix
@@ -265,9 +267,12 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                 </filter>
               </svg>
               <div
-                className={`relative w-full h-full overflow-visible ${
-                  isLight ? '' : 'mix-blend-screen'
-                }`}
+                className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}
+                style={{
+                  filter: isLight
+                    ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
+                    : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
+                }}
               >
                 <video
                   ref={bloomVideoRef}
@@ -280,14 +285,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   preload="auto"
                   aria-hidden
                   tabIndex={-1}
-                  className={`hero2-bloom-video w-full h-full object-contain origin-center [backface-visibility:hidden] ${
-                    isLight ? '' : '[transform:translateZ(0)]'
-                  }`}
-                  style={{
-                    filter: isLight
-                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
-                      : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
-                  }}
+                  className="hero2-bloom-video"
                 />
               </div>
             </div>

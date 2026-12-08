@@ -80,7 +80,7 @@ export default function StartupJourney() {
             {/* Left Column: Progress Line & Step Details */}
             <div className="lg:col-span-5 relative flex gap-6 sm:gap-8">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:flex relative w-8 shrink-0 self-stretch flex-col items-center py-1">
+              <div className="hidden lg:flex relative w-3 shrink-0 self-stretch flex-col items-center py-1">
                 <div className="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-1 rounded-full bg-cv-border overflow-hidden">
                   <div
                     className="w-full rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/40 transition-[height] duration-300 ease-out"
@@ -95,16 +95,14 @@ export default function StartupJourney() {
                   return (
                     <div key={step.step} className="relative z-10 flex flex-1 items-center justify-center">
                       <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-mono font-semibold transition-all duration-300 ${
+                        className={`block rounded-full transition-all duration-300 ${
                           isCurrent
-                            ? 'scale-110 bg-emerald-400 text-cv-on-accent shadow-md shadow-emerald-400/40'
+                            ? 'h-2.5 w-2.5 bg-emerald-400 shadow-sm shadow-emerald-400/50'
                             : reached
-                              ? 'bg-emerald-400 text-cv-on-accent'
-                              : 'bg-cv-page text-cv-fg-muted ring-1 ring-cv-border'
+                              ? 'h-2 w-2 bg-emerald-400'
+                              : 'h-2 w-2 bg-cv-page ring-1 ring-cv-border'
                         }`}
-                      >
-                        {String(idx + 1)}
-                      </span>
+                      />
                     </div>
                   );
                 })}

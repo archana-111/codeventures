@@ -95,10 +95,12 @@ export default async function BlogArticlePage({ params }: PageProps) {
             <div className="mt-12 pt-8 border-t border-cv-border-subtle">
               <Link
                 href="/#apply"
-                className="cv-btn-primary inline-flex items-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm px-5 py-2.5"
+                className="cv-btn-primary group relative inline-flex items-center gap-2 xl:gap-2.5 whitespace-nowrap px-4 xl:px-5 py-2 xl:py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-xs xl:text-sm tracking-wide transition-all duration-300 dark:hover:shadow-lg dark:hover:shadow-emerald-500/25 active:scale-[0.98]"
               >
-                Build with CodeVentures
-                <ArrowUpRight className="w-4 h-4" />
+                <span>Build With Us</span>
+                <span className="w-5 h-5 shrink-0 rounded-full bg-cv-on-accent/15 flex items-center justify-center">
+                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </span>
               </Link>
             </div>
           </article>

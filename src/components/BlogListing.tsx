@@ -122,12 +122,9 @@ export default function BlogListing() {
                 <p className="text-[13px] font-medium text-emerald-600 dark:text-emerald-400 mb-1.5">
                   {post.categories[0]}
                 </p>
-                <h3 className="blog-card-title text-lg sm:text-[1.2rem] font-semibold tracking-[-0.03em] leading-[1.25] mb-2 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                <h3 className="blog-card-title text-lg sm:text-[1.2rem] font-semibold tracking-[-0.03em] leading-[1.25] group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                   {post.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-cv-fg-muted line-clamp-2">
-                  {excerptForCard(post, 110)}
-                </p>
               </Link>
             </article>
           ))}

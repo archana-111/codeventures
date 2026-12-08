@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, CheckCircle2, ArrowUpRight, Loader2 } from 'lucide-react';
+import { X, CheckCircle2, Loader2 } from 'lucide-react';
+import Button from '@/components/ui/Button';
+import SectionHeading from '@/components/ui/SectionHeading';
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -41,7 +43,7 @@ export default function ApplicationModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
       <div
-        className="relative w-full max-w-xl rounded-[18px] bg-cv-elevated/95 backdrop-blur-xl border border-cv-border p-6 sm:p-8 overflow-y-auto max-h-[90vh]"
+        className="relative w-full max-w-xl rounded-[var(--cv-radius-panel)] bg-cv-elevated/95 backdrop-blur-xl border border-cv-border p-6 sm:p-8 overflow-y-auto max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -67,22 +69,21 @@ export default function ApplicationModal({
                 setSubmitted(false);
                 onClose();
               }}
-              className="mt-4 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-500 text-cv-on-accent font-semibold text-sm"
+              className="cv-btn-primary mt-4"
             >
               Done
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="mb-2 pr-8">
-              <p className="text-sm font-medium text-[#00BFA5] mb-3">2026 cohort intake</p>
-              <h3 className="text-2xl sm:text-3xl font-bold text-cv-fg tracking-[-0.035em] leading-[1.12]">
-                Build with CodeVentures
-              </h3>
-              <p className="text-base text-cv-fg-subtle mt-2 leading-relaxed">
-                Share your venture details to schedule your Discovery Consultation.
-              </p>
-            </div>
+            <SectionHeading
+              as="h3"
+              size="compact"
+              className="mb-2 pr-8"
+              eyebrow="2026 cohort intake"
+              title="Build with CodeVentures"
+              description="Share your venture details to schedule your Discovery Consultation."
+            />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -95,7 +96,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, founderName: e.target.value })
                   }
                   placeholder="Your Name"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="ds-input"
                 />
               </div>
               <div>
@@ -108,7 +109,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="you@company.com"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="ds-input"
                 />
               </div>
             </div>
@@ -123,7 +124,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, startupName: e.target.value })
                   }
                   placeholder="Venture Name"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="ds-input"
                 />
               </div>
               <div>
@@ -135,7 +136,7 @@ export default function ApplicationModal({
                     setFormData({ ...formData, phone: e.target.value })
                   }
                   placeholder="(312) 000-0000"
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5"
+                  className="ds-input"
                 />
               </div>
             </div>
@@ -148,7 +149,7 @@ export default function ApplicationModal({
                   onChange={(e) =>
                     setFormData({ ...formData, stage: e.target.value })
                   }
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
+                  className="ds-input"
                 >
                   <option value="Idea Stage">Idea Stage (Pre-code)</option>
                   <option value="Prototype">Prototype / Wireframe</option>
@@ -163,7 +164,7 @@ export default function ApplicationModal({
                   onChange={(e) =>
                     setFormData({ ...formData, model: e.target.value })
                   }
-                  className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3 py-2.5"
+                  className="ds-input"
                 >
                   <option value="Early MVP ($4,000)">Early MVP ($4,000)</option>
                   <option value="Turnkey Startup ($10k-$20k)">Turnkey Startup ($10k–$20k)</option>
@@ -183,26 +184,18 @@ export default function ApplicationModal({
                   setFormData({ ...formData, description: e.target.value })
                 }
                 placeholder="What are you building and who is your target market?"
-                className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-3.5 py-2.5 resize-none"
+                className="ds-input resize-none"
               />
             </div>
 
-            <button
+            <Button
               type="submit"
               disabled={loading}
-              className="w-full group inline-flex items-center justify-center gap-3 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-sm tracking-wide transition-all duration-300 shadow-lg shadow-emerald-500/25 disabled:opacity-50"
+              withArrow={!loading}
+              className="w-full disabled:opacity-50"
             >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <>
-                  <span>Submit application</span>
-                  <span className="w-5 h-5 rounded-full bg-cv-on-accent/15 flex items-center justify-center">
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </>
-              )}
-            </button>
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Submit application'}
+            </Button>
           </form>
         )}
       </div>

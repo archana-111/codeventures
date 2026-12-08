@@ -48,9 +48,9 @@ export default function ServicesShowcase() {
     <section
       id="services"
       ref={sectionRef}
-      className="services-editorial relative bg-[var(--bg)] text-[var(--text)] py-16 sm:py-24 lg:py-36"
+      className="services-editorial cv-section cv-section--flush-top bg-[var(--bg)] text-[var(--text)]"
     >
-      <div className="site-wrap services-editorial-inner mx-auto w-full max-w-[1280px] px-[var(--site-gutter)]">
+      <div className="site-wrap">
         <div className="relative">
           <BlueprintOrbits className="absolute -right-8 top-0 hidden h-[min(42vw,280px)] w-auto max-w-[55%] lg:block" />
 
@@ -59,9 +59,9 @@ export default function ServicesShowcase() {
             data-services-reveal
           >
             <div className="col-span-12 lg:col-span-4">
-              <p className="services-eyebrow flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[var(--text-muted)]">
+              <p className="cv-kicker flex items-center gap-2.5">
                 <span
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500"
                   aria-hidden
                 />
                 Why CodeVentures

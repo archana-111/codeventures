@@ -3,27 +3,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { PORTFOLIO_PROJECTS, PortfolioProject } from '@/data/codeventures-data';
-
-function PortfolioCard({
-  children,
-  className = '',
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <article
-      className={`portfolio-card relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#0a0c10] text-white shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${className}`}
-    >
-      <div className="relative z-[1] h-full flex flex-col">{children}</div>
-    </article>
-  );
-}
-
-function portfolioSummary(project: PortfolioProject) {
-  const firstSentence = project.description.split(/(?<=[.!?])\s+/)[0] ?? project.description;
-  return firstSentence.length > 140 ? `${firstSentence.slice(0, 137).trim()}…` : firstSentence;
-}
+import SectionHeading from '@/components/ui/SectionHeading';
+import FilterChip from '@/components/ui/FilterChip';
+import SurfaceCard from '@/components/ui/SurfaceCard';
+import { cn } from '@/lib/cn';
 
 export default function FeaturedPortfolio() {
   const [selectedFilter, setSelectedFilter] = useState<'All' | 'SaaS' | 'Deep Tech' | 'Mobile' | 'Marketplace'>('All');
@@ -37,36 +20,30 @@ export default function FeaturedPortfolio() {
   const secondaryProjects = filteredProjects.slice(4);
 
   return (
-    <section id="portfolio" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
+    <section id="portfolio" className="cv-section">
       <div className="site-wrap">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 mb-10 sm:mb-14">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Startup portfolio</p>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04]">
+        <SectionHeading
+          align="split"
+          eyebrow="Startup portfolio"
+          title={
+            <>
               Real ideas. Real products.
               <br />
               Real progress.
-            </h2>
-          </div>
+            </>
+          }
+          description="Early-stage ventures co-built with CodeVentures—from MVP to scale."
+        />
 
-          <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle max-w-md leading-relaxed font-normal">
-            Early-stage ventures co-built with CodeVentures—from MVP to scale.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-10 sm:mb-14">
+        <div className="cv-chip-row">
           {(['All', 'SaaS', 'Deep Tech', 'Mobile', 'Marketplace'] as const).map((filter) => (
-            <button
+            <FilterChip
               key={filter}
+              active={selectedFilter === filter}
               onClick={() => setSelectedFilter(filter)}
-              className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-sm font-medium transition-all duration-200 ${
-                selectedFilter === filter
-                  ? 'bg-emerald-500 text-cv-on-accent shadow-lg shadow-emerald-500/20'
-                  : 'bg-cv-nav text-cv-fg-muted hover:text-cv-fg border border-cv-border hover:bg-cv-border-subtle'
-              }`}
             >
               {filter}
-            </button>
+            </FilterChip>
           ))}
         </div>
 
@@ -75,15 +52,15 @@ export default function FeaturedPortfolio() {
             const isReversed = index % 2 === 1;
 
             return (
-              <PortfolioCard key={project.id} className="p-5 sm:p-8 lg:p-9">
+              <SurfaceCard key={project.id} as="article" className="portfolio-card overflow-hidden p-5 sm:p-8 lg:p-9">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
-                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-2' : 'lg:order-1'}`}>
+                  <div className={cn('lg:col-span-6', isReversed ? 'lg:order-2' : 'lg:order-1')}>
                     <h3 className="portfolio-card-title text-2xl sm:text-[34px] font-bold tracking-[-0.035em] leading-[1.08] mb-3">
                       {project.name}
                     </h3>
 
                     <p className="portfolio-card-summary text-base leading-relaxed mb-4 max-w-lg">
-                      {portfolioSummary(project)}
+                      {project.description}
                     </p>
 
                     <p className="portfolio-card-outcome text-sm mb-5">
@@ -100,8 +77,8 @@ export default function FeaturedPortfolio() {
                     </div>
                   </div>
 
-                  <div className={`lg:col-span-6 ${isReversed ? 'lg:order-1' : 'lg:order-2'}`}>
-                    <div className="portfolio-media portfolio-spotlight-media relative rounded-[20px] overflow-hidden aspect-[16/10] border border-white/[0.08] bg-black/40">
+                  <div className={cn('lg:col-span-6', isReversed ? 'lg:order-1' : 'lg:order-2')}>
+                    <div className="portfolio-media portfolio-spotlight-media relative overflow-hidden aspect-[16/10] border border-cv-border-subtle bg-cv-elevated rounded-[var(--cv-radius-media)]">
                       <Image
                         src={project.image}
                         alt={project.name}
@@ -112,7 +89,7 @@ export default function FeaturedPortfolio() {
                     </div>
                   </div>
                 </div>
-              </PortfolioCard>
+              </SurfaceCard>
             );
           })}
         </div>
@@ -120,8 +97,8 @@ export default function FeaturedPortfolio() {
         {secondaryProjects.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {secondaryProjects.map((project: PortfolioProject) => (
-              <PortfolioCard key={project.id} className="flex flex-col p-5">
-                <div className="portfolio-media relative rounded-[16px] overflow-hidden aspect-[16/11] mb-4 border border-white/[0.08] bg-black/40">
+              <SurfaceCard key={project.id} as="article" className="portfolio-card flex flex-col p-5">
+                <div className="portfolio-media relative overflow-hidden aspect-[16/11] mb-4 border border-cv-border-subtle bg-cv-elevated rounded-[var(--cv-radius-media)]">
                   <Image
                     src={project.image}
                     alt={project.name}
@@ -130,11 +107,11 @@ export default function FeaturedPortfolio() {
                     className="object-cover"
                   />
                 </div>
-                <h4 className="portfolio-card-title text-xl font-bold tracking-[-0.03em] leading-[1.1] mb-2">
+                <h3 className="portfolio-card-title text-xl font-bold tracking-[-0.03em] leading-[1.1] mb-2">
                   {project.name}
-                </h4>
-                <p className="portfolio-card-summary text-sm leading-relaxed line-clamp-2 mb-3">
-                  {portfolioSummary(project)}
+                </h3>
+                <p className="portfolio-card-summary text-sm leading-relaxed mb-3">
+                  {project.description}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-1.5">
                   {project.tags.slice(0, 2).map((tag) => (
@@ -143,7 +120,7 @@ export default function FeaturedPortfolio() {
                     </span>
                   ))}
                 </div>
-              </PortfolioCard>
+              </SurfaceCard>
             ))}
           </div>
         )}

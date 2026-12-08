@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import { FAQS } from '@/data/codeventures-data';
+import SectionHeading from '@/components/ui/SectionHeading';
+import FilterChip from '@/components/ui/FilterChip';
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -23,44 +25,40 @@ export default function FAQSection() {
   };
 
   return (
-    <section id="faq" className="relative py-16 sm:py-24 lg:py-36 bg-cv-page border-t border-cv-border-subtle">
+    <section id="faq" className="cv-section">
       <div className="site-wrap">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16">
           <div className="lg:col-span-5 lg:sticky lg:top-28 h-fit">
-            <p className="text-sm font-medium text-[#00BFA5] mb-4 sm:mb-5">Frequently asked questions</p>
-
-            <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.04] mb-5 sm:mb-6">
-              Have questions?
-              <br />
-              We’ve got straight answers.
-            </h2>
-
-            <p className="text-base sm:text-lg lg:text-xl text-cv-fg-subtle font-normal leading-relaxed mb-6 sm:mb-8 max-w-xl">
-              Everything you need to know about partnering with CodeVentures,
-              our Discovery Workshop, equity terms, and post-launch support.
-            </p>
+            <SectionHeading
+              className="mb-6 sm:mb-8"
+              eyebrow="Frequently asked questions"
+              title={
+                <>
+                  Have questions?
+                  <br />
+                  We’ve got straight answers.
+                </>
+              }
+              description="Everything you need to know about partnering with CodeVentures, our Discovery Workshop, equity terms, and post-launch support."
+            />
 
             <input
-              type="text"
+              type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search questions..."
-              className="w-full rounded-[14px] bg-cv-input border border-cv-border text-cv-fg text-base placeholder:text-cv-fg-muted focus:outline-none focus:border-[#00BFA5]/50 px-4 sm:px-5 py-3 sm:py-3.5 mb-5 sm:mb-6"
+              className="ds-input mb-5 sm:mb-6"
             />
 
-            <div className="flex flex-wrap gap-2">
+            <div className="cv-chip-row mb-0">
               {['All', 'General', 'Process', 'Technical'].map((cat) => (
-                <button
+                <FilterChip
                   key={cat}
+                  active={activeCategory === cat}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                    activeCategory === cat
-                      ? 'bg-emerald-500 text-cv-on-accent'
-                      : 'bg-cv-nav text-cv-fg-muted hover:text-cv-fg border border-cv-border'
-                  }`}
                 >
                   {cat}
-                </button>
+                </FilterChip>
               ))}
             </div>
           </div>
@@ -75,22 +73,22 @@ export default function FAQSection() {
                 const isOpen = openIndex === idx;
 
                 return (
-                  <div key={faq.question} className="py-6 sm:py-8">
+                  <div key={faq.question} className="py-6 sm:py-7">
                     <button
                       onClick={() => toggleAccordion(idx)}
                       className="w-full text-left flex items-start justify-between gap-6 group focus:outline-none"
                       aria-expanded={isOpen}
                     >
-                      <span className="text-lg sm:text-xl font-bold text-cv-fg group-hover:text-[#00BFA5] transition-colors leading-[1.2] tracking-[-0.03em]">
+                      <span className="text-lg sm:text-xl font-bold text-cv-fg group-hover:text-emerald-500 transition-colors leading-[1.2] tracking-[-0.03em]">
                         {faq.question}
                       </span>
-                      <span className="w-8 h-8 rounded-full border border-cv-border flex items-center justify-center text-cv-fg-subtle group-hover:border-[#00BFA5]/50 group-hover:text-[#00BFA5] transition-all shrink-0 mt-0.5">
+                      <span className="w-8 h-8 rounded-full border border-cv-border flex items-center justify-center text-cv-fg-subtle group-hover:border-emerald-500/50 group-hover:text-emerald-500 transition-all shrink-0 mt-0.5">
                         {isOpen ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                       </span>
                     </button>
 
                     <div
-                      className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      className={`overflow-hidden transition-all duration-[var(--cv-duration)] ${
                         isOpen ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'
                       }`}
                     >

@@ -3,8 +3,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Check, ChevronDown, Menu, X } from 'lucide-react';
+import { Check, ChevronDown, Menu, X } from 'lucide-react';
 import ThemeToggle from '@/components/ThemeToggle';
+import Button from '@/components/ui/Button';
 
 export type HeroVariant = 'hero-1' | 'hero-2';
 
@@ -194,15 +195,9 @@ export default function Header({
           <ThemeToggle className="hidden sm:inline-flex" />
 
           <div className="hidden sm:flex items-center shrink-0">
-            <button
-              onClick={openApply}
-              className="cv-btn-primary group relative inline-flex items-center gap-2 xl:gap-2.5 whitespace-nowrap px-4 xl:px-5 py-2 xl:py-2.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-cv-on-accent font-semibold text-xs xl:text-sm tracking-wide transition-all duration-300 dark:hover:shadow-lg dark:hover:shadow-emerald-500/25 active:scale-[0.98]"
-            >
-              <span>Build With Us</span>
-              <span className="w-5 h-5 shrink-0 rounded-full bg-cv-on-accent/15 flex items-center justify-center">
-                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </span>
-            </button>
+            <Button onClick={openApply} size="sm">
+              Build With Us
+            </Button>
           </div>
 
           <button
@@ -287,18 +282,15 @@ export default function Header({
               </Link>
             ))}
 
-            <button
+            <Button
+              className="mt-4 w-full"
               onClick={() => {
                 setMobileMenuOpen(false);
                 openApply();
               }}
-              className="mt-4 flex items-center justify-center gap-2.5 w-full py-3.5 rounded-full bg-emerald-500 text-cv-on-accent font-semibold text-sm tracking-wide transition-all"
             >
-              <span>Build With Us</span>
-              <span className="w-5 h-5 rounded-full bg-cv-on-accent/15 flex items-center justify-center">
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </span>
-            </button>
+              Build With Us
+            </Button>
           </div>
         </div>
       )}

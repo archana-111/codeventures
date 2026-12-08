@@ -75,7 +75,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               {post.title}
             </h1>
 
-            <div className="portfolio-media relative rounded-[24px] overflow-hidden aspect-[16/9] border border-cv-border mb-10 bg-cv-elevated">
+            <div className="portfolio-media relative rounded-[var(--cv-radius-media)] overflow-hidden aspect-[16/9] border border-cv-border mb-10 bg-cv-elevated">
               <Image
                 src={post.image}
                 alt={post.title}

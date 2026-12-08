@@ -9,12 +9,11 @@ import {
   TrendingUp,
   CheckCircle2,
   Clock,
-  Layers,
-  Sparkles,
 } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { JOURNEY_STEPS } from '@/data/codeventures-data';
+import SectionHeading from '@/components/ui/SectionHeading';
 
 export default function StartupJourney() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -54,27 +53,24 @@ export default function StartupJourney() {
   }, []);
 
   return (
-    <section id="process" ref={sectionRef} className="relative bg-cv-page border-t border-cv-border-subtle">
+    <section id="process" ref={sectionRef} className="cv-section lg:py-0">
       {/* Pinned Desktop Container */}
       <div
         ref={pinContainerRef}
-        className="lg:min-h-screen py-20 lg:py-0 flex flex-col justify-center"
+        className="lg:min-h-screen py-0 lg:py-0 flex flex-col justify-center"
       >
         <div className="site-wrap w-full">
-          {/* Section Header */}
-          <div className="mb-12 lg:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 text-xs font-mono uppercase text-emerald-500 mb-4">
-              <span>Our process</span>
-            </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.08] mb-4">
-              From first conversation
-              <br />
-              to first launch.
-            </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-cv-fg-muted font-normal leading-relaxed max-w-2xl">
-              A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch.
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="Our process"
+            title={
+              <>
+                From first conversation
+                <br />
+                to first launch.
+              </>
+            }
+            description="A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch."
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Column: Progress Line & Step Details */}
@@ -115,23 +111,20 @@ export default function StartupJourney() {
                       className={`journey-step-content ${isActive ? '' : 'lg:hidden'}`}
                     >
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <div className="w-9 h-9 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
                           <Icon className="w-4 h-4" />
                         </div>
-                        <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
-                          PHASE {step.step}
-                        </span>
-                        <div className="w-1 h-1 rounded-full bg-neutral-700" />
-                        <span className="text-xs font-mono text-neutral-400 flex items-center gap-1">
-                          <Clock className="w-3 h-3" /> {step.timeframe}
+                        <span className="cv-kicker mb-0">Phase {step.step}</span>
+                        <span className="text-sm text-cv-fg-muted flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" /> {step.timeframe}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-4xl font-light text-cv-fg mb-3">
+                      <h3 className="text-2xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
                         {step.title}
                       </h3>
 
-                      <p className="text-sm font-medium text-emerald-500 mb-4">
+                      <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-4">
                         {step.focus}
                       </p>
 
@@ -140,12 +133,10 @@ export default function StartupJourney() {
                       </p>
 
                       <div className="space-y-2 pt-4 border-t border-cv-border-subtle">
-                        <div className="text-[11px] font-mono text-cv-fg-muted uppercase tracking-wider">
-                          Key Deliverables:
-                        </div>
+                        <p className="text-sm font-medium text-cv-fg-muted">Key deliverables</p>
                         {step.outputs.map((out) => (
-                          <div key={out} className="flex items-center gap-2 text-xs text-cv-fg-subtle">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                          <div key={out} className="flex items-center gap-2 text-sm text-cv-fg-subtle">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
                             <span>{out}</span>
                           </div>
                         ))}
@@ -158,42 +149,42 @@ export default function StartupJourney() {
 
             {/* Right Column: Dynamic Technical Blueprint / Visual Canvas */}
             <div className="lg:col-span-7">
-              <div className="relative rounded-3xl bg-[#12151b] border border-white/[0.08] p-6 sm:p-8 shadow-2xl min-h-[420px] flex items-center justify-center overflow-hidden">
+              <div className="relative cv-surface-card p-6 sm:p-7 min-h-[320px] flex items-center justify-center overflow-hidden">
                 {/* Visual Canvas 01: Discover */}
                 <div
-                  className={`journey-visual-panel transition-all duration-500 w-full ${
+                  className={`journey-visual-panel transition-all duration-300 w-full ${
                     activeStepIndex === 0
                       ? 'opacity-100 scale-100 z-10'
                       : 'lg:opacity-0 lg:scale-95 lg:absolute'
                   }`}
                 >
                   <div className="space-y-4 font-mono text-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] text-neutral-400 text-[11px]">
+                    <div className="flex items-center justify-between pb-3 border-b border-cv-border-subtle text-cv-fg-muted text-[11px]">
                       <span className="text-emerald-400 flex items-center gap-1.5">
                         <Compass className="w-3.5 h-3.5" /> 01 • DISCOVERY WORKSHOP BLUEPRINT
                       </span>
                       <span>COLLABORATIVE AUDIT</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] space-y-3">
-                      <div className="text-white font-medium text-sm font-sans">
+                    <div className="p-4 rounded-2xl bg-cv-elevated border border-cv-border-subtle space-y-3">
+                      <div className="text-cv-fg font-medium text-sm font-sans">
                         Founder Concept De-risking
                       </div>
                       <div className="grid grid-cols-3 gap-2 text-center text-[11px]">
-                        <div className="p-2.5 rounded bg-white/[0.03] border border-white/[0.05]">
-                          <div className="text-neutral-400 text-[10px]">User Pain Point</div>
+                        <div className="p-2.5 rounded bg-cv-page border border-cv-border-subtle">
+                          <div className="text-cv-fg-muted text-[10px]">User Pain Point</div>
                           <div className="text-emerald-400 font-semibold mt-1">High Severity</div>
                         </div>
-                        <div className="p-2.5 rounded bg-white/[0.03] border border-white/[0.05]">
-                          <div className="text-neutral-400 text-[10px]">Market Moat</div>
-                          <div className="text-white font-semibold mt-1">Proprietary IP</div>
+                        <div className="p-2.5 rounded bg-cv-page border border-cv-border-subtle">
+                          <div className="text-cv-fg-muted text-[10px]">Market Moat</div>
+                          <div className="text-cv-fg font-semibold mt-1">Proprietary IP</div>
                         </div>
-                        <div className="p-2.5 rounded bg-white/[0.03] border border-white/[0.05]">
-                          <div className="text-neutral-400 text-[10px]">Validation Score</div>
+                        <div className="p-2.5 rounded bg-cv-page border border-cv-border-subtle">
+                          <div className="text-cv-fg-muted text-[10px]">Validation Score</div>
                           <div className="text-emerald-400 font-semibold mt-1">94% Fit</div>
                         </div>
                       </div>
-                      <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
+                      <p className="text-[11px] text-cv-fg-muted font-sans leading-relaxed">
                         We define the minimum feature set necessary to prove customer demand
                         and eliminate months of wasted exploratory development.
                       </p>
@@ -203,39 +194,39 @@ export default function StartupJourney() {
 
                 {/* Visual Canvas 02: Define */}
                 <div
-                  className={`journey-visual-panel transition-all duration-500 w-full ${
+                  className={`journey-visual-panel transition-all duration-300 w-full ${
                     activeStepIndex === 1
                       ? 'opacity-100 scale-100 z-10'
                       : 'lg:opacity-0 lg:scale-95 lg:absolute'
                   }`}
                 >
                   <div className="space-y-4 font-mono text-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] text-neutral-400 text-[11px]">
+                    <div className="flex items-center justify-between pb-3 border-b border-cv-border-subtle text-cv-fg-muted text-[11px]">
                       <span className="text-emerald-400 flex items-center gap-1.5">
                         <FileCode2 className="w-3.5 h-3.5" /> 02 • ARCHITECTURE & SCOPE DE-RISKING
                       </span>
                       <span>SYSTEM SPEC</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] space-y-3">
-                      <div className="text-white font-medium text-sm font-sans">
+                    <div className="p-4 rounded-2xl bg-cv-elevated border border-cv-border-subtle space-y-3">
+                      <div className="text-cv-fg font-medium text-sm font-sans">
                         Modular Microservices Blueprint
                       </div>
-                      <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.05] text-[11px] space-y-1.5 text-neutral-300">
+                      <div className="p-3 rounded-xl bg-cv-page border border-cv-border-subtle text-[11px] space-y-1.5 text-cv-fg-subtle">
                         <div className="flex justify-between">
-                          <span className="text-neutral-400">Auth & RBAC:</span>
+                          <span className="text-cv-fg-muted">Auth & RBAC:</span>
                           <span className="text-emerald-400">OAuth2 + MFA Token Engine</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-neutral-400">Database Layer:</span>
-                          <span className="text-white">PostgreSQL with Row-Level Security</span>
+                          <span className="text-cv-fg-muted">Database Layer:</span>
+                          <span className="text-cv-fg">PostgreSQL with Row-Level Security</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-neutral-400">Billing Subsystem:</span>
-                          <span className="text-white">Stripe Subscriptions & Webhooks</span>
+                          <span className="text-cv-fg-muted">Billing Subsystem:</span>
+                          <span className="text-cv-fg">Stripe Subscriptions & Webhooks</span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-neutral-400">Cloud Infrastructure:</span>
+                          <span className="text-cv-fg-muted">Cloud Infrastructure:</span>
                           <span className="text-emerald-400">AWS ECS / Docker / CloudFront</span>
                         </div>
                       </div>
@@ -245,36 +236,36 @@ export default function StartupJourney() {
 
                 {/* Visual Canvas 03: Build */}
                 <div
-                  className={`journey-visual-panel transition-all duration-500 w-full ${
+                  className={`journey-visual-panel transition-all duration-300 w-full ${
                     activeStepIndex === 2
                       ? 'opacity-100 scale-100 z-10'
                       : 'lg:opacity-0 lg:scale-95 lg:absolute'
                   }`}
                 >
                   <div className="space-y-4 font-mono text-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] text-neutral-400 text-[11px]">
+                    <div className="flex items-center justify-between pb-3 border-b border-cv-border-subtle text-cv-fg-muted text-[11px]">
                       <span className="text-emerald-400 flex items-center gap-1.5">
                         <Boxes className="w-3.5 h-3.5" /> 03 • AGILE SPRINT & CONTINUOUS SHIP
                       </span>
                       <span>WEEKLY BUILDS</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] space-y-3">
-                      <div className="text-white font-medium text-sm font-sans">
+                    <div className="p-4 rounded-2xl bg-cv-elevated border border-cv-border-subtle space-y-3">
+                      <div className="text-cv-fg font-medium text-sm font-sans">
                         Continuous Integration & Delivery Pipeline
                       </div>
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between p-2 rounded bg-white/[0.03] text-[11px]">
-                          <span className="text-neutral-300">Test Suite Coverage</span>
+                        <div className="flex items-center justify-between p-2 rounded bg-cv-page text-[11px]">
+                          <span className="text-cv-fg-subtle">Test Suite Coverage</span>
                           <span className="text-emerald-400 font-bold">92.4% Passed</span>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded bg-white/[0.03] text-[11px]">
-                          <span className="text-neutral-300">Staging Deployment</span>
+                        <div className="flex items-center justify-between p-2 rounded bg-cv-page text-[11px]">
+                          <span className="text-cv-fg-subtle">Staging Deployment</span>
                           <span className="text-emerald-400 font-bold">Passed (Commit #9f4a1)</span>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded bg-white/[0.03] text-[11px]">
-                          <span className="text-neutral-300">Founder Demo Cadence</span>
-                          <span className="text-white font-bold">Every Friday 10:00 AM</span>
+                        <div className="flex items-center justify-between p-2 rounded bg-cv-page text-[11px]">
+                          <span className="text-cv-fg-subtle">Founder Demo Cadence</span>
+                          <span className="text-cv-fg font-bold">Every Friday 10:00 AM</span>
                         </div>
                       </div>
                     </div>
@@ -283,35 +274,35 @@ export default function StartupJourney() {
 
                 {/* Visual Canvas 04: Launch */}
                 <div
-                  className={`journey-visual-panel transition-all duration-500 w-full ${
+                  className={`journey-visual-panel transition-all duration-300 w-full ${
                     activeStepIndex === 3
                       ? 'opacity-100 scale-100 z-10'
                       : 'lg:opacity-0 lg:scale-95 lg:absolute'
                   }`}
                 >
                   <div className="space-y-4 font-mono text-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] text-neutral-400 text-[11px]">
+                    <div className="flex items-center justify-between pb-3 border-b border-cv-border-subtle text-cv-fg-muted text-[11px]">
                       <span className="text-emerald-400 flex items-center gap-1.5">
                         <Rocket className="w-3.5 h-3.5" /> 04 • STORE & CLOUD GO-LIVE
                       </span>
                       <span>PRODUCTION ACTIVE</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] space-y-3">
-                      <div className="text-white font-medium text-sm font-sans">
+                    <div className="p-4 rounded-2xl bg-cv-elevated border border-cv-border-subtle space-y-3">
+                      <div className="text-cv-fg font-medium text-sm font-sans">
                         Market Readiness & Pilot Acquisition
                       </div>
                       <div className="grid grid-cols-2 gap-3 text-center text-[11px]">
-                        <div className="p-3 rounded bg-white/[0.03] border border-white/[0.05]">
-                          <div className="text-neutral-400 text-[10px]">App Stores Approval</div>
+                        <div className="p-3 rounded bg-cv-page border border-cv-border-subtle">
+                          <div className="text-cv-fg-muted text-[10px]">App Stores Approval</div>
                           <div className="text-emerald-400 font-bold mt-1">iOS + Play Published</div>
                         </div>
-                        <div className="p-3 rounded bg-white/[0.03] border border-white/[0.05]">
-                          <div className="text-neutral-400 text-[10px]">First 10 Pilot Users</div>
-                          <div className="text-white font-bold mt-1">Onboarded & Monitored</div>
+                        <div className="p-3 rounded bg-cv-page border border-cv-border-subtle">
+                          <div className="text-cv-fg-muted text-[10px]">First 10 Pilot Users</div>
+                          <div className="text-cv-fg font-bold mt-1">Onboarded & Monitored</div>
                         </div>
                       </div>
-                      <p className="text-[11px] text-neutral-400 font-sans leading-relaxed">
+                      <p className="text-[11px] text-cv-fg-muted font-sans leading-relaxed">
                         We actively monitor live session telemetry, error budgets, and user
                         drop-offs to patch initial friction points immediately.
                       </p>
@@ -321,35 +312,35 @@ export default function StartupJourney() {
 
                 {/* Visual Canvas 05: Grow */}
                 <div
-                  className={`journey-visual-panel transition-all duration-500 w-full ${
+                  className={`journey-visual-panel transition-all duration-300 w-full ${
                     activeStepIndex === 4
                       ? 'opacity-100 scale-100 z-10'
                       : 'lg:opacity-0 lg:scale-95 lg:absolute'
                   }`}
                 >
                   <div className="space-y-4 font-mono text-xs">
-                    <div className="flex items-center justify-between pb-3 border-b border-white/[0.06] text-neutral-400 text-[11px]">
+                    <div className="flex items-center justify-between pb-3 border-b border-cv-border-subtle text-cv-fg-muted text-[11px]">
                       <span className="text-emerald-400 flex items-center gap-1.5">
                         <TrendingUp className="w-3.5 h-3.5" /> 05 • SCALE & CAPITAL ADVISORY
                       </span>
                       <span>SEED READY</span>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-black/40 border border-white/[0.06] space-y-3">
-                      <div className="text-white font-medium text-sm font-sans">
+                    <div className="p-4 rounded-2xl bg-cv-elevated border border-cv-border-subtle space-y-3">
+                      <div className="text-cv-fg font-medium text-sm font-sans">
                         Venture Scaling Data Room
                       </div>
                       <div className="space-y-2 text-[11px]">
-                        <div className="flex justify-between p-2 rounded bg-white/[0.03]">
-                          <span className="text-neutral-300">Cohort 30-Day Retention:</span>
+                        <div className="flex justify-between p-2 rounded bg-cv-page">
+                          <span className="text-cv-fg-subtle">Cohort 30-Day Retention:</span>
                           <span className="text-emerald-400 font-bold">48.6%</span>
                         </div>
-                        <div className="flex justify-between p-2 rounded bg-white/[0.03]">
-                          <span className="text-neutral-300">Interim CTO Advisory:</span>
-                          <span className="text-white font-bold">Investor Due Diligence Ready</span>
+                        <div className="flex justify-between p-2 rounded bg-cv-page">
+                          <span className="text-cv-fg-subtle">Interim CTO Advisory:</span>
+                          <span className="text-cv-fg font-bold">Investor Due Diligence Ready</span>
                         </div>
-                        <div className="flex justify-between p-2 rounded bg-white/[0.03]">
-                          <span className="text-neutral-300">Talent Transition:</span>
+                        <div className="flex justify-between p-2 rounded bg-cv-page">
+                          <span className="text-cv-fg-subtle">Talent Transition:</span>
                           <span className="text-emerald-400 font-bold">Seamless In-house Handover</span>
                         </div>
                       </div>

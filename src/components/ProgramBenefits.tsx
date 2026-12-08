@@ -143,6 +143,7 @@ export default function ProgramBenefits() {
         <div className="adv-why-inner">
           <div className="adv-why-grid">
             <div className="adv-why-left">
+              <p className="cv-kicker mb-4">Why founders join</p>
               <h2 className="adv-why-title">
                 CodeVentures <span>advantage</span>
               </h2>

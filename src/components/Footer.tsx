@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-medium text-cv-fg mb-5">Explore studio</h4>
+            <h2 className="text-sm font-medium text-cv-fg mb-5">Explore studio</h2>
             <ul className="space-y-3 text-base">
               {[
                 { label: 'Why CodeVentures', href: '/#services' },
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-sm font-medium text-cv-fg mb-5">Headquarters & contact</h4>
+            <h2 className="text-sm font-medium text-cv-fg mb-5">Headquarters & contact</h2>
             <div className="space-y-3.5 text-base text-cv-fg-subtle">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#00BFA5] shrink-0 mt-1" />

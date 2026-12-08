@@ -446,7 +446,7 @@ export const PARTNER_PERKS: PartnerPerk[] = [
     category: 'AI & Cloud',
   },
   {
-    name: 'ZenDesk',
+    name: 'Zendesk',
     logo: '/assets/partners/zendesk.svg',
     value: '3 Months Free',
     description: 'Full customer service suite, omnichannel ticketing, and knowledge base.',
@@ -497,31 +497,31 @@ export const TESTIMONIALS: Testimonial[] = [
 
 export const FAQS: FAQItem[] = [
   {
-    question: '1. What is Codeventures and who is it for?',
+    question: 'What is CodeVentures and who is it for?',
     answer:
       'CodeVentures acts as a technical co-founder and startup studio for founders who lack in-house technical leadership. Whether you are a non-technical founder validating your first idea or an experienced operator scaling a new concept, we provide comprehensive product engineering, architectural leadership, and startup support—from the first wireframe through deployment and growth.',
     category: 'General',
   },
   {
-    question: '2. What services does Codeventures provide?',
+    question: 'What services does CodeVentures provide?',
     answer:
       'We provide full-lifecycle venture-building services: Web Application Development (custom platforms, marketplaces, enterprise SaaS), Deep Tech Development (AI/ML models, LLM agents, blockchain, IoT, AR), Mobile Application Development (native iOS, Android, cross-platform), and User Acquisition & Marketing (GTM launch campaigns, funnel optimization, analytics telemetry).',
     category: 'Technical',
   },
   {
-    question: '3. What is the Discovery Workshop, and how does it work?',
+    question: 'What is the Discovery Workshop, and how does it work?',
     answer:
       'The Discovery Workshop is our consultative kickoff phase. Over structured sessions, our senior product architects and engineers work side-by-side with you to explore your vision, audit user pain points, analyze competitors, and construct an actionable technical blueprint—defining the MVP scope, system architecture, database schema, and delivery timeline before code is written.',
     category: 'Process',
   },
   {
-    question: '4. Are there any AI-powered tools available through Codeventures?',
+    question: 'Are there any AI-powered tools available through CodeVentures?',
     answer:
       'Yes, CodeVentures provides specialized proprietary startup tools: IdeaEngine (an AI-powered business plan generator that analyzes competitors and markets), AI Elevator Pitch Generator (creates three polished 30-second pitch variations), and an Equity Calculator (a transparent, data-driven framework for fair co-founder and advisor equity splits).',
     category: 'Technical',
   },
   {
-    question: '5. Why partner with Codeventures instead of hiring freelance developers?',
+    question: 'Why partner with CodeVentures instead of hiring freelance developers?',
     answer:
       'Freelancers execute isolated tasks without ownership or business context. CodeVentures operates as your invested technical co-founder. We bring 20+ years of institutional engineering experience from Armia Systems, complete product squads, dedicated PMs, and shared skin in the game through cash-plus-equity partnerships. Non-technical founders can launch production-ready products without quitting their jobs or risking massive upfront hiring capital.',
     category: 'General',

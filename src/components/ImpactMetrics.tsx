@@ -286,7 +286,7 @@ export default function ImpactMetrics() {
 
           {/* Studio Copy — hero typography */}
           <div className="sst-copy">
-            <h2 className="sst-h2 sst-studio-title text-4xl sm:text-5xl md:text-6xl lg:text-[64px] xl:text-[72px] font-bold tracking-[-0.035em] leading-[1.04]">
+            <h2 className="sst-h2 sst-studio-title">
               A studio of operators,
               <br />
               not just investors.
@@ -302,7 +302,7 @@ export default function ImpactMetrics() {
 
       {/* 3. Mobile Fallback (Hidden on >=761px, Visible on Mobile) */}
       <section className="studio sst-mobile" data-no-motion="true">
-        <h2 className="sst-m-h2 sst-studio-title text-4xl font-bold tracking-[-0.035em] leading-[1.04]">
+        <h2 className="sst-m-h2 sst-studio-title">
           A studio of operators,
           <br />
           not just investors.

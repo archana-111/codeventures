@@ -69,7 +69,7 @@ export default function ServicesShowcase() {
             </div>
 
             <div className="col-span-12 lg:col-span-8">
-              <h2 className="services-display-heading font-bold tracking-[-0.04em] text-[var(--text)]">
+              <h2 className="services-display-heading text-[var(--text)]">
                 More than developers.
                 <br />
                 <span className="text-[var(--text-muted)]">Your partners in building.</span>

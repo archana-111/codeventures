@@ -527,15 +527,50 @@ html:not(.dark) .hero-bg-video--light {
 
 .cv-heading {
   margin: 0;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.035em;
-  line-height: 1.04;
+  line-height: 1.08;
   color: var(--cv-fg);
-  font-size: clamp(1.875rem, 4.2vw + 0.4rem, 4rem);
+  font-size: 2.3rem;
+}
+
+html:not(.dark) .cv-heading {
+  font-weight: 500;
+  color: #111111;
+}
+
+@media (min-width: 640px) {
+  .cv-heading {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cv-heading {
+    font-size: 3.15rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .cv-heading {
+    font-size: 4.35rem;
+  }
 }
 
 .cv-heading--compact {
-  font-size: clamp(1.5rem, 2.6vw + 0.6rem, 2.75rem);
+  font-size: 1.85rem;
+}
+
+@media (min-width: 640px) {
+  .cv-heading--compact {
+    font-size: 2.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cv-heading--compact {
+    font-size: 2.75rem;
+  }
 }
 
 .cv-lede {
@@ -617,8 +652,32 @@ html:not(.dark) .hero-bg-video--light {
 
 /* —— Editorial #services (Hexa-inspired line-work) —— */
 .services-display-heading {
-  font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
-  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  font-size: 2.3rem;
+}
+
+html:not(.dark) .services-display-heading {
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .services-display-heading {
+    font-size: 3.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-display-heading {
+    font-size: 3.15rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .services-display-heading {
+    font-size: 4.35rem;
+  }
 }
 
 .services-ruler-line {
@@ -968,11 +1027,15 @@ html:not(.dark) .sst-bg-overlay.sst-bg-overlay--light.sst-bg-overlay-theme-light
 
 .sst-h2 {
   margin: 0;
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(30px, 3.8cqw, 68px);
-  line-height: 1.04;
+  line-height: 1.08;
   color: var(--cv-fg);
   letter-spacing: -0.035em;
+}
+
+html:not(.dark) .sst-h2 {
+  font-weight: 500;
 }
 
 .sst-h2 .accent {
@@ -1115,11 +1178,15 @@ html:not(.dark) .sst-bloom-img {
 
 .sst-m-h2 {
   margin: 0;
-  font-weight: 700;
+  font-weight: 400;
   font-size: clamp(32px, 6.2vw, 52px);
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.035em;
   color: var(--cv-fg);
+}
+
+html:not(.dark) .sst-m-h2 {
+  font-weight: 500;
 }
 
 .sst-m-h2 .accent {
@@ -1293,10 +1360,14 @@ html:not(.dark) .sst-m-overlay.sst-m-overlay--light.sst-bg-overlay-theme-light {
    ========================================================================== */
 
 .ds-h2 {
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.035em;
-  line-height: 1.04;
+  line-height: 1.08;
   color: var(--cv-fg);
+}
+
+html:not(.dark) .ds-h2 {
+  font-weight: 500;
 }
 
 .ds-h2 .accent,
@@ -2054,9 +2125,8 @@ html:not(.dark) .cv-kicker {
 
 html:not(.dark) .site-wrap > section h2,
 html:not(.dark) .site-wrap h2.text-cv-fg {
-  color: var(--cv-fg);
-  letter-spacing: -0.038em;
-  font-weight: 700;
+  color: #111111;
+  letter-spacing: -0.035em;
 }
 
 html:not(.dark) .site-wrap > section > div > .max-w-3xl p.text-cv-fg-subtle,

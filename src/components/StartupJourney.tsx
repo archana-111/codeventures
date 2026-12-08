@@ -120,7 +120,7 @@ export default function StartupJourney() {
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
+                      <h3 className="text-2xl sm:text-4xl font-medium dark:font-normal tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
                         {step.title}
                       </h3>
 

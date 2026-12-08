@@ -71,7 +71,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               <span className="text-xs text-cv-fg-muted">{formatBlogDate(post.date)}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-[-0.04em] leading-[1.08] text-cv-fg mb-8">
+            <h1 className="cv-heading mb-8">
               {post.title}
             </h1>
 

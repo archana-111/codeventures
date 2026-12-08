@@ -107,7 +107,7 @@ export default function StartupJourney() {
   }, []);
 
   return (
-    <section id="journey" ref={sectionRef} className="relative bg-[#090a0d] border-t border-white/[0.06]">
+    <section id="process" ref={sectionRef} className="relative bg-cv-page border-t border-cv-border-subtle">
       {/* Pinned Desktop Container */}
       <div
         ref={pinContainerRef}
@@ -116,15 +116,15 @@ export default function StartupJourney() {
         <div className="site-wrap w-full">
           {/* Section Header */}
           <div className="mb-12 lg:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 text-xs font-mono uppercase text-emerald-400 mb-4">
-              <span>OUR PROVEN METHODOLOGY</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/[0.08] border border-emerald-500/20 text-xs font-mono uppercase text-emerald-500 mb-4">
+              <span>Our process</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-white tracking-[-0.035em] leading-[1.08] mb-4">
+            <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-bold text-cv-fg tracking-[-0.035em] leading-[1.08] mb-4">
               From first conversation
               <br />
               to first launch.
             </h2>
-            <p className="text-base sm:text-lg lg:text-xl text-neutral-300 font-normal leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg lg:text-xl text-cv-fg-muted font-normal leading-relaxed max-w-2xl">
               A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch.
             </p>
           </div>
@@ -133,7 +133,7 @@ export default function StartupJourney() {
             {/* Left Column: Progress Line & Step Details */}
             <div className="lg:col-span-5 relative flex gap-6 sm:gap-8">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:block relative w-1 bg-white/[0.08] rounded-full my-2">
+              <div className="hidden lg:block relative w-1 bg-cv-border rounded-full my-2">
                 <div className="journey-progress-fill absolute top-0 left-0 w-full bg-emerald-400 rounded-full h-[20%] transition-all duration-200 shadow-sm shadow-emerald-400" />
               </div>
 
@@ -168,24 +168,24 @@ export default function StartupJourney() {
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-4xl font-light text-white mb-3">
+                      <h3 className="text-2xl sm:text-4xl font-light text-cv-fg mb-3">
                         {step.title}
                       </h3>
 
-                      <p className="text-sm font-medium text-emerald-300 mb-4">
+                      <p className="text-sm font-medium text-emerald-500 mb-4">
                         {step.focus}
                       </p>
 
-                      <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-6">
+                      <p className="text-cv-fg-muted text-sm sm:text-base leading-relaxed mb-6">
                         {step.description}
                       </p>
 
-                      <div className="space-y-2 pt-4 border-t border-white/[0.06]">
-                        <div className="text-[11px] font-mono text-neutral-400 uppercase tracking-wider">
+                      <div className="space-y-2 pt-4 border-t border-cv-border-subtle">
+                        <div className="text-[11px] font-mono text-cv-fg-muted uppercase tracking-wider">
                           Key Deliverables:
                         </div>
                         {step.outputs.map((out) => (
-                          <div key={out} className="flex items-center gap-2 text-xs text-neutral-300">
+                          <div key={out} className="flex items-center gap-2 text-xs text-cv-fg-subtle">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                             <span>{out}</span>
                           </div>

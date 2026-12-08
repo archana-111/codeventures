@@ -73,6 +73,8 @@ export default function Header({
   const navLinks = [
     { label: 'Advantage', href: '/#advantage' },
     { label: 'Portfolio', href: '/#portfolio' },
+    { label: 'Our Process', href: '/#process' },
+    { label: 'Pricing', href: '/#pricing' },
     { label: 'Founder', href: '/#founder' },
     { label: 'Blog', href: '/blog' },
   ];

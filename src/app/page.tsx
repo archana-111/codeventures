@@ -10,6 +10,7 @@ import ImpactMetrics from '@/components/ImpactMetrics';
 import ServicesShowcase from '@/components/ServicesShowcase';
 import ProgramBenefits from '@/components/ProgramBenefits';
 import FeaturedPortfolio from '@/components/FeaturedPortfolio';
+import StartupJourney from '@/components/StartupJourney';
 import PartnershipModels from '@/components/PartnershipModels';
 import FounderSection from '@/components/FounderSection';
 import PartnerNetwork from '@/components/PartnerNetwork';
@@ -71,7 +72,10 @@ export default function Home() {
           {/* SECTION 05 — Startup Portfolio */}
           <FeaturedPortfolio />
 
-          {/* SECTION 07 — Startup Partnership Models */}
+          {/* SECTION 06 — Our Process */}
+          <StartupJourney />
+
+          {/* SECTION 07 — Pricing / Partnership Models */}
           <PartnershipModels onOpenApply={handleOpenApply} />
 
           {/* SECTION 08 — Meet the Founder */}

@@ -34,28 +34,20 @@ export default function StartupJourney() {
     // Desktop: Pinned controlled timeline
     mm.add('(min-width: 1024px)', () => {
       const pinContainer = pinContainerRef.current;
-      const progressBar = pinContainer?.querySelector('.journey-progress-fill');
-
       if (!pinContainer) return;
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: pinContainer,
-          pin: true,
-          start: 'top top',
-          end: '+=2400',
-          scrub: 0.8,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const stepIdx = Math.min(4, Math.floor(self.progress * 5));
-            setActiveStepIndex(stepIdx);
-          },
+      ScrollTrigger.create({
+        trigger: pinContainer,
+        pin: true,
+        start: 'top top',
+        end: '+=2400',
+        scrub: 0.8,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const stepIdx = Math.min(4, Math.floor(self.progress * 5));
+          setActiveStepIndex(stepIdx);
         },
       });
-
-      if (progressBar) {
-        tl.to(progressBar, { height: '100%', ease: 'none', duration: 1 }, 0);
-      }
     });
 
     return () => mm.revert();
@@ -88,8 +80,34 @@ export default function StartupJourney() {
             {/* Left Column: Progress Line & Step Details */}
             <div className="lg:col-span-5 relative flex gap-6 sm:gap-8">
               {/* Vertical Progress Track */}
-              <div className="hidden lg:block relative w-1 bg-cv-border rounded-full my-2">
-                <div className="journey-progress-fill absolute top-0 left-0 w-full bg-emerald-400 rounded-full h-[20%] transition-all duration-200 shadow-sm shadow-emerald-400" />
+              <div className="hidden lg:flex relative w-8 shrink-0 self-stretch flex-col items-center py-1">
+                <div className="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-1 rounded-full bg-cv-border overflow-hidden">
+                  <div
+                    className="w-full rounded-full bg-emerald-400 shadow-sm shadow-emerald-400/40 transition-[height] duration-300 ease-out"
+                    style={{
+                      height: `${(activeStepIndex / Math.max(1, JOURNEY_STEPS.length - 1)) * 100}%`,
+                    }}
+                  />
+                </div>
+                {JOURNEY_STEPS.map((step, idx) => {
+                  const reached = idx <= activeStepIndex;
+                  const isCurrent = idx === activeStepIndex;
+                  return (
+                    <div key={step.step} className="relative z-10 flex flex-1 items-center justify-center">
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-mono font-semibold transition-all duration-300 ${
+                          isCurrent
+                            ? 'scale-110 bg-emerald-400 text-cv-on-accent shadow-md shadow-emerald-400/40'
+                            : reached
+                              ? 'bg-emerald-400 text-cv-on-accent'
+                              : 'bg-cv-page text-cv-fg-muted ring-1 ring-cv-border'
+                        }`}
+                      >
+                        {String(idx + 1)}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Step Information Cards */}

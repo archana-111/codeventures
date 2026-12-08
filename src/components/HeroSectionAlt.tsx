@@ -250,26 +250,32 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                 </filter>
                 <filter
                   id="hero2-knockout-light"
-                  x="-40%"
-                  y="-40%"
-                  width="180%"
-                  height="180%"
-                  filterUnits="objectBoundingBox"
+                  x="-50%"
+                  y="-50%"
+                  width="200%"
+                  height="200%"
                   colorInterpolationFilters="sRGB"
                 >
                   <feColorMatrix
                     in="SourceGraphic"
                     type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
                     result="luma"
                   />
-                  <feComponentTransfer in="luma" result="matte">
-                    <feFuncA type="linear" slope="18" intercept="-0.38" />
+                  <feComponentTransfer in="luma" result="lumaBoost">
+                    <feFuncA type="linear" slope="1.55" intercept="0" />
                   </feComponentTransfer>
-                  <feComposite in="SourceGraphic" in2="matte" operator="in" />
+                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
                 </filter>
               </svg>
-              <div className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}>
+              <div
+                className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}
+                style={{
+                  filter: isLight
+                    ? 'url(#hero2-knockout-light) brightness(1.85) contrast(0.78) saturate(1.25)'
+                    : 'url(#hero2-knockout) brightness(1.08) contrast(1.04)',
+                }}
+              >
                 <video
                   ref={bloomVideoRef}
                   src="/assets/hero-2-bloom.mp4?v=2"
@@ -282,11 +288,6 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   aria-hidden
                   tabIndex={-1}
                   className="hero2-bloom-video"
-                  style={{
-                    filter: isLight
-                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
-                      : 'url(#hero2-knockout) brightness(1.08) contrast(1.04)',
-                  }}
                 />
               </div>
             </div>

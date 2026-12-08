@@ -2048,6 +2048,29 @@ html:not(.dark) .hero2-card {
   }
 }
 
+.blog-featured {
+  background: var(--cv-card);
+  border: 1px solid var(--cv-border-subtle);
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: var(--cv-shadow-card);
+}
+
+@media (min-width: 1024px) {
+  .blog-featured {
+    padding: 16px 16px 16px 16px;
+  }
+}
+
+html.dark .blog-featured {
+  background: var(--cv-elevated);
+  box-shadow: none;
+}
+
+.blog-card-title {
+  color: var(--cv-fg);
+}
+
 .blog-prose {
   color: var(--cv-fg-muted);
   font-size: 1.0625rem;

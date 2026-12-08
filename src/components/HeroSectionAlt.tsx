@@ -154,7 +154,7 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
   return (
     <section
       ref={sectionRef}
-      className={`relative min-h-[100svh] w-full flex flex-col justify-between overflow-x-clip overflow-y-hidden ${
+      className={`relative min-h-[100svh] w-full flex flex-col justify-between overflow-visible ${
         isLight ? 'bg-[#f6f8f7] text-cv-fg' : 'bg-[#060709] text-white'
       }`}
     >
@@ -230,50 +230,46 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
               <svg width="0" height="0" className="absolute" aria-hidden="true">
                 <filter
                   id="hero2-knockout"
-                  x="-80%"
-                  y="-80%"
-                  width="260%"
-                  height="260%"
+                  x="-40%"
+                  y="-40%"
+                  width="180%"
+                  height="180%"
                   filterUnits="objectBoundingBox"
                   colorInterpolationFilters="sRGB"
                 >
                   <feColorMatrix
                     in="SourceGraphic"
                     type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.06"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0"
                     result="luma"
                   />
-                  <feComposite in="SourceGraphic" in2="luma" operator="in" />
+                  <feComponentTransfer in="luma" result="matte">
+                    <feFuncA type="linear" slope="20" intercept="-0.45" />
+                  </feComponentTransfer>
+                  <feComposite in="SourceGraphic" in2="matte" operator="in" />
                 </filter>
                 <filter
                   id="hero2-knockout-light"
-                  x="-80%"
-                  y="-80%"
-                  width="260%"
-                  height="260%"
+                  x="-40%"
+                  y="-40%"
+                  width="180%"
+                  height="180%"
                   filterUnits="objectBoundingBox"
                   colorInterpolationFilters="sRGB"
                 >
                   <feColorMatrix
                     in="SourceGraphic"
                     type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.2126 0.7152 0.0722 0 0"
                     result="luma"
                   />
-                  <feComponentTransfer in="luma" result="lumaBoost">
-                    <feFuncA type="linear" slope="1.55" intercept="0" />
+                  <feComponentTransfer in="luma" result="matte">
+                    <feFuncA type="linear" slope="18" intercept="-0.38" />
                   </feComponentTransfer>
-                  <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
+                  <feComposite in="SourceGraphic" in2="matte" operator="in" />
                 </filter>
               </svg>
-              <div
-                className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}
-                style={{
-                  filter: isLight
-                    ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
-                    : 'url(#hero2-knockout) brightness(1.1) contrast(1.06)',
-                }}
-              >
+              <div className={`hero2-bloom-paint ${isLight ? '' : 'mix-blend-screen'}`}>
                 <video
                   ref={bloomVideoRef}
                   src="/assets/hero-2-bloom.mp4?v=2"
@@ -286,6 +282,11 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   aria-hidden
                   tabIndex={-1}
                   className="hero2-bloom-video"
+                  style={{
+                    filter: isLight
+                      ? 'url(#hero2-knockout-light) contrast(1.12) saturate(1.18)'
+                      : 'url(#hero2-knockout) brightness(1.08) contrast(1.04)',
+                  }}
                 />
               </div>
             </div>

@@ -49,18 +49,6 @@ export default function StartupJourney() {
             </li>
           ))}
         </ol>
-
-        <div className="cv-process-wave" aria-hidden>
-          {Array.from({ length: 23 }, (_, i) => {
-            const peak = Math.pow(1 - Math.abs(i - 11) / 11, 2.15);
-            return (
-              <span
-                key={i}
-                style={{ ['--s' as string]: peak.toFixed(3) }}
-              />
-            );
-          })}
-        </div>
       </div>
     </section>
   );

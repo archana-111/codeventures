@@ -851,57 +851,6 @@ html.dark .cv-process-stair__head span {
   color: var(--cv-fg-muted);
 }
 
-.cv-process-wave {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 3.5rem 0 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.cv-process-wave span {
-  --s: 0;
-  flex: 0 0 auto;
-  width: 3.25rem;
-  height: 5.35rem;
-  margin-left: -1.05rem;
-  border-radius: 999px;
-  background: color-mix(
-    in srgb,
-    var(--color-emerald-300) calc(3% + var(--s) * 70%),
-    #f7faf8
-  );
-}
-
-.cv-process-wave span:first-child {
-  margin-left: 0;
-}
-
-html.dark .cv-process-wave span {
-  background: color-mix(
-    in srgb,
-    var(--color-emerald-400) calc(3% + var(--s) * 48%),
-    var(--cv-page)
-  );
-}
-
-@media (min-width: 768px) {
-  .cv-process-wave {
-    margin-top: 4.5rem;
-  }
-
-  .cv-process-wave span {
-    width: 3.75rem;
-    height: 6.1rem;
-    margin-left: -1.25rem;
-  }
-
-  .cv-process-wave span:first-child {
-    margin-left: 0;
-  }
-}
-
 /* —— Editorial #services (Hexa-inspired line-work) —— */
 .services-display-heading {
   font-weight: 400;

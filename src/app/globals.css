@@ -650,6 +650,200 @@ html:not(.dark) .cv-heading {
   }
 }
 
+.cv-process-nav {
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding: 0.4rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--cv-border-subtle);
+  border-radius: var(--cv-radius-panel);
+  background: var(--cv-elevated);
+  scrollbar-width: none;
+}
+
+.cv-process-nav::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .cv-process-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+    margin-bottom: 2.75rem;
+  }
+}
+
+.cv-process-nav-item {
+  position: relative;
+  flex: 1 0 8.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: calc(var(--cv-radius-panel) - 0.35rem);
+  background: transparent;
+  color: var(--cv-fg-muted);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--cv-duration) var(--cv-ease),
+    color var(--cv-duration) var(--cv-ease);
+}
+
+.cv-process-nav-item:hover {
+  color: var(--cv-fg);
+  background: color-mix(in srgb, var(--cv-fg) 4%, transparent);
+}
+
+.cv-process-nav-item.is-active {
+  color: var(--cv-fg);
+  background: color-mix(in srgb, var(--color-emerald-500) 14%, var(--cv-card));
+}
+
+html:not(.dark) .cv-process-nav-item.is-active {
+  background: #e0fbf7;
+  color: #111111;
+}
+
+.cv-process-nav-num {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-emerald-600);
+}
+
+html.dark .cv-process-nav-num {
+  color: var(--color-emerald-400);
+}
+
+.cv-process-nav-item:not(.is-active) .cv-process-nav-num {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.cv-process-nav-label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.cv-process-artifact {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.4rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .cv-process-artifact {
+    padding: 1.6rem 1.7rem 1.75rem;
+  }
+}
+
+.cv-process-artifact-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--cv-border-subtle);
+}
+
+.cv-process-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-emerald-700);
+  background: color-mix(in srgb, var(--color-emerald-500) 12%, transparent);
+  white-space: nowrap;
+}
+
+html.dark .cv-process-badge {
+  color: var(--color-emerald-300);
+  background: color-mix(in srgb, var(--color-emerald-500) 16%, transparent);
+}
+
+.cv-process-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .cv-process-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cv-process-stat-grid--two {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .cv-process-stat-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-process-stat {
+  padding: 0.95rem 1rem;
+  border-radius: 1rem;
+  background: var(--cv-elevated);
+  border: 1px solid var(--cv-border-subtle);
+}
+
+html.dark .cv-process-stat {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+html:not(.dark) .cv-process-stat {
+  background: #fafafa;
+}
+
+.cv-process-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--cv-elevated);
+  border: 1px solid var(--cv-border-subtle);
+}
+
+html.dark .cv-process-row {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+html:not(.dark) .cv-process-row {
+  background: #fafafa;
+}
+
+.cv-process-bar {
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--cv-border-subtle);
+  overflow: hidden;
+}
+
+.cv-process-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-emerald-500);
+}
+
 /* —— Editorial #services (Hexa-inspired line-work) —— */
 .services-display-heading {
   font-weight: 400;

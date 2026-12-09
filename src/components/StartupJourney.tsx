@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Compass,
   FileCode2,
@@ -9,6 +9,8 @@ import {
   TrendingUp,
   Clock,
 } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { JOURNEY_STEPS } from '@/data/codeventures-data';
 import SectionHeading from '@/components/ui/SectionHeading';
 import SurfaceCard from '@/components/ui/SurfaceCard';
@@ -85,140 +87,215 @@ const ARTIFACTS: {
   },
 ];
 
-export default function StartupJourney() {
-  const [activeStepIndex, setActiveStepIndex] = useState(0);
-  const step = JOURNEY_STEPS[activeStepIndex];
-  const Icon = STEP_ICONS[activeStepIndex];
-  const artifact = ARTIFACTS[activeStepIndex];
-
+function ProcessArtifact({
+  artifact,
+}: {
+  artifact: (typeof ARTIFACTS)[number];
+}) {
   return (
-    <section id="process" className="cv-section">
-      <div className="site-wrap w-full">
-        <SectionHeading
-          eyebrow="Our process"
-          title={
-            <>
-              From first conversation
-              <br />
-              to first launch.
-            </>
-          }
-          description="A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch."
-        />
+    <SurfaceCard className="cv-process-artifact">
+      <div className="cv-process-artifact-head">
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-400 mb-1.5">
+            {artifact.kicker}
+          </p>
+          <h4 className="text-lg sm:text-xl font-medium tracking-[-0.03em] text-cv-fg">
+            {artifact.title}
+          </h4>
+        </div>
+        <span className="cv-process-badge">{artifact.badge}</span>
+      </div>
 
-        <nav className="cv-process-nav" aria-label="Process phases">
-          {JOURNEY_STEPS.map((item, idx) => {
-            const isActive = idx === activeStepIndex;
-            return (
-              <button
-                key={item.step}
-                type="button"
-                className={`cv-process-nav-item${isActive ? ' is-active' : ''}`}
-                aria-current={isActive ? 'step' : undefined}
-                onClick={() => setActiveStepIndex(idx)}
+      {artifact.stats ? (
+        <div
+          className={`cv-process-stat-grid${
+            artifact.stats.length === 2 ? ' cv-process-stat-grid--two' : ''
+          } mb-4`}
+        >
+          {artifact.stats.map((stat) => (
+            <div key={stat.label} className="cv-process-stat">
+              <div className="text-[11px] uppercase tracking-[0.06em] text-cv-fg-muted mb-1.5">
+                {stat.label}
+              </div>
+              <div
+                className={`text-sm sm:text-[0.95rem] font-semibold tracking-[-0.02em] ${
+                  stat.accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-cv-fg'
+                }`}
               >
-                <span className="cv-process-nav-num">Phase {item.step}</span>
-                <span className="cv-process-nav-label">{item.title}</span>
-              </button>
-            );
-          })}
-        </nav>
+                {stat.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
-          <div className="lg:col-span-5">
-            <div className="flex flex-wrap items-center gap-2.5 mb-5">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400">
-                <Icon className="h-4 w-4" aria-hidden />
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cv-border-subtle bg-cv-elevated px-3 py-1 text-sm text-cv-fg-muted">
-                <Clock className="h-3.5 w-3.5" aria-hidden />
-                {step.timeframe}
+      {artifact.bar ? (
+        <div className="mb-4">
+          <div className="flex items-center justify-between text-xs text-cv-fg-muted mb-2">
+            <span>{artifact.bar.label}</span>
+            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+              {artifact.bar.value}
+            </span>
+          </div>
+          <div className="cv-process-bar" aria-hidden>
+            <span style={{ width: artifact.bar.value }} />
+          </div>
+        </div>
+      ) : null}
+
+      {artifact.rows ? (
+        <div className="flex flex-col gap-2 mb-4">
+          {artifact.rows.map((row) => (
+            <div key={row.label} className="cv-process-row">
+              <span className="text-sm text-cv-fg-muted">{row.label}</span>
+              <span
+                className={`text-sm font-semibold text-right ${
+                  row.accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-cv-fg'
+                }`}
+              >
+                {row.value}
               </span>
             </div>
+          ))}
+        </div>
+      ) : null}
 
-            <h3 className="text-[1.85rem] sm:text-[2.35rem] lg:text-[2.6rem] font-medium dark:font-normal tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
-              {step.title}
-            </h3>
+      <p className="pt-1 text-sm leading-relaxed text-cv-fg-muted">{artifact.note}</p>
+    </SurfaceCard>
+  );
+}
 
-            <p className="text-sm sm:text-[0.95rem] font-medium text-emerald-700 dark:text-emerald-400 mb-4">
-              {step.focus}
-            </p>
+export default function StartupJourney() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const pinContainerRef = useRef<HTMLDivElement>(null);
+  const [activeStepIndex, setActiveStepIndex] = useState(0);
 
-            <p className="text-cv-fg-muted text-[0.95rem] sm:text-base leading-relaxed max-w-xl">
-              {step.description}
-            </p>
-          </div>
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
 
-          <div className="lg:col-span-7">
-            <SurfaceCard className="cv-process-artifact">
-              <div className="cv-process-artifact-head">
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-emerald-700 dark:text-emerald-400 mb-1.5">
-                    {artifact.kicker}
-                  </p>
-                  <h4 className="text-lg sm:text-xl font-medium tracking-[-0.03em] text-cv-fg">
-                    {artifact.title}
-                  </h4>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 1024px)', () => {
+      const pinContainer = pinContainerRef.current;
+      if (!pinContainer) return;
+
+      ScrollTrigger.create({
+        trigger: pinContainer,
+        pin: true,
+        start: 'top top',
+        end: '+=2400',
+        scrub: 0.8,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const stepIdx = Math.min(4, Math.floor(self.progress * 5));
+          setActiveStepIndex(stepIdx);
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  return (
+    <section id="process" ref={sectionRef} className="cv-section lg:py-0">
+      <div
+        ref={pinContainerRef}
+        className="lg:min-h-screen py-0 lg:py-0 flex flex-col justify-center"
+      >
+        <div className="site-wrap w-full">
+          <SectionHeading
+            eyebrow="Our process"
+            title={
+              <>
+                From first conversation
+                <br />
+                to first launch.
+              </>
+            }
+            description="A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch."
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            <div className="lg:col-span-5 relative flex items-start gap-5 sm:gap-6 lg:gap-5">
+              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between pt-[15px] pb-1">
+                <div className="absolute top-[18px] bottom-[7px] left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
+                  <div
+                    className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
+                    style={{
+                      height: `${(activeStepIndex / Math.max(1, JOURNEY_STEPS.length - 1)) * 100}%`,
+                    }}
+                  />
                 </div>
-                <span className="cv-process-badge">{artifact.badge}</span>
+                {JOURNEY_STEPS.map((step, idx) => {
+                  const reached = idx <= activeStepIndex;
+                  return (
+                    <div key={step.step} className="relative z-10 flex items-center justify-center">
+                      <span
+                        className={`block h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
+                          reached ? 'bg-emerald-500' : 'bg-cv-border'
+                        }`}
+                      />
+                    </div>
+                  );
+                })}
               </div>
 
-              {artifact.stats ? (
-                <div
-                  className={`cv-process-stat-grid${
-                    artifact.stats.length === 2 ? ' cv-process-stat-grid--two' : ''
-                  } mb-4`}
-                >
-                  {artifact.stats.map((stat) => (
-                    <div key={stat.label} className="cv-process-stat">
-                      <div className="text-[11px] uppercase tracking-[0.06em] text-cv-fg-muted mb-1.5">
-                        {stat.label}
+              <div className="flex-1 space-y-12 lg:space-y-0 relative">
+                {JOURNEY_STEPS.map((step, idx) => {
+                  const Icon = STEP_ICONS[idx];
+                  const isActive = activeStepIndex === idx;
+
+                  return (
+                    <div
+                      key={step.step}
+                      className={`journey-step-content ${isActive ? '' : 'lg:hidden'}`}
+                    >
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-9 h-9 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="cv-kicker mb-0">Phase {step.step}</span>
+                        <span className="text-sm text-cv-fg-muted flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" /> {step.timeframe}
+                        </span>
                       </div>
-                      <div
-                        className={`text-sm sm:text-[0.95rem] font-semibold tracking-[-0.02em] ${
-                          stat.accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-cv-fg'
-                        }`}
-                      >
-                        {stat.value}
-                      </div>
+
+                      <h3 className="text-2xl sm:text-4xl font-medium dark:font-normal tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
+                        {step.title}
+                      </h3>
+
+                      <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-4">
+                        {step.focus}
+                      </p>
+
+                      <p className="text-cv-fg-muted text-sm sm:text-base leading-relaxed">
+                        {step.description}
+                      </p>
                     </div>
-                  ))}
-                </div>
-              ) : null}
+                  );
+                })}
+              </div>
+            </div>
 
-              {artifact.bar ? (
-                <div className="mb-4">
-                  <div className="flex items-center justify-between text-xs text-cv-fg-muted mb-2">
-                    <span>{artifact.bar.label}</span>
-                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                      {artifact.bar.value}
-                    </span>
+            <div className="lg:col-span-7">
+              <div className="relative">
+                {ARTIFACTS.map((artifact, idx) => (
+                  <div
+                    key={artifact.kicker}
+                    className={`journey-visual-panel transition-all duration-300 w-full ${
+                      activeStepIndex === idx
+                        ? 'opacity-100 scale-100 z-10'
+                        : 'mt-6 lg:mt-0 lg:opacity-0 lg:scale-95 lg:absolute lg:inset-x-0 lg:top-0 lg:pointer-events-none'
+                    }`}
+                  >
+                    <ProcessArtifact artifact={artifact} />
                   </div>
-                  <div className="cv-process-bar" aria-hidden>
-                    <span style={{ width: artifact.bar.value }} />
-                  </div>
-                </div>
-              ) : null}
-
-              {artifact.rows ? (
-                <div className="flex flex-col gap-2 mb-4">
-                  {artifact.rows.map((row) => (
-                    <div key={row.label} className="cv-process-row">
-                      <span className="text-sm text-cv-fg-muted">{row.label}</span>
-                      <span
-                        className={`text-sm font-semibold text-right ${
-                          row.accent ? 'text-emerald-600 dark:text-emerald-400' : 'text-cv-fg'
-                        }`}
-                      >
-                        {row.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-
-              <p className="pt-1 text-sm leading-relaxed text-cv-fg-muted">{artifact.note}</p>
-            </SurfaceCard>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

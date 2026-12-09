@@ -243,7 +243,7 @@ export default function StartupJourney() {
                 })}
               </div>
 
-              <div className="flex-1 space-y-12 lg:space-y-0 relative flex lg:items-center">
+              <div className="flex-1 space-y-12 lg:space-y-0 relative self-stretch">
                 {JOURNEY_STEPS.map((step, idx) => {
                   const Icon = STEP_ICONS[idx];
                   const isActive = activeStepIndex === idx;
@@ -251,27 +251,30 @@ export default function StartupJourney() {
                   return (
                     <div
                       key={step.step}
-                      className={`journey-step-content w-full ${isActive ? '' : 'lg:hidden'}`}
+                      className={`journey-step-content w-full lg:h-full lg:flex lg:flex-col lg:justify-between lg:py-0.5 ${
+                        isActive ? '' : 'lg:hidden'
+                      }`}
                     >
-                      <div className="flex items-center gap-3 mb-4">
-                        <div className="w-9 h-9 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
-                          <Icon className="w-4 h-4" />
+                      <div className="flex items-center gap-3.5">
+                        <div className="w-12 h-12 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                          <Icon className="w-6 h-6" />
                         </div>
-                        <span className="cv-kicker mb-0">Phase {step.step}</span>
-                        <span className="text-sm text-cv-fg-muted flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5" /> {step.timeframe}
+                        <span className="cv-kicker mb-0 text-base">Phase {step.step}</span>
+                        <span className="text-base text-cv-fg-muted flex items-center gap-1.5">
+                          <Clock className="w-4 h-4" /> {step.timeframe}
                         </span>
                       </div>
 
-                      <h3 className="text-2xl sm:text-4xl font-medium dark:font-normal tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
-                        {step.title}
-                      </h3>
+                      <div className="py-8 lg:py-0">
+                        <h3 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-medium dark:font-normal tracking-[-0.035em] leading-[1.05] text-cv-fg mb-4">
+                          {step.title}
+                        </h3>
+                        <p className="text-base sm:text-lg font-medium text-emerald-600 dark:text-emerald-400">
+                          {step.focus}
+                        </p>
+                      </div>
 
-                      <p className="text-sm font-medium text-emerald-600 dark:text-emerald-400 mb-4">
-                        {step.focus}
-                      </p>
-
-                      <p className="text-cv-fg-muted text-sm sm:text-base leading-relaxed">
+                      <p className="text-cv-fg-muted text-base sm:text-lg leading-[1.75] max-w-[34rem]">
                         {step.description}
                       </p>
                     </div>

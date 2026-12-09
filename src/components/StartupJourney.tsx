@@ -7,7 +7,6 @@ import {
   Boxes,
   Rocket,
   TrendingUp,
-  CheckCircle2,
   Clock,
 } from 'lucide-react';
 import { JOURNEY_STEPS } from '@/data/codeventures-data';
@@ -145,26 +144,9 @@ export default function StartupJourney() {
               {step.focus}
             </p>
 
-            <p className="text-cv-fg-muted text-[0.95rem] sm:text-base leading-relaxed mb-8 max-w-xl">
+            <p className="text-cv-fg-muted text-[0.95rem] sm:text-base leading-relaxed max-w-xl">
               {step.description}
             </p>
-
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-cv-fg-muted mb-3">
-                Key deliverables
-              </p>
-              <ul className="flex flex-col gap-2">
-                {step.outputs.map((out) => (
-                  <li
-                    key={out}
-                    className="flex items-center gap-2.5 rounded-xl border border-cv-border-subtle bg-cv-elevated/60 px-3.5 py-2.5 text-sm text-cv-fg"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden />
-                    <span>{out}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
 
           <div className="lg:col-span-7">

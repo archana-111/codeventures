@@ -1,74 +1,59 @@
 import React from 'react';
-import Image from 'next/image';
 import { JOURNEY_STEPS } from '@/data/codeventures-data';
 import SectionHeading from '@/components/ui/SectionHeading';
+
+const STEP_DURATION = ['2w', '2w', '6w', '2w', 'On'];
+
+const STEP_ITEMS = [
+  ['User Persona Map', 'Competitor Benchmark', 'Value Proposition Canvas'],
+  ['MVP Scope', 'Architecture Diagram', 'Clickable Wireframes'],
+  ['Weekly Staging Builds', 'Automated Test Suites', 'Production-Ready Code'],
+  ['Store & Cloud Live', 'Analytics Dashboard', 'First User Cohort'],
+  ['Feature Releases', 'Interim CTO Advisory', 'Investor Deck'],
+];
 
 export default function StartupJourney() {
   return (
     <section id="process" className="cv-section">
       <div className="site-wrap w-full">
+        <div className="cv-process-labels">
+          <span>05</span>
+          <span>Process timeline</span>
+        </div>
+
         <SectionHeading
-          align="center"
-          eyebrow="Our process"
+          className="cv-process-head"
+          align="split"
           title={
             <>
-              From first conversation
+              Project phases
               <br />
-              to first launch.
+              and timeline
             </>
           }
-          description="No matter the maturity of your start-up, we have a dedicated path to help you ship."
+          description="From discovery to first launch, each step focused on user needs."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 xl:gap-20 items-center">
-          <div className="lg:col-span-5">
-            <div className="cv-process-visual">
-              <Image
-                src="/assets/studio-feature.jpg"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover object-center"
-              />
-            </div>
-          </div>
+        <ol className="cv-process-stairs">
+          {JOURNEY_STEPS.map((step, idx) => (
+            <li key={step.step} className="cv-process-stair">
+              <div className="cv-process-stair__head">
+                <h3>{step.title}</h3>
+                <span>{STEP_DURATION[idx]}</span>
+              </div>
+              <ul>
+                {(STEP_ITEMS[idx] ?? step.outputs).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
 
-          <div className="lg:col-span-7 min-w-0">
-            <h3 className="text-[1.65rem] sm:text-3xl lg:text-[2.15rem] font-medium dark:font-normal tracking-[-0.035em] leading-[1.15] text-cv-fg">
-              It all starts with our unique{' '}
-              <em className="font-serif italic font-normal text-emerald-800 dark:text-emerald-400">
-                Discovery Workshop
-              </em>
-            </h3>
-
-            <div className="mt-6 sm:mt-8 space-y-5 text-cv-fg-muted text-[0.95rem] sm:text-base lg:text-[1.05rem] leading-[1.7] max-w-2xl">
-              <p>
-                Our team of seasoned operators guides you through Discovery. We go deep on
-                the concept, then collaborate on a blueprint that turns the idea into the
-                web or mobile product you actually intend to ship.
-              </p>
-              <p>
-                By the end of the first consultation we have outlined user flow, MVP
-                definition, high-level architecture, user stories, timeline, and go-to-market
-                — so exploratory build does not eat the next six months.
-              </p>
-              <p>
-                As the startup studio of{' '}
-                <span className="text-cv-fg font-medium">Armia Systems, Inc.</span>, partners
-                cover development through a blend of cash and equity. We stay invested past
-                launch, not only through the build.
-              </p>
-            </div>
-
-            <ol className="cv-process-phases">
-              {JOURNEY_STEPS.map((step) => (
-                <li key={step.step}>
-                  <span>{step.step}</span>
-                  {step.title}
-                </li>
-              ))}
-            </ol>
-          </div>
+        <div className="cv-process-wave" aria-hidden>
+          {Array.from({ length: 22 }, (_, i) => (
+            <span key={i} />
+          ))}
         </div>
       </div>
     </section>

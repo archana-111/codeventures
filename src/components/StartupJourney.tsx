@@ -160,7 +160,7 @@ function ProcessArtifact({
         </div>
       ) : null}
 
-      <p className="pt-1 text-sm leading-relaxed text-cv-fg-muted">{artifact.note}</p>
+      <p className="mt-auto pt-3 text-sm leading-relaxed text-cv-fg-muted">{artifact.note}</p>
     </SurfaceCard>
   );
 }
@@ -218,10 +218,10 @@ export default function StartupJourney() {
             description="A structured, sprint-based co-building methodology that takes your venture from early concept to a validated, high-traction launch."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5 relative flex items-start gap-5 sm:gap-6 lg:gap-5">
-              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between pt-[15px] pb-1">
-                <div className="absolute top-[18px] bottom-[7px] left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+            <div className="lg:col-span-5 relative flex items-stretch gap-5 sm:gap-6 lg:gap-5 cv-process-stage">
+              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between py-1">
+                <div className="absolute top-1 bottom-1 left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
                   <div
                     className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
                     style={{
@@ -243,7 +243,7 @@ export default function StartupJourney() {
                 })}
               </div>
 
-              <div className="flex-1 space-y-12 lg:space-y-0 relative">
+              <div className="flex-1 space-y-12 lg:space-y-0 relative flex lg:items-center">
                 {JOURNEY_STEPS.map((step, idx) => {
                   const Icon = STEP_ICONS[idx];
                   const isActive = activeStepIndex === idx;
@@ -251,7 +251,7 @@ export default function StartupJourney() {
                   return (
                     <div
                       key={step.step}
-                      className={`journey-step-content ${isActive ? '' : 'lg:hidden'}`}
+                      className={`journey-step-content w-full ${isActive ? '' : 'lg:hidden'}`}
                     >
                       <div className="flex items-center gap-3 mb-4">
                         <div className="w-9 h-9 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
@@ -280,15 +280,15 @@ export default function StartupJourney() {
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="relative">
+            <div className="lg:col-span-7 h-full">
+              <div className="relative h-full cv-process-stage">
                 {ARTIFACTS.map((artifact, idx) => (
                   <div
                     key={artifact.kicker}
-                    className={`journey-visual-panel transition-all duration-300 w-full ${
+                    className={`journey-visual-panel transition-all duration-300 w-full h-full ${
                       activeStepIndex === idx
-                        ? 'opacity-100 scale-100 z-10'
-                        : 'mt-6 lg:mt-0 lg:opacity-0 lg:scale-95 lg:absolute lg:inset-x-0 lg:top-0 lg:pointer-events-none'
+                        ? 'opacity-100 scale-100 z-10 lg:absolute lg:inset-0'
+                        : 'mt-6 lg:mt-0 lg:opacity-0 lg:scale-95 lg:absolute lg:inset-0 lg:pointer-events-none'
                     }`}
                   >
                     <ProcessArtifact artifact={artifact} />

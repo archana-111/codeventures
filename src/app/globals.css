@@ -653,7 +653,15 @@ html:not(.dark) .cv-heading {
 .cv-process-artifact {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: 1.35rem 1.4rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .cv-process-stage,
+  .cv-process-artifact {
+    min-height: 26.5rem;
+  }
 }
 
 @media (min-width: 640px) {

@@ -37,10 +37,12 @@ export default function StartupJourney() {
         <ol className="cv-process-stairs">
           {JOURNEY_STEPS.map((step, idx) => (
             <li key={step.step} className="cv-process-stair">
+              <p className="cv-process-stair__num">{step.step}</p>
               <div className="cv-process-stair__head">
                 <h3>{step.title}</h3>
                 <span>{STEP_DURATION[idx]}</span>
               </div>
+              <div className="cv-process-stair__rule" aria-hidden />
               <ul>
                 {(STEP_ITEMS[idx] ?? step.outputs).map((item) => (
                   <li key={item}>{item}</li>

@@ -2,8 +2,6 @@ import React from 'react';
 import { JOURNEY_STEPS } from '@/data/codeventures-data';
 import SectionHeading from '@/components/ui/SectionHeading';
 
-const STEP_DURATION = ['2w', '2w', '6w', '2w', 'On'];
-
 const STEP_ITEMS = [
   ['User Persona Map', 'Competitor Benchmark', 'Value Proposition Canvas'],
   ['MVP Scope', 'Architecture Diagram', 'Clickable Wireframes'],
@@ -16,11 +14,6 @@ export default function StartupJourney() {
   return (
     <section id="process" className="cv-section">
       <div className="site-wrap w-full">
-        <div className="cv-process-labels">
-          <span>05</span>
-          <span>Process timeline</span>
-        </div>
-
         <SectionHeading
           className="cv-process-head"
           align="split"
@@ -40,7 +33,6 @@ export default function StartupJourney() {
               <p className="cv-process-stair__num">{step.step}</p>
               <div className="cv-process-stair__head">
                 <h3>{step.title}</h3>
-                <span>{STEP_DURATION[idx]}</span>
               </div>
               <div className="cv-process-stair__rule" aria-hidden />
               <ul>

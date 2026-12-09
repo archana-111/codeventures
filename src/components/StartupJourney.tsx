@@ -219,9 +219,9 @@ export default function StartupJourney() {
           />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-            <div className="lg:col-span-5 relative flex items-stretch gap-5 sm:gap-6 lg:gap-5 cv-process-stage">
-              <div className="hidden lg:flex relative w-px shrink-0 self-stretch flex-col items-center justify-between py-1">
-                <div className="absolute top-1 bottom-1 left-1/2 w-px -translate-x-1/2 bg-cv-border-subtle">
+            <div className="lg:col-span-5 relative flex items-stretch gap-5 sm:gap-6 lg:gap-6 cv-process-stage">
+              <div className="hidden lg:flex relative w-[6.75rem] shrink-0 self-stretch flex-col justify-between py-1">
+                <div className="absolute top-3 bottom-3 left-[3px] w-px bg-cv-border-subtle">
                   <div
                     className="w-px bg-emerald-500 transition-[height] duration-300 ease-out"
                     style={{
@@ -231,19 +231,35 @@ export default function StartupJourney() {
                 </div>
                 {JOURNEY_STEPS.map((step, idx) => {
                   const reached = idx <= activeStepIndex;
+                  const isActive = idx === activeStepIndex;
                   return (
-                    <div key={step.step} className="relative z-10 flex items-center justify-center">
+                    <div key={step.step} className="relative z-10 flex items-center gap-2.5">
                       <span
-                        className={`block h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-                          reached ? 'bg-emerald-500' : 'bg-cv-border'
+                        className={`block rounded-full transition-all duration-300 ${
+                          isActive
+                            ? 'h-2 w-2 bg-emerald-500 ring-[3px] ring-emerald-500/25'
+                            : reached
+                              ? 'h-1.5 w-1.5 bg-emerald-500'
+                              : 'h-1.5 w-1.5 bg-cv-border'
                         }`}
                       />
+                      <span
+                        className={`text-[11px] font-medium tracking-[0.04em] uppercase ${
+                          isActive
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : reached
+                              ? 'text-cv-fg-muted'
+                              : 'text-cv-fg-muted/55'
+                        }`}
+                      >
+                        {step.title}
+                      </span>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="flex-1 space-y-12 lg:space-y-0 relative self-stretch">
+              <div className="flex-1 relative self-stretch flex lg:items-center">
                 {JOURNEY_STEPS.map((step, idx) => {
                   const Icon = STEP_ICONS[idx];
                   const isActive = activeStepIndex === idx;
@@ -251,30 +267,29 @@ export default function StartupJourney() {
                   return (
                     <div
                       key={step.step}
-                      className={`journey-step-content w-full lg:h-full lg:flex lg:flex-col lg:justify-between lg:py-0.5 ${
+                      className={`journey-step-content w-full max-w-[34rem] ${
                         isActive ? '' : 'lg:hidden'
                       }`}
                     >
-                      <div className="flex items-center gap-3.5">
-                        <div className="w-12 h-12 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
-                          <Icon className="w-6 h-6" />
+                      <div className="flex items-center gap-3 mb-5">
+                        <div className="w-10 h-10 rounded-[var(--cv-radius-input)] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-500">
+                          <Icon className="w-5 h-5" />
                         </div>
-                        <span className="cv-kicker mb-0 text-base">Phase {step.step}</span>
-                        <span className="text-base text-cv-fg-muted flex items-center gap-1.5">
-                          <Clock className="w-4 h-4" /> {step.timeframe}
+                        <span className="cv-kicker mb-0">Phase {step.step}</span>
+                        <span className="text-sm text-cv-fg-muted flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5" /> {step.timeframe}
                         </span>
                       </div>
 
-                      <div className="py-8 lg:py-0">
-                        <h3 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-medium dark:font-normal tracking-[-0.035em] leading-[1.05] text-cv-fg mb-4">
-                          {step.title}
-                        </h3>
-                        <p className="text-base sm:text-lg font-medium text-emerald-600 dark:text-emerald-400">
-                          {step.focus}
-                        </p>
-                      </div>
+                      <h3 className="text-3xl sm:text-4xl xl:text-[2.85rem] font-medium dark:font-normal tracking-[-0.035em] leading-[1.08] text-cv-fg mb-3">
+                        {step.title}
+                      </h3>
 
-                      <p className="text-cv-fg-muted text-base sm:text-lg leading-[1.75] max-w-[34rem]">
+                      <p className="text-sm sm:text-[0.95rem] font-medium text-emerald-600 dark:text-emerald-400 mb-5">
+                        {step.focus}
+                      </p>
+
+                      <p className="text-cv-fg-muted text-sm sm:text-base leading-[1.7]">
                         {step.description}
                       </p>
                     </div>

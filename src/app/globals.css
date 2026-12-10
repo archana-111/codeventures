@@ -204,7 +204,8 @@ html:not(.dark) .footer-contact-band {
 }
 
 html:not(.dark) .footer-legal-bar {
-  background: var(--cv-card);
+  background: var(--cv-elevated);
+  border-top-color: color-mix(in srgb, var(--cv-fg) 8%, transparent);
 }
 
 .footer-social-btn {

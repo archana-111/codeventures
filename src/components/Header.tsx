@@ -108,7 +108,7 @@ export default function Header({
             width={660}
             height={142}
             priority
-            className="header-brand-logo h-7 sm:h-8 xl:h-10 w-auto transition-[filter] duration-300"
+            className="brand-logo h-7 sm:h-8 xl:h-10 w-auto transition-[filter] duration-300"
           />
         </Link>
 

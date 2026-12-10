@@ -178,11 +178,13 @@
   }
 }
 
-/* Header wordmark (white PNG): invert to black when light theme is active */
+/* Brand wordmark (white PNG): invert to black when light theme is active */
+html:not(.dark) .brand-logo,
 html:not(.dark) .header-brand-logo {
   filter: invert(1);
 }
 
+html.dark .brand-logo,
 html.dark .header-brand-logo {
   filter: none;
 }

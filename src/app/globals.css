@@ -194,6 +194,12 @@ html.dark .header-brand-logo {
   background: var(--cv-elevated);
 }
 
+html:not(.dark) footer,
+html:not(.dark) .footer-contact-band,
+html:not(.dark) .footer-legal-bar {
+  background: #e8f8f6;
+}
+
 .footer-contact-band {
   border-top: 1px solid var(--cv-border-subtle);
 }
@@ -2748,6 +2754,10 @@ html.dark .footer-social-btn {
 html.dark .footer-social-btn:hover {
   background: var(--cv-fg);
   color: var(--cv-elevated);
+}
+
+html:not(.dark) .footer-social-btn:hover {
+  color: #e8f8f6;
 }
 
 html.dark .footer-legal-link {

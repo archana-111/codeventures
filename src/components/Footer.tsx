@@ -68,63 +68,62 @@ function LinkedInLogo({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="mt-0 bg-cv-elevated">
-      <div className="footer-contact-band border-t border-cv-border-subtle bg-cv-elevated">
+    <footer className="mt-0">
+      <div className="footer-contact-band border-t border-cv-border-subtle">
         <div className="site-wrap py-12 sm:py-14 lg:py-16">
-          <Link
-            href="/"
-            className="mb-8 sm:mb-10 flex justify-center"
-            aria-label="CodeVentures Home"
-          >
-            <Image
-              src="/assets/logos/codeventures-wordmark.png"
-              alt="CodeVentures — Proven Technical CoFounder"
-              width={660}
-              height={142}
-              className="brand-logo h-8 sm:h-9 lg:h-10 w-auto max-w-[min(100%,16rem)] transition-[filter,opacity] duration-300 hover:opacity-80"
-            />
-          </Link>
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-16">
+            <div className="flex flex-col items-center lg:items-start gap-6">
+              <Link href="/" aria-label="CodeVentures Home">
+                <Image
+                  src="/assets/logos/codeventures-wordmark.png"
+                  alt="CodeVentures — Proven Technical CoFounder"
+                  width={660}
+                  height={142}
+                  className="brand-logo h-8 sm:h-9 lg:h-10 w-auto max-w-[min(100%,16rem)] transition-[filter,opacity] duration-300 hover:opacity-80"
+                />
+              </Link>
+              <ul className="flex items-center gap-3">
+                {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+                  <li key={href}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="footer-social-btn border-cv-fg text-cv-fg hover:bg-cv-fg hover:text-cv-elevated"
+                    >
+                      <Icon className="size-3.5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center text-sm sm:text-[15px] leading-relaxed text-cv-fg-muted">
-            <p>
-              1020 Milwaukee Ave, #245
-              <br />
-              Deerfield, IL – 60015
-            </p>
-            <p>
-              <a
-                href="mailto:hello@codeventures.com"
-                className="hover:text-cv-fg transition-colors"
-              >
-                hello@codeventures.com
-              </a>
-            </p>
-            <p>
-              <a href="tel:3124236728" className="hover:text-cv-fg transition-colors">
-                (312) 423-6728
-              </a>
-            </p>
-          </div>
-
-          <ul className="mt-8 sm:mt-10 flex items-center justify-center gap-3">
-            {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
-              <li key={href}>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 text-center lg:text-left text-sm sm:text-[15px] leading-relaxed text-cv-fg-muted lg:flex-1 lg:max-w-3xl">
+              <p>
+                1020 Milwaukee Ave, #245
+                <br />
+                Deerfield, IL – 60015
+              </p>
+              <p>
                 <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="footer-social-btn border-cv-fg text-cv-fg hover:bg-cv-fg hover:text-cv-elevated"
+                  href="mailto:hello@codeventures.com"
+                  className="hover:text-cv-fg transition-colors"
                 >
-                  <Icon className="size-3.5" />
+                  hello@codeventures.com
                 </a>
-              </li>
-            ))}
-          </ul>
+              </p>
+              <p>
+                <a href="tel:3124236728" className="hover:text-cv-fg transition-colors">
+                  (312) 423-6728
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="footer-legal-bar border-t border-cv-border bg-cv-elevated">
+      <div className="footer-legal-bar border-t border-cv-border">
         <div className="site-wrap py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
           <p className="text-cv-fg-muted">
             © Copyright <span className="font-semibold text-cv-fg">CodeVentures</span>

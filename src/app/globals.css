@@ -50,19 +50,19 @@
 
 @layer base {
   :root {
-    --cv-canvas: #f3efe6;
+    --cv-canvas: #f6f8f7;
     --cv-page: var(--cv-canvas);
     --cv-page-alt: var(--cv-canvas);
-    --cv-elevated: #ece7dc;
-    --cv-card: #faf7f1;
+    --cv-elevated: #e7ecea;
+    --cv-card: #fbfcfc;
     --cv-fg: #0a0a0a;
     --cv-fg-muted: #525252;
     --cv-fg-subtle: #6b6b6b;
     --cv-border: rgba(0, 0, 0, 0.07);
     --cv-border-subtle: rgba(0, 0, 0, 0.05);
     --cv-on-accent: #071210;
-    --cv-nav: rgba(250, 247, 241, 0.72);
-    --cv-input: #faf7f1;
+    --cv-nav: rgba(251, 252, 252, 0.72);
+    --cv-input: #fbfcfc;
     --cv-scrollbar-track: var(--cv-canvas);
     --cv-scrollbar-thumb: #d4d4d4;
     --cv-scrollbar-thumb-hover: #a3a3a3;
@@ -2541,6 +2541,10 @@ html:not(.dark) .adv-why-wrap {
   background-color: var(--cv-canvas);
 }
 
+html:not(.dark) main > section:has(.hero2-grid-bg) {
+  background-color: #f6f8f7;
+}
+
 html:not(.dark) #credibility .sst-wrap {
   background: var(--cv-canvas);
 }
@@ -2756,6 +2760,12 @@ html.dark .blog-featured {
 
 .blog-prose :where(li) {
   margin-bottom: 0.4em;
+}
+
+html:not(.dark) footer,
+html:not(.dark) footer .footer-contact-band,
+html:not(.dark) footer .footer-legal-bar {
+  background: #f6f8f7;
 }
 
 /* Dark footer mirrors light: surface + foreground, no teal accent. */

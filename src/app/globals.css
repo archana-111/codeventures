@@ -189,23 +189,17 @@ html.dark .header-brand-logo {
   filter: none;
 }
 
-.footer-contact-band {
-  background: color-mix(in srgb, var(--color-emerald-500) 7%, var(--cv-page));
-  border-top: 1px solid var(--cv-border-subtle);
+.footer-contact-band,
+.footer-legal-bar {
+  background: var(--cv-elevated);
 }
 
-html:not(.dark) .footer-contact-band {
-  background: var(--cv-elevated);
+.footer-contact-band {
+  border-top: 1px solid var(--cv-border-subtle);
 }
 
 .footer-legal-bar {
-  background: var(--cv-card);
-  border-top: 1px solid var(--cv-border-subtle);
-}
-
-html:not(.dark) .footer-legal-bar {
-  background: var(--cv-elevated);
-  border-top-color: color-mix(in srgb, var(--cv-fg) 8%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--cv-fg) 8%, transparent);
 }
 
 .footer-social-btn {
@@ -217,19 +211,15 @@ html:not(.dark) .footer-legal-bar {
   flex-shrink: 0;
   border-radius: 999px;
   border: 1px solid currentColor;
-  color: #0a0a0a;
+  color: var(--cv-fg);
   transition:
     background-color var(--cv-duration) var(--cv-ease),
     color var(--cv-duration) var(--cv-ease);
 }
 
-html:not(.dark) .footer-social-btn {
-  color: #0a0a0a;
-}
-
 .footer-social-btn:hover {
   background: var(--cv-fg);
-  color: var(--cv-page);
+  color: var(--cv-elevated);
 }
 
 .footer-legal-link {
@@ -239,28 +229,6 @@ html:not(.dark) .footer-social-btn {
 
 .footer-legal-link:hover {
   opacity: 0.7;
-}
-
-html.dark .footer-contact-band {
-  background: color-mix(in srgb, #00bfa5 9%, var(--cv-page));
-}
-
-html.dark .footer-legal-bar {
-  background: var(--cv-page);
-}
-
-html.dark .footer-social-btn {
-  border-color: #00bfa5;
-  color: #00bfa5;
-}
-
-html.dark .footer-social-btn:hover {
-  background: #00bfa5;
-  color: #07080b;
-}
-
-html.dark .footer-legal-link {
-  color: #00bfa5;
 }
 
 /* Custom scrollbar */
@@ -2764,5 +2732,25 @@ html.dark .blog-featured {
 
 .blog-prose :where(li) {
   margin-bottom: 0.4em;
+}
+
+/* Dark footer mirrors light: surface + foreground, no teal accent. */
+html.dark .footer-contact-band,
+html.dark .footer-legal-bar {
+  background: var(--cv-elevated);
+}
+
+html.dark .footer-social-btn {
+  color: var(--cv-fg);
+  border-color: currentColor;
+}
+
+html.dark .footer-social-btn:hover {
+  background: var(--cv-fg);
+  color: var(--cv-elevated);
+}
+
+html.dark .footer-legal-link {
+  color: var(--cv-fg);
 }
 

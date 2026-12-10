@@ -67,8 +67,8 @@ function LinkedInLogo({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="mt-0">
-      <div className="footer-contact-band">
+    <footer className="mt-0 bg-cv-elevated">
+      <div className="footer-contact-band border-t border-cv-border-subtle bg-cv-elevated">
         <div className="site-wrap py-12 sm:py-14 lg:py-16">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center text-sm sm:text-[15px] leading-relaxed text-cv-fg-muted">
             <p>
@@ -99,7 +99,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="footer-social-btn"
+                  className="footer-social-btn border-cv-fg text-cv-fg hover:bg-cv-fg hover:text-cv-elevated"
                 >
                   <Icon className="size-3.5" />
                 </a>
@@ -109,14 +109,14 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-legal-bar">
+      <div className="footer-legal-bar border-t border-cv-border bg-cv-elevated">
         <div className="site-wrap py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
           <p className="text-cv-fg-muted">
             © Copyright <span className="font-semibold text-cv-fg">CodeVentures</span>
           </p>
           <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             {LEGAL_LINKS.map((link) => (
-              <Link key={link.label} href={link.href} className="footer-legal-link">
+              <Link key={link.label} href={link.href} className="footer-legal-link text-cv-fg hover:opacity-70">
                 {link.label}
               </Link>
             ))}

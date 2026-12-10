@@ -195,7 +195,7 @@ html.dark .header-brand-logo {
 }
 
 html:not(.dark) .footer-contact-band {
-  background: #e8f8f6;
+  background: var(--cv-elevated);
 }
 
 .footer-legal-bar {
@@ -204,7 +204,7 @@ html:not(.dark) .footer-contact-band {
 }
 
 html:not(.dark) .footer-legal-bar {
-  background: #ffffff;
+  background: var(--cv-card);
 }
 
 .footer-social-btn {

@@ -70,7 +70,7 @@ export default function ProgramBenefits() {
 
     mm.add(
       {
-        isDesktop: '(min-width: 1024px)',
+        isDesktop: '(min-width: 1200px)',
         reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {
@@ -82,11 +82,15 @@ export default function ProgramBenefits() {
             el.style.opacity = '1';
             el.style.transform = 'translate(-50%, -50%)';
           });
-          [...itemRefs.current, coreRef.current].forEach((el) => {
+          itemRefs.current.forEach((el) => {
             if (!el) return;
             el.style.opacity = '1';
-            el.style.transform = el === coreRef.current ? 'translate(-50%, -50%)' : 'none';
+            el.style.transform = 'none';
           });
+          if (coreRef.current) {
+            coreRef.current.style.opacity = '1';
+            coreRef.current.style.transform = 'translate(-50%, -50%)';
+          }
           onResize();
           return;
         }

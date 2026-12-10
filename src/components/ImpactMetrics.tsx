@@ -264,13 +264,21 @@ export default function ImpactMetrics() {
                 <feColorMatrix
                   in="SourceGraphic"
                   type="matrix"
-                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
-                  result="luma"
+                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.14 0.56 0.92 0 -0.01"
+                  result="keyed"
                 />
-                <feComponentTransfer in="luma" result="lumaBoost">
-                  <feFuncA type="linear" slope="1.55" intercept="0" />
+                <feColorMatrix
+                  in="keyed"
+                  type="matrix"
+                  values="0.92 0.04 0.00 0 0  -0.07 1.1 0.04 0 0  -0.12 0.06 1.12 0 0  0 0 0 1 0"
+                  result="teal"
+                />
+                <feComponentTransfer in="teal">
+                  <feFuncR type="table" tableValues="0 0.1 0.22 0.36 0.5 0.62 0.72 0.8 0.86 0.9 0.93" />
+                  <feFuncG type="table" tableValues="0 0.12 0.26 0.4 0.54 0.66 0.75 0.82 0.87 0.91 0.94" />
+                  <feFuncB type="table" tableValues="0 0.12 0.26 0.42 0.56 0.68 0.77 0.84 0.88 0.92 0.95" />
+                  <feFuncA type="identity" />
                 </feComponentTransfer>
-                <feComposite in="SourceGraphic" in2="lumaBoost" operator="in" />
               </filter>
             </svg>
             <div className="sst-bloom-frame">

@@ -68,8 +68,9 @@ function LinkedInLogo({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="mt-0">
-      <div className="footer-contact-band border-t border-cv-border-subtle">
+    <footer className="relative mt-0 overflow-hidden">
+      <div className="footer-check-bg" aria-hidden="true" />
+      <div className="footer-contact-band relative border-t border-cv-border-subtle">
         <div className="site-wrap py-12 sm:py-14 lg:py-16">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-16">
             <div className="flex flex-col items-center lg:items-start gap-6">
@@ -123,7 +124,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-legal-bar border-t border-cv-border">
+      <div className="footer-legal-bar relative border-t border-cv-border">
         <div className="site-wrap py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
           <p className="text-cv-fg-muted">
             © Copyright <span className="font-semibold text-cv-fg">CodeVentures</span>

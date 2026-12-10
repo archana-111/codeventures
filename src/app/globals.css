@@ -194,10 +194,28 @@ html.dark .header-brand-logo {
   background: var(--cv-elevated);
 }
 
-html:not(.dark) footer,
+html:not(.dark) footer {
+  background: #f6f8f7;
+}
+
 html:not(.dark) .footer-contact-band,
 html:not(.dark) .footer-legal-bar {
-  background: #e8f8f6;
+  background: transparent;
+}
+
+.footer-check-bg {
+  display: none;
+}
+
+html:not(.dark) .footer-check-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(58, 50, 40, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(58, 50, 40, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
 .footer-contact-band {
@@ -2757,7 +2775,7 @@ html.dark .footer-social-btn:hover {
 }
 
 html:not(.dark) .footer-social-btn:hover {
-  color: #e8f8f6;
+  color: #f6f8f7;
 }
 
 html.dark .footer-legal-link {

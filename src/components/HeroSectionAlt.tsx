@@ -155,23 +155,18 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
     <section
       ref={sectionRef}
       className={`relative min-h-[100svh] w-full flex flex-col justify-between overflow-visible ${
-        isLight ? 'bg-[var(--cv-canvas)] text-cv-fg' : 'bg-[#060709] text-white'
+        isLight ? 'bg-[#f6f8f7] text-cv-fg' : 'bg-[#060709] text-white'
       }`}
     >
       {/* Subtle architectural square grid background */}
       <div
-        className="hero2-grid-bg absolute inset-0 z-0 pointer-events-none select-none"
+        className="hero2-grid-bg absolute inset-0 z-[1] pointer-events-none select-none"
         aria-hidden="true"
       />
 
-      {/* Ambient field behind the bloom — contrast halo in light, emerald wash in dark */}
+      {/* Ambient radial emerald glow behind central sculptural artwork */}
       <div
-        className="absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 w-[min(92vw,760px)] h-[min(92vw,760px)] rounded-full pointer-events-none z-0"
-        style={{
-          background: isLight
-            ? 'radial-gradient(ellipse 58% 52% at 50% 46%, rgba(40, 44, 42, 0.1) 0%, rgba(72, 70, 62, 0.045) 42%, transparent 70%)'
-            : 'radial-gradient(circle, rgba(0, 191, 165, 0.16) 0%, rgba(0, 191, 165, 0.05) 42%, transparent 70%)',
-        }}
+        className="hero2-bloom-glow absolute left-1/2 top-[58%] -translate-x-1/2 -translate-y-1/2 w-[min(92vw,760px)] h-[min(92vw,760px)] rounded-full pointer-events-none z-0"
         aria-hidden="true"
       />
 
@@ -259,24 +254,38 @@ export default function HeroSectionAlt({ onOpenApply }: HeroSectionAltProps) {
                   <feColorMatrix
                     in="SourceGraphic"
                     type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.14 0.56 0.92 0 -0.01"
-                    result="keyed"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 -0.02"
+                    result="luma"
                   />
-                  <feColorMatrix
-                    in="keyed"
-                    type="matrix"
-                    values="0.92 0.04 0.00 0 0  -0.07 1.1 0.04 0 0  -0.12 0.06 1.12 0 0  0 0 0 1 0"
-                    result="teal"
-                  />
-                  <feComponentTransfer in="teal">
-                    <feFuncR type="table" tableValues="0 0.1 0.22 0.36 0.5 0.62 0.72 0.8 0.86 0.9 0.93" />
-                    <feFuncG type="table" tableValues="0 0.12 0.26 0.4 0.54 0.66 0.75 0.82 0.87 0.91 0.94" />
-                    <feFuncB type="table" tableValues="0 0.12 0.26 0.42 0.56 0.68 0.77 0.84 0.88 0.92 0.95" />
-                    <feFuncA type="identity" />
+                  <feComponentTransfer in="luma" result="matte">
+                    <feFuncA type="linear" slope="12" intercept="-0.08" />
                   </feComponentTransfer>
+                  <feComposite in="SourceGraphic" in2="matte" operator="in" result="cut" />
+                  <feColorMatrix
+                    in="cut"
+                    type="matrix"
+                    values="0.1 0.18 0.05 0 0.82  0.08 0.2 0.05 0 0.83  0.06 0.14 0.08 0 0.84  0 0 0 1 0"
+                    result="pearl"
+                  />
+                  <feColorMatrix in="cut" type="luminanceToAlpha" result="cutLuma" />
+                  <feComponentTransfer in="cutLuma" result="coreW">
+                    <feFuncA type="table" tableValues="0 0 0.04 0.12 0.28 0.5 0.72 0.88 0.96 1 1" />
+                  </feComponentTransfer>
+                  <feComposite in="cut" in2="coreW" operator="in" result="corePart" />
+                  <feComponentTransfer in="coreW" result="petalW">
+                    <feFuncA type="table" tableValues="1 0" />
+                  </feComponentTransfer>
+                  <feComposite in="pearl" in2="petalW" operator="in" result="petalPart" />
+                  <feMerge>
+                    <feMergeNode in="petalPart" />
+                    <feMergeNode in="corePart" />
+                  </feMerge>
                 </filter>
               </svg>
               <style>{`
+                html:not(.dark) .hero2-bloom-matte {
+                  filter: url(#hero2-knockout-light) saturate(1.18) contrast(1.05);
+                }
                 html.dark .hero2-bloom-matte {
                   filter: url(#hero2-knockout) brightness(1.08) contrast(1.04);
                 }

@@ -99,7 +99,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="footer-social-btn inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-[#00BFA5] text-[#00BFA5] transition-colors hover:bg-[#00BFA5] hover:text-white dark:hover:text-[#07080b]"
+                  className="footer-social-btn"
                 >
                   <Icon className="size-3.5" />
                 </a>
@@ -116,7 +116,7 @@ export default function Footer() {
           </p>
           <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             {LEGAL_LINKS.map((link) => (
-              <Link key={link.label} href={link.href} className="text-[#00BFA5] hover:opacity-80 transition-opacity">
+              <Link key={link.label} href={link.href} className="footer-legal-link">
                 {link.label}
               </Link>
             ))}

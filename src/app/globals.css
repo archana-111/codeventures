@@ -214,17 +214,31 @@ html:not(.dark) .footer-legal-bar {
   justify-content: center;
   width: 2.125rem;
   height: 2.125rem;
+  flex-shrink: 0;
   border-radius: 999px;
-  border: 1px solid #00bfa5;
-  color: #00bfa5;
+  border: 1px solid currentColor;
+  color: #0a0a0a;
   transition:
     background-color var(--cv-duration) var(--cv-ease),
     color var(--cv-duration) var(--cv-ease);
 }
 
+html:not(.dark) .footer-social-btn {
+  color: #0a0a0a;
+}
+
 .footer-social-btn:hover {
-  background: #00bfa5;
-  color: #fff;
+  background: var(--cv-fg);
+  color: var(--cv-page);
+}
+
+.footer-legal-link {
+  color: var(--cv-fg);
+  transition: opacity var(--cv-duration) var(--cv-ease);
+}
+
+.footer-legal-link:hover {
+  opacity: 0.7;
 }
 
 html.dark .footer-contact-band {
@@ -235,8 +249,18 @@ html.dark .footer-legal-bar {
   background: var(--cv-page);
 }
 
+html.dark .footer-social-btn {
+  border-color: #00bfa5;
+  color: #00bfa5;
+}
+
 html.dark .footer-social-btn:hover {
+  background: #00bfa5;
   color: #07080b;
+}
+
+html.dark .footer-legal-link {
+  color: #00bfa5;
 }
 
 /* Custom scrollbar */

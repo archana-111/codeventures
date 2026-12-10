@@ -14,7 +14,7 @@ export default function BlogIndexPage() {
   return (
     <SmoothScrollProvider>
       <div className="relative min-h-screen bg-cv-page text-cv-fg">
-        <Header showHeroSwitcher={false} />
+        <Header />
         <main>
           <BlogListing />
         </main>

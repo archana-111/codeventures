@@ -51,7 +51,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
   return (
     <SmoothScrollProvider>
       <div className="relative min-h-screen bg-cv-page text-cv-fg">
-        <Header showHeroSwitcher={false} />
+        <Header />
         <main className="pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-24">
           <article className="site-wrap max-w-[920px]">
             <Link

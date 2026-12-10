@@ -189,6 +189,55 @@ html.dark .header-brand-logo {
   filter: none;
 }
 
+.footer-contact-band {
+  background: color-mix(in srgb, var(--color-emerald-500) 7%, var(--cv-page));
+  border-top: 1px solid var(--cv-border-subtle);
+}
+
+html:not(.dark) .footer-contact-band {
+  background: #e8f8f6;
+}
+
+.footer-legal-bar {
+  background: var(--cv-card);
+  border-top: 1px solid var(--cv-border-subtle);
+}
+
+html:not(.dark) .footer-legal-bar {
+  background: #ffffff;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 999px;
+  border: 1px solid #00bfa5;
+  color: #00bfa5;
+  transition:
+    background-color var(--cv-duration) var(--cv-ease),
+    color var(--cv-duration) var(--cv-ease);
+}
+
+.footer-social-btn:hover {
+  background: #00bfa5;
+  color: #fff;
+}
+
+html.dark .footer-contact-band {
+  background: color-mix(in srgb, #00bfa5 9%, var(--cv-page));
+}
+
+html.dark .footer-legal-bar {
+  background: var(--cv-page);
+}
+
+html.dark .footer-social-btn:hover {
+  color: #07080b;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

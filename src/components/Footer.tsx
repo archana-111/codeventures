@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const SOCIAL_LINKS = [
   {
@@ -70,6 +71,20 @@ export default function Footer() {
     <footer className="mt-0 bg-cv-elevated">
       <div className="footer-contact-band border-t border-cv-border-subtle bg-cv-elevated">
         <div className="site-wrap py-12 sm:py-14 lg:py-16">
+          <Link
+            href="/"
+            className="mb-8 sm:mb-10 flex justify-center"
+            aria-label="CodeVentures Home"
+          >
+            <Image
+              src="/assets/logos/codeventures-wordmark.png"
+              alt="CodeVentures — Proven Technical CoFounder"
+              width={660}
+              height={142}
+              className="brand-logo h-8 sm:h-9 lg:h-10 w-auto max-w-[min(100%,16rem)] transition-[filter,opacity] duration-300 hover:opacity-80"
+            />
+          </Link>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center text-sm sm:text-[15px] leading-relaxed text-cv-fg-muted">
             <p>
               1020 Milwaukee Ave, #245
